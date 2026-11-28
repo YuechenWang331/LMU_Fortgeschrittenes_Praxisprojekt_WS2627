@@ -1,0 +1,3 @@
+model,wave,attempt,rows,periods,fixed_columns,fixed_dispersion_ages,code,positive_hessian,max_abs_gradient,max_theta,log_likelihood,seconds,message,warnings
+C1,W4,free,16800,6,189,"",0,TRUE,9.92737592131476e-09,7.05629851441967,-80509.4411286763,110.434,relative convergence (4),"rankMatrix(<large sparse Matrix>, method = 'tolNorm2') coerces to dense matrix.
+ Probably should rather use method = 'qr' !?"

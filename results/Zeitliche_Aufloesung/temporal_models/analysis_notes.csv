@@ -1,0 +1,8 @@
+item,definition_or_limitation
+B1 and C1,"A separate NB2 fit per wave. Categorical age-by-period baselines, wave-constant age-by-Kreistyp effects, rank-one Kreis effects and age-specific dispersion."
+Person-week exposure,C1 uses the wave-start four-week grid and retains shorter edge bins. Alignment checks are descriptive.
+Residual ACF,Conditional Pearson residuals are centered by period. Lags use actual bin midpoints and stay within waves. Pointwise Kreis bootstrap intervals ignore spatial dependence and refitting uncertainty.
+Moran and cross-age comparisons,Wave residuals use summed conditional model variances under independence. Permutation p-values are exploratory. Per-bin diagnostics retain the native temporal resolution.
+Time-varying Kreistyp screen,"Observed-to-expected ratios compare each Kreistyp with T1. Bootstrap percentiles retain district trajectories and adjust within each series across periods. Spatial dependence, model refitting and comparisons across series are outside these intervals."
+IRR target,Rates are averaged equally across identical Kreis profiles on wave person-week exposure. The shared age-specific log contrast yields the model coefficient. Unadjusted model-based intervals and their overlap are descriptive. A formal difference test would require paired uncertainty.
+Model fitting,The NB2 likelihood is evaluated on A1 cases including fractional age allocations. The A1 dispersion boundary rule is retained. Attempts are recorded without cross-resolution AIC comparisons.
