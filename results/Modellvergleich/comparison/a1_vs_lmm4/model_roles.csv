@@ -1,0 +1,3 @@
+model,role,rationale
+A1,Main model,NB2 models age-specific case dispersion with the RKI population offset and has lower paired CV MAE.
+LMM4,Sensitivity analysis,Rank-one Gaussian model on log1p incidence checks robustness to the likelihood and response scale.

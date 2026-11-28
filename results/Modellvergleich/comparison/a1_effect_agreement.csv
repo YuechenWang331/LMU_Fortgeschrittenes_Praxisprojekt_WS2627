@@ -1,0 +1,5 @@
+model,comparisons,same_direction,same_pointwise_ci_decision,median_absolute_irr_difference
+LMM1,168,146,134,0.018921586478439
+LMM2,168,146,143,0.0189215864784389
+LMM3,168,163,162,0.00406828502704748
+LMM4,168,163,161,0.00406863263254476
