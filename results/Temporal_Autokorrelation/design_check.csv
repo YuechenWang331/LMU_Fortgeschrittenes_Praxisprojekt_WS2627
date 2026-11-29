@@ -1,0 +1,4 @@
+wave,observations,weeks,district_age_series,fixed_columns,rank1_parameters,ar_parameters,person_weeks,prepared_only
+W1,30800,11,2800,224,7,2,914706077.519331,TRUE
+W5,61600,22,2800,301,7,2,1854772868.73076,TRUE
+W8,44800,16,2800,259,7,2,1352843972.51786,TRUE

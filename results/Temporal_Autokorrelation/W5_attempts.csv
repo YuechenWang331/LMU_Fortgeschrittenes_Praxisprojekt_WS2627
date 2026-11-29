@@ -1,0 +1,3 @@
+wave,id,attempt,started,status,fixed_dispersion_ages,code,positive_hessian,max_abs_gradient,log_likelihood,seconds,message,warnings
+W5,1,nlminb,2026-11-28 23:05:42 CET,failed,"",0,FALSE,157.535088518154,-305126.029207982,1487.946,relative convergence (4),non-integer counts in a nbinom2 model | Model convergence problem; non-positive-definite Hessian matrix. See vignette('troubleshooting')
+W5,2,a1_dispersion_rule,2026-11-28 23:30:30 CET,converged,18-39|40-59|60-69|70-79,0,TRUE,1.90616589179626e-07,-305129.364491531,193.67,relative convergence (4),non-integer counts in a nbinom2 model

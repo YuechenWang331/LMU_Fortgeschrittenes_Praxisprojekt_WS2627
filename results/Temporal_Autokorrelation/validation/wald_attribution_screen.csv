@@ -1,0 +1,4 @@
+wave,same_caps,ar_fixed_ages,matched_B1_needed,wald_B1,wald_AR1_estimates_B1_covariance,wald_B1_estimates_AR1_covariance,wald_AR1,interpretation
+W8,TRUE,"",FALSE,44.246607810005,38.7291650337,15.4121594056403,13.0974744801395,AR block added with unrestricted NB dispersion in both fits
+W1,FALSE,40-59|60-69|70-79,TRUE,13.9909197570611,13.8630142176276,8.0912909950706,7.17159228749379,AR block and fixed NB dispersion differ. Separate attribution needs matched B1.
+W5,FALSE,18-39|40-59|60-69|70-79,TRUE,94.0183484041704,97.5946878912714,21.2351882392129,21.8358750858412,AR block and fixed NB dispersion differ. Separate attribution needs matched B1.

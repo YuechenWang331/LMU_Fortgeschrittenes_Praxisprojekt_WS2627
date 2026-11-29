@@ -1,0 +1,2 @@
+wave,id,attempt,started,status,fixed_dispersion_ages,code,positive_hessian,max_abs_gradient,log_likelihood,seconds,message,warnings
+W8,1,nlminb,2026-11-28 23:21:59 CET,converged,"",0,TRUE,0.000226053195774512,-152873.953688333,259.852,relative convergence (4),non-integer counts in a nbinom2 model

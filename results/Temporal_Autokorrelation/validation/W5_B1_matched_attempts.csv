@@ -1,0 +1,2 @@
+wave,attempt,fixed_ages,code,pd_hessian,seconds,message,warnings
+W5,nlminb,18-39|40-59|60-69|70-79,0,TRUE,130.561,relative convergence (4),non-integer counts in a nbinom2 model
