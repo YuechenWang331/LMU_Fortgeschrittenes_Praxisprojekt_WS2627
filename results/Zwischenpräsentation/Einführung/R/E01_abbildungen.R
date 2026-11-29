@@ -2,7 +2,7 @@
 # Einheit überall: gemeldete Fälle je 100.000 und Woche, Mittel der 132 Wellenwochen W1–W8.
 # Titel stehen auf der Folie, nicht im Bild.
 # Voraussetzung: E00_daten.R wurde ausgeführt (liest dessen Tabellen); für die Karte zusätzlich
-#                16_spatial.R (kreis_geo.rds) und das Paket sf.
+#                das Paket sf und data_geo/landkreise_simplify200.geojson (im Repo).
 #
 # Aufruf aus der Projektwurzel:
 #   Rscript "results/Zwischenpräsentation/Einführung/R/E01_abbildungen.R"
@@ -101,10 +101,22 @@ p <- ggplot(a18, aes(100 * anteil, ktf, fill = ktf)) +
 save_e(p, "E04a_anteil_1839_kreistyp.png", 6.5, 3.6)
 
 # ---- E04b: Karte Anteil 18–39 je Kreis (Folie 4) --------------------------------------------------------------
-f_geo <- file.path(DIR_CLEAN, "kreis_geo.rds")
-if (file.exists(f_geo) && requireNamespace("sf", quietly = TRUE)) {
+# Kreisgrenzen: kreis_geo.rds aus 16_spatial.R, falls vorhanden; sonst direkt aus data_geo/ (gleicher Code wie 16_spatial.R,
+# damit die Einführung NICHT die Modellskripte 12–15 braucht)
+f_geo   <- file.path(DIR_CLEAN, "kreis_geo.rds")
+f_json  <- file.path("data_geo", "landkreise_simplify200.geojson")
+hat_geo <- requireNamespace("sf", quietly = TRUE) && (file.exists(f_geo) || file.exists(f_json))
+if (hat_geo) {
   suppressPackageStartupMessages(library(sf))
-  g <- readRDS(f_geo)
+  if (file.exists(f_geo)) g <- readRDS(f_geo) else {
+    g <- st_read(f_json, quiet = TRUE)
+    g <- g[as.character(g$GF) == "4", ]
+    g$ags <- sprintf("%05d", as.integer(g$AGS))
+    g$ags[g$ags == "16056"] <- "16063"
+    g <- aggregate(g["ags"], by = list(ags = g$ags), FUN = function(x) x[1])[, "ags"]
+    g <- st_transform(g[order(g$ags), ], 25832)
+    g$state <- substr(g$ags, 1, 2)
+  }
   const <- readRDS(file.path(DIR_CLEAN, "struct_kreis_const.rds"))
   st <- st_buffer(aggregate(st_buffer(g["state"], 150), by = list(land = g$state), FUN = function(x) x[1]), -150)
   gm <- merge(g, const[, .(ags, anteil_18_39 = anteil_18_39_mean)], by = "ags")
@@ -125,7 +137,7 @@ if (file.exists(f_geo) && requireNamespace("sf", quietly = TRUE)) {
     scale_fill_gradient(low = "#EEF3F6", high = "#1D4E6B", name = "Anteil 18–39 (%)", labels = function(x) de(x, 0)) +
     labs(caption = quelle_geo) + karte
   save_e(p, "E04b_karte_anteil_1839.png", 6, 7.5)
-} else message("E01/E04b übersprungen: kreis_geo.rds (16_spatial.R) oder Paket sf fehlt")
+} else message("E01/E04b übersprungen: Paket sf oder data_geo/landkreise_simplify200.geojson fehlt")
 
 # ---- E05/E06: DAGs (Folien 5 und 10) --------------------------------------------------------------------------
 dag_plot <- function(nodes, edges) {   # Titel steht auf der Folie

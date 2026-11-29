@@ -26,6 +26,7 @@ LMU_Fortgeschrittenes_Praxisprojekt_WS2627/          <- Projektwurzel (.Rproj, A
             ├── _einfuehrung_folien.qmd              <- der Inhalt aller Folien (beide Versionen nutzen ihn)
             ├── einfuehrung.css                      <- Aussehen (Farben, Schrift, Kästen)
             ├── einfuehrung_nur_bilder.css           <- blendet die Textkästen aus (nur für die Bilder-Version)
+            ├── R/E_alles.R                          <- EIN Befehl für alles (Daten, Zahlen, Bilder, Rendern)
             ├── R/E00_daten.R                        <- Code: alle Zahlen   -> tabellen/
             ├── R/E01_abbildungen.R                  <- Code: alle Bilder   -> abbildungen/
             ├── tabellen/                            <- wird von E00 gefüllt
@@ -37,30 +38,52 @@ Wer das ZIP bekommt: entpacken und den Ordner `Einführung` nach
 
 ## 2. Schritt für Schritt in RStudio
 
-1. **Projekt öffnen**: `LMU_Fortgeschrittenes_Praxisprojekt_WS2627.Rproj`.
-   Prüfen: `getwd()` in der Konsole muss auf die Projektwurzel zeigen.
-2. **Pipeline laufen lassen** (nur einmal bzw. wenn sich die Daten ändern):
-   ```r
-   source("Scripts/modellauswahl/run_all.R")   # erzeugt die .rds-Dateien, fig08 und kreis_geo.rds
-   ```
-3. **Zahlen rechnen**:
-   ```r
-   source("results/Zwischenpräsentation/Einführung/R/E00_daten.R")
-   ```
-   Ergebnis: CSV-Dateien in `Einführung/tabellen/`, u. a. `einfuehrung_zahlen.csv` (alle Zahlen im Folientext).
-4. **Abbildungen zeichnen**:
-   ```r
-   source("results/Zwischenpräsentation/Einführung/R/E01_abbildungen.R")
-   ```
-   Ergebnis: PNG-Dateien in `Einführung/abbildungen/` (E01–E10).
-   Pakete: `data.table`, `ggplot2`, `scales`, für die Karten `sf`, optional `ragg` und `systemfonts`.
-5. **Präsentation erzeugen**: `Einfuehrung.qmd` (oder `Einfuehrung_nur_Bilder.qmd`) öffnen → oben auf **Render** klicken.
-   Ergebnis: `Einfuehrung.html` bzw. `Einfuehrung_nur_Bilder.html` im selben Ordner; im Browser öffnen,
-   mit ← → blättern, **S** öffnet die Sprechernotizen, **F** Vollbild.
+### Kurz: ein Befehl
 
-> **Wichtig:** In der `.qmd` die Code-Chunks **nicht** einzeln mit „Run“ ausführen – das bringt nichts.
-> Die Präsentation entsteht nur über **Render** (oder im Terminal: `quarto render "results/Zwischenpräsentation/Einführung/Einfuehrung.qmd"`).
-> Render funktioniert erst, wenn Schritt 3 und 4 gelaufen sind (sonst fehlen `tabellen/` und `abbildungen/`).
+1. Projekt öffnen: `LMU_Fortgeschrittenes_Praxisprojekt_WS2627.Rproj` (prüfen: `getwd()` = Projektwurzel).
+2. In der **Konsole**:
+   ```r
+   source("results/Zwischenpräsentation/Einführung/R/E_alles.R")
+   ```
+3. Fertig: `Einführung/Einfuehrung.html` und `Einführung/Einfuehrung_nur_Bilder.html` im Browser öffnen
+   (← → blättern, **S** Sprechernotizen, **F** Vollbild).
+
+`E_alles.R` macht der Reihe nach:
+
+| Schritt | Was | Ergebnis |
+|---|---|---|
+| 1 | nur falls die bereinigten Daten fehlen: Pipeline-Skripte **01, 02, 04, 06, 07, 08, 09** aus `Scripts/modellauswahl/` | `data_processed/modellauswahl/*.rds` |
+| 2 | `R/E00_daten.R` | `tabellen/` (alle Zahlen) |
+| 3 | `R/E01_abbildungen.R` | `abbildungen/` (E01–E10) |
+| 4 | `quarto render` für beide `.qmd` | `Einfuehrung.html`, `Einfuehrung_nur_Bilder.html` |
+
+> **Nicht** `run_all.R` verwenden: Das rechnet alle Modelle (über eine Stunde) und bricht ohne `BOOT_B` ab
+> („13_gam_age laeuft mit: bitte BOOT_B setzen“). Für die Einführung wird nichts davon gebraucht.
+> `fig08_rki_phasen.png` (Folie 1) liegt schon im Repo unter `results/modellauswahl/figures/`;
+> die Kreisgrenzen kommen direkt aus `data_geo/landkreise_simplify200.geojson`.
+
+### Einzeln (falls man nur einen Teil neu machen will)
+
+```r
+source("results/Zwischenpräsentation/Einführung/R/E00_daten.R")        # nur Zahlen neu
+source("results/Zwischenpräsentation/Einführung/R/E01_abbildungen.R")  # nur Bilder neu
+```
+Danach `Einfuehrung.qmd` öffnen → **Render**.
+
+Pakete: `data.table`, `ggplot2`, `scales`, für die Karten `sf`, optional `ragg` und `systemfonts`.
+
+> In der `.qmd` die Code-Chunks **nicht** einzeln mit „Run“ ausführen – die Präsentation entsteht nur über **Render**,
+> und Render funktioniert erst, wenn `tabellen/` und `abbildungen/` gefüllt sind.
+
+### Typische Fehler
+
+| Meldung | Ursache / Lösung |
+|---|---|
+| `13_gam_age laeuft mit: bitte BOOT_B setzen` | `run_all.R` gestartet. Stattdessen `E_alles.R` (oben). |
+| `Bitte zuerst das Projekt öffnen …` / `cannot open file 'Scripts/…'` | Arbeitsverzeichnis ist nicht die Projektwurzel → `.Rproj` öffnen. |
+| `cannot open file '…/tabellen/einfuehrung_zahlen.csv'` beim Rendern | E00 noch nicht gelaufen. |
+| Bild fehlt auf einer Folie | E01 noch nicht gelaufen oder Paket `sf` fehlt (`install.packages("sf")`). |
+| `there is no package called …` | `install.packages("…")`, dann erneut. |
 
 ## 3. Zwei Versionen
 
@@ -80,7 +103,7 @@ Spalte „Code“ = Abschnitt in `R/E01_abbildungen.R` (Kommentarzeile `# ---- E
 | Folie | Titel | Abbildung(en) in `abbildungen/` | Code | Daten | Zahlen im Text (`einfuehrung_zahlen.csv`) |
 |---|---|---|---|---|---|
 | Titel | Stadt oder Land? … | – | YAML-Kopf der `.qmd` | – | – |
-| 0 | Forschungsfrage | `E01_karte_kreistyp.png` | Abschnitt **E04b** (darin E01-Karte) | `kreis_geo.rds`, `struct_kreis_const.rds` | `n_kreise`, `n_wochen_wellen` |
+| 0 | Forschungsfrage | `E01_karte_kreistyp.png` | Abschnitt **E04b** (darin E01-Karte) | `data_geo/landkreise_simplify200.geojson`, `struct_kreis_const.rds` | `n_kreise`, `n_wochen_wellen` |
 | 1 | Acht Wellen | `../../modellauswahl/figures/fig08_rki_phasen.png` | **nicht hier**: `Scripts/modellauswahl/11_figures.R` (fig08) | `covid_agegrp.rds`, `waves.rds` | – |
 | 2 | Das Alter macht einen großen Unterschied | `E02_inzidenz_alter.png` | **E02** | `tabellen/E_inzidenz_alter.csv` | `faktor_alter` |
 | 3 | Insgesamt melden Großstädte am wenigsten | `E01_karte_kreistyp.png`, `E03_inzidenz_kreistyp.png` | **E04b** (Karte), **E03** | `tabellen/E_kreistyp_gesamt.csv` | `tats_t1`, `tats_t4`, `ratio_tats` |
@@ -96,15 +119,15 @@ Spalte „Code“ = Abschnitt in `R/E01_abbildungen.R` (Kommentarzeile `# ---- E
 
 Woher jede Zahl kommt: `R/E00_daten.R`, Abschnitt 5 – jede Zeile von `einfuehrung_zahlen.csv` hat eine Spalte `beschreibung`.
 Die Zahlen sind im Folientext **nicht fest eingetippt**, sondern werden beim Rendern eingesetzt (z. B. `` `r z("ratio_std", 3)` ``).
-Ändern sich die Daten: Schritt 3–5 wiederholen, fertig.
+Ändern sich die Daten: `E_alles.R` erneut ausführen, fertig.
 
 ### Etwas ändern – wo?
 
 | Ich will … | Datei / Stelle |
 |---|---|
 | einen Folientext ändern | `_einfuehrung_folien.qmd`, Folie über die Überschrift `## [Nr]{.no} …` suchen |
-| eine Abbildung ändern (Farben, Beschriftung) | `R/E01_abbildungen.R`, Abschnitt `# ---- E0x`, danach Schritt 4 + 5 |
-| eine Zahl anders berechnen | `R/E00_daten.R`, danach Schritt 3–5 |
+| eine Abbildung ändern (Farben, Beschriftung) | `R/E01_abbildungen.R`, Abschnitt `# ---- E0x`, danach `E_alles.R` |
+| eine Zahl anders berechnen | `R/E00_daten.R`, danach `E_alles.R` |
 | Farben / Schrift / Kästen der Folien | `einfuehrung.css` (Farben oben unter `:root`) |
 | Sprechernotizen | in `_einfuehrung_folien.qmd` im Block `::: {.notes}` unter der jeweiligen Folie |
 
@@ -144,7 +167,7 @@ der Klasse `{.e-slide}` – die Folien des Modellteils bleiben unverändert.
 
 ## 7. Stand und Prüfung
 
-- R-Skripte und Quarto-Dateien sind beim Erstellen **nicht ausgeführt** worden (keine R-Umgebung). Bitte einmal Schritt 2–5 laufen lassen.
+- R-Skripte und Quarto-Dateien sind beim Erstellen **nicht ausgeführt** worden (keine R-Umgebung). Bitte einmal `E_alles.R` laufen lassen.
 - Zum Abgleich, Näherung aus den CSV-Tabellen des Modellteils (je 100.000 und Woche):
   6–17 ≈ 447, 70–79 ≈ 165 (Faktor 2,7); tatsächlich Großstadt ≈ 326 vs. dünn besiedelt ≈ 352 (0,929);
   standardisiert ≈ 319 vs. 360 (0,884); Anteil 18–39: 31,4 % vs. 22,8 %; Verhältnis 18–39: 0,857, 70–79: 0,955.
