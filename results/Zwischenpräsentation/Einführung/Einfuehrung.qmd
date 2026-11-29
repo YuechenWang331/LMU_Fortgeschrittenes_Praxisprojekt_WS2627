@@ -1,0 +1,26 @@
+---
+title: "Stadt oder Land? Die Antwort hängt vom Alter ab"
+subtitle: "Einführung: Kreistyp × Altersgruppe × Welle"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    slide-number: true
+    css: einfuehrung.css
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!-- Eigenständige Präsentation der Einführung (Render-Knopf in RStudio).
+     Die Folien selbst stehen in _einfuehrung_folien.qmd. -->
+
+```{r}
+#| include: false
+E_DIR <- "."   # Ordner der Einführung relativ zu dieser Datei
+```
+
+{{< include _einfuehrung_folien.qmd >}}
