@@ -1,0 +1,56 @@
+## Die Kovariatenwahl beeinflusst die geschätzten Kreistyp-Effekte {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
+
+### Bisherige Kovariaten in A1 (vorläufig)
+
+:::: {.modellierung-kennzahlen}
+::: {.modellierung-kennzahl}
+[SGB-II]{.modellierung-kennzahl-wert}
+Soziale Lage
+[Empfänger je 1.000 Einwohner]{.kovariaten-kontext}
+:::
+::: {.modellierung-kennzahl}
+[Anteil 65+]{.modellierung-kennzahl-wert}
+Altersstruktur
+[Bevölkerungsanteil]{.kovariaten-kontext}
+:::
+::: {.modellierung-kennzahl}
+[Tourismus]{.modellierung-kennzahl-wert}
+Tourismusintensität
+[log(Übernachtungen je Einwohner)]{.kovariaten-kontext}
+:::
+::::
+
+::: {.kovariaten-standardisierung}
+Alle drei Kovariaten sind z-standardisiert.
+:::
+
+### Vergleich alternativer Kovariatensätze (m1)
+
+:::: {.kovariaten-vergleich}
+::: {.kovariaten-tabelle}
+| Satz | Zusätzliche Kovariaten | Δ Test-Log-Lik. | r (log-IRR) |
+|----------|------------------------------------|-----------------------:|-----------------:|
+| S0 | Keine | −0,015 | [0,49]{.kovariaten-niedrig} |
+| [S1]{.kovariaten-referenz} | Bisherige 3 | 0,000 | 1,00 |
+| S2 | 6 Hauptkomponenten | +0,005 | 0,89 |
+| S3 | Alle 26 Merkmale | +0,007 | [0,68]{.kovariaten-niedrig} |
+:::
+
+::: {.kovariaten-einordnung}
+**Vorhersagegüte**
+Nur geringe mittlere Verbesserung durch zusätzliche Kovariaten.
+
+**Effektschätzung**
+Kreistyp-Effekte reagieren empfindlich auf die Kovariatenwahl.
+:::
+::::
+
+::: {.kovariaten-cv}
+Explorative 10-fache Kreuzvalidierung über Kreise · Referenz S1 · Korrelation über 168 Kreistyp-Koeffizienten.
+
+Δ Test-Log-Likelihood bezeichnet die mittlere Differenz der Test-Log-Likelihood je Kreis gegenüber S1.
+:::
+
+::: {.modellierung-kernaussage}
+**Die Kovariatenwahl sollte inhaltlich begründet und nicht allein anhand der Vorhersagegüte getroffen werden.**
+:::

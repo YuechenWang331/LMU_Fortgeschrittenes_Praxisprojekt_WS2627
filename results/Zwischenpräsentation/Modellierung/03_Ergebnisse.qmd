@@ -1,0 +1,39 @@
+## In den Wellen 2 bis 6 hängt der Stadt–Land-Unterschied deutlich vom Alter ab {#modell-ergebnis .modellierung-slide .hm-slide background-color="#FAFCFC"}
+
+::: {.hm-test}
+**Haupttest je Welle:** Ist der Kreistyp-Effekt in allen Altersgruppen gleich? $\;H_0: \beta_{a,t} = \beta_{0\text{–}5,\,t}$ · 18 Kontraste · Wald-Test · Holm über 8 Wellen
+:::
+
+![](abb/ergebnis_heatmap_T4.png){fig-align="center" width="61%"}
+
+::: {.modellierung-quelle}
+Obere Zeile: Holm-p des Haupttests über alle drei Kreistypen (dunkel = unter 0,05). Felder: IRR dünn besiedelt ÷ Großstadt, fett mit \*: 95-%-Intervall ohne 1 (unkorrigiert). \* W8: 0,13 mit räumlichem Effekt.
+:::
+
+## Fazit: Der Kreistyp-Zusammenhang ist moderat und hängt von Alter und Welle ab {#modell-fazit .modellierung-slide .hm-slide background-color="#FAFCFC"}
+
+:::: {.hm-fazit}
+::: {.hm-fazit-karte}
+[1 · Altersabhängig]{.hm-tag}
+
+Der Kreistyp-Effekt unterscheidet sich zwischen den Altersgruppen, deutlich in **W2–W6**.
+:::
+::: {.hm-fazit-karte}
+[2 · Moderat]{.hm-tag}
+
+IRR meist **0,6–1,3**, kein durchgängiger Gradient von der Großstadt zum dünn besiedelten Kreis.
+:::
+::: {.hm-fazit-karte}
+[3 · Wechselnd]{.hm-tag}
+
+Erst Erwachsene und Ältere auf dem Land höher (**W2–W5**), ab **W5** Kleinkinder niedriger.
+:::
+::::
+
+::: {.modellierung-kernaussage}
+**Zur Forschungsfrage: Der Zusammenhang zwischen Kreistyp und gemeldeter Inzidenz unterscheidet sich zwischen den Altersgruppen und über die Wellen.**
+:::
+
+::: {.modellierung-quelle}
+Beschreibende Zusammenhänge, keine Kausalaussage. A1 ist ein Modellvorschlag; offen sind ein zweiter Kreis-Faktor (Rang 2), die Restkorrelation im Kreis und die Kovariatenwahl.
+:::

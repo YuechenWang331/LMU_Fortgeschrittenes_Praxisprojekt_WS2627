@@ -1,0 +1,37 @@
+## Offene methodische Entscheidungen {#offene-fragen-diskussion .modellierung-slide .diskussion-slide background-color="#FAFCFC"}
+
+:::: {.diskussion-raster}
+::: {.diskussion-bereich}
+::: {.diskussion-titel}
+01 · Modellwahl
+:::
+
+**A1 oder Rang 2?**
+
+Modellgüte, Stabilität und Interpretierbarkeit abwägen.
+:::
+
+::: {.diskussion-bereich}
+::: {.diskussion-titel}
+02 · Modelldiagnostik
+:::
+
+**Wie gehen wir mit verbleibenden Modellabweichungen um?**
+
+Restkorrelation benachbarter Altersgruppen im Kreis und räumliche Restautokorrelation.
+:::
+
+::: {.diskussion-bereich}
+::: {.diskussion-titel}
+03 · Kovariatenauswahl
+:::
+
+**Welche Strukturmerkmale sollen berücksichtigt werden?**
+
+Inhaltliche Begründung und Sensitivitätsanalyse in A1.
+:::
+::::
+
+::: {.modellierung-kernaussage}
+**Diskussionsziel: Festlegung einer begründeten Hauptanalyse und geeigneter Sensitivitätsanalysen.**
+:::

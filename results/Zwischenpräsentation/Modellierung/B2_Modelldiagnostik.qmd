@@ -1,0 +1,136 @@
+## A1 verbessert die Dispersionsmodellierung – offene Diagnosefragen bleiben {#modelldiagnostik .modellierung-slide .modelldiagnostik background-color="#FAFCFC"}
+
+:::: {.modellierung-kennzahlen}
+::: {.modellierung-kennzahl .diagnostik-m1}
+[28,04 → 1,10]{.modellierung-kennzahl-wert}
+Poisson → NB2 (m1)
+[Median der Pearson-Dispersion<br>56 Welle-Alter-Kombinationen]{.diagnostik-kontext}
+:::
+::: {.modellierung-kennzahl}
+[3,41 → 0,99]{.modellierung-kennzahl-wert}
+Vorgängermodell → A1
+[Pearson-Dispersion: W5, 0–5]{.diagnostik-kontext}
+:::
+::: {.modellierung-kennzahl}
+[0,08–0,24]{.modellierung-kennzahl-wert}
+Moran's I (A1)
+[W2–W8: nominal p < 0,05]{.diagnostik-kontext}
+:::
+::::
+
+:::: {.diagnostik-befunde}
+::: {.diagnostik-heatmap}
+
+```{=html}
+<table aria-describedby="diagnostik-farbhinweis">
+  <caption>Pearson-Dispersion nach Altersgruppe und Welle (A1)</caption>
+  <thead>
+    <tr>
+      <th scope="col">Altersgruppe</th>
+      <th scope="col">W1</th>
+      <th scope="col">W2</th>
+      <th scope="col">W3</th>
+      <th scope="col">W4</th>
+      <th scope="col">W5</th>
+      <th scope="col">W6</th>
+      <th scope="col">W7</th>
+      <th scope="col">W8</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">0–5</th>
+      <td>1,03</td>
+      <td>1,05</td>
+      <td>1,06</td>
+      <td>1,05</td>
+      <td>0,99</td>
+      <td>1,00</td>
+      <td>1,03</td>
+      <td>1,02</td>
+    </tr>
+    <tr>
+      <th scope="row">6–17</th>
+      <td>1,08</td>
+      <td>1,04</td>
+      <td>0,99</td>
+      <td>0,95</td>
+      <td>0,96</td>
+      <td>0,99</td>
+      <td>0,97</td>
+      <td>1,02</td>
+    </tr>
+    <tr>
+      <th scope="row">18–39</th>
+      <td>0,98</td>
+      <td class="diagnostik-leicht-niedrig">0,89</td>
+      <td class="diagnostik-leicht-niedrig">0,85</td>
+      <td class="diagnostik-leicht-niedrig">0,88</td>
+      <td class="diagnostik-leicht-niedrig">0,92</td>
+      <td class="diagnostik-leicht-niedrig">0,88</td>
+      <td class="diagnostik-leicht-niedrig">0,86</td>
+      <td class="diagnostik-leicht-niedrig">0,88</td>
+    </tr>
+    <tr class="diagnostik-alter-4059">
+      <th scope="row">40–59</th>
+      <td>0,55</td>
+      <td>0,51</td>
+      <td>0,50</td>
+      <td class="diagnostik-tief">0,31</td>
+      <td class="diagnostik-tief">0,38</td>
+      <td class="diagnostik-tief">0,34</td>
+      <td>0,56</td>
+      <td class="diagnostik-tief">0,40</td>
+    </tr>
+    <tr>
+      <th scope="row">60–69</th>
+      <td class="diagnostik-leicht-niedrig">0,91</td>
+      <td class="diagnostik-leicht-niedrig">0,86</td>
+      <td class="diagnostik-leicht-niedrig">0,91</td>
+      <td>0,96</td>
+      <td class="diagnostik-leicht-niedrig">0,88</td>
+      <td>0,96</td>
+      <td class="diagnostik-leicht-niedrig">0,88</td>
+      <td class="diagnostik-leicht-niedrig">0,90</td>
+    </tr>
+    <tr>
+      <th scope="row">70–79</th>
+      <td class="diagnostik-leicht-niedrig">0,92</td>
+      <td>1,00</td>
+      <td>1,04</td>
+      <td>1,08</td>
+      <td>0,98</td>
+      <td>1,03</td>
+      <td>0,98</td>
+      <td>1,02</td>
+    </tr>
+    <tr>
+      <th scope="row">80+</th>
+      <td>0,97</td>
+      <td>1,00</td>
+      <td>1,05</td>
+      <td>1,03</td>
+      <td>1,00</td>
+      <td>1,02</td>
+      <td>1,02</td>
+      <td>1,06</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+[Deskriptive Farbskala um 1,00 · Dispersionsdiagnose anhand der A1-Bootstrap-Referenzintervalle.]{#diagnostik-farbhinweis}
+:::
+
+::: {.diagnostik-einordnung}
+**Erklärt · 40–59 Jahre**
+0,31–0,56. Alle acht Werte liegen im jeweiligen 95-%-Bootstrap-Referenzintervall von A1.
+
+**Offen · Residualkorrelation**
+W2 · 0–5 und 6–17 im selben Kreis. Beobachtet 0,71. 95-%-Simulationsreferenz von A1 etwa $[-0{,}12;\,0{,}09]$.
+:::
+::::
+
+::: {.modellierung-kernaussage}
+**Beeinflusst die Residualkorrelation im Kreis den Wald-Test Kreistyp × Alter?**
+:::
