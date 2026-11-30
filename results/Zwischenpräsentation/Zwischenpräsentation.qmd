@@ -27,15 +27,13 @@ editor: visual
 ![](Einführung\abbildungen\E03_inzidenz_kreistyp.png){width="80%" fig-align="center"}
 
 ## Aufteilung in Wellen
-![]("..\modellauswahl\figures\fig08_rki_phasen.png"){width="80%" fig-align="center"}
+![](..\modellauswahl\figures\fig08_rki_phasen.png){width="80%" fig-align="center"}
+## Altersprofil in verschiedenen Wellen
+![](..\modellauswahl\figures\fig04_altersprofil_je_welle.png){width="80%" fig-align="center"}
+
 
 ## Heatmap zum Vergleich der Wellen mit dem Alter
 ![](Einführung\abbildungen\E10_Heatmap_welle_alter.png){width="80%" fig-align="center"}
-
-## Actiontitle #5 (Darstellung Altersgruppen und Kreistyp)
-![](){width="80%" fig-align="center"}
-
-## Actiontitle #8 (Modellwahl)
 
 ## Literatur
 
