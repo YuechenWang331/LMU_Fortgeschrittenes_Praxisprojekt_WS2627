@@ -17,7 +17,7 @@
 # Ausgabe: results/modellauswahl/tables/a1diag_kreisfaktor_loao.csv, a1diag_info_verteilung.csv;
 #          data_processed/modellauswahl/a1diag/loao.rds
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")
 library(parallel)
 CORES <- as.integer(Sys.getenv("A1D_CORES", "8"))
 D <- a1_data()

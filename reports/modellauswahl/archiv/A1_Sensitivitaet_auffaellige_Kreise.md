@@ -1,8 +1,10 @@
 # A1 ohne auffällige Kreise: Sensitivitätsanalyse
 
+> **Archiv (01.12.2026):** Diese Analyse liegt über dem Kursniveau und gehört nicht mehr zum Hauptteil. „A1“ bezeichnet hier das frühere Hauptmodell mit Kreis-Faktor (Ladung je Altersgruppe), heute **A1_Faktor**. Das aktuelle A1 hat einen zufälligen Achsenabschnitt je Kreis ([Gesamtbericht](../Modellauswahl_Gesamtbericht.md)). Pfade in diesem Dokument zeigen auf die Archivordner.
+
 **Stand 01.12.2026** · Teilprojekt „Modellauswahl“ · A1 ist der Modellvorschlag des Teilprojekts; die Modellentscheidung trifft die Projektgruppe. Alle alters- und wellenspezifischen Tests in diesem Dokument sind **explorativ**.
 
-> **Bezug:** [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht.md), Abschnitt 15 Punkt 7; [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 5.3 und 9.2 Punkt 3. Ergänzt [`A1_Kalibrierung_Haupttest.md`](A1_Kalibrierung_Haupttest.md) und [`Rang2_Simulationsreferenz.md`](Rang2_Simulationsreferenz.md). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
+> **Bezug:** [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md), Abschnitt 15 Punkt 7; [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 5.3 und 9.2 Punkt 3. Ergänzt [`A1_Kalibrierung_Haupttest.md`](A1_Kalibrierung_Haupttest.md) und [`Rang2_Simulationsreferenz.md`](Rang2_Simulationsreferenz.md). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
 
 ## Kurzfassung
 
@@ -33,7 +35,7 @@ In der simulationsbasierten Residualdiagnostik (Task 01, unbedingte Simulation) 
 
 **Modell:** A1 genau wie in Skript 22 (Formel, NB2, `dispformula ~ 0 + grp`, Optimierer, Randregel θ ≤ 10⁴). Entfernt werden jeweils **alle 7 Zeilen** eines Kreises, nur in der Welle, in der er auffiel. Alles Übrige bleibt gleich.
 
-**Auswahl der Kreise:** Grundlage ist die Liste der auffälligen Beobachtungen aus Task 01 ([`a1diag_simres_ausreisser.csv`](../../results/modellauswahl/tables/a1diag_simres_ausreisser.csv), unbedingte Simulation). Eine Zeile (Kreis × Altersgruppe) ist auffällig, wenn der beobachtete Wert über oder unter allen 1.000 Simulationen liegt.
+**Auswahl der Kreise:** Grundlage ist die Liste der auffälligen Beobachtungen aus Task 01 ([`a1diag_simres_ausreisser.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simres_ausreisser.csv), unbedingte Simulation). Eine Zeile (Kreis × Altersgruppe) ist auffällig, wenn der beobachtete Wert über oder unter allen 1.000 Simulationen liegt.
 
 | Variante | Regel | Kreise je Welle (W1–W8) | zusammen |
 |---|---|---|---:|
@@ -80,9 +82,9 @@ In W1, W5 und W6 enthält „Kern“ genau die sechs im Gesamtbericht genannten 
 | W7 | Olpe (NW) | 18–39 bis 60–69 | niedrig | −4,39 | 0,54 | durchgehend niedrig, wie in W6 |
 | W8 | Schwäbisch Hall (BW) | 18–39 bis 70–79 | niedrig | −3,55 | 0,46 | durchgehend etwa halb so hoch |
 
-„6–17 bis 70–79“ = alle Altersgruppen dazwischen. Die vollständige Liste aller 50 Kreise mit allen Kennzahlen steht in [`a1aus_kreise.csv`](../../results/modellauswahl/tables/a1aus_kreise.csv).
+„6–17 bis 70–79“ = alle Altersgruppen dazwischen. Die vollständige Liste aller 50 Kreise mit allen Kennzahlen steht in [`a1aus_kreise.csv`](../../../results/modellauswahl/archiv/tables/a1aus_kreise.csv).
 
-![Wochenverlauf der Kern-Kreise](../../results/modellauswahl/figures/fig43_a1_ausreisser_verlauf.png)
+![Wochenverlauf der Kern-Kreise](../../../results/modellauswahl/archiv/figures/fig43_a1_ausreisser_verlauf.png)
 
 **Was die Abbildung zeigt:** je Kern-Kreis die wöchentliche Inzidenz über alle Altersgruppen (Linie; orange = in A1 zu hoch, blau = zu niedrig) gegen die übrigen Kreise desselben Bundeslands (grau: mittlere Hälfte, gestrichelt: Median). Jedes Feld hat eine eigene y-Achse.
 
@@ -101,7 +103,7 @@ In W1, W5 und W6 enthält „Kern“ genau die sechs im Gesamtbericht genannten 
 | \|u_k\| > 3 | 17 | 8,6 |
 | \|u_k\| > 3,5 | 11 | 1,5 |
 
-Die Exzess-Kurtosis liegt je Welle bei 0,1–2,2 (W5 am höchsten). Die auffälligen Zeilen aus Task 01 sind deshalb zum größten Teil **Kreise im Rand der u_k-Verteilung**. Ein normalverteilter Kreis-Faktor erzeugt solche Kreise zu selten. Tabelle [`a1aus_kreisfaktor.csv`](../../results/modellauswahl/tables/a1aus_kreisfaktor.csv).
+Die Exzess-Kurtosis liegt je Welle bei 0,1–2,2 (W5 am höchsten). Die auffälligen Zeilen aus Task 01 sind deshalb zum größten Teil **Kreise im Rand der u_k-Verteilung**. Ein normalverteilter Kreis-Faktor erzeugt solche Kreise zu selten. Tabelle [`a1aus_kreisfaktor.csv`](../../../results/modellauswahl/archiv/tables/a1aus_kreisfaktor.csv).
 
 ### 3.2 Haupttest
 
@@ -118,9 +120,9 @@ Die Exzess-Kurtosis liegt je Welle bei 0,1–2,2 (W5 am höchsten). Die auffäll
 | W7 | 28,7 | 28,5 | 25,7 | 0,11 | 0,11 | 0,21 | 0,19 | 0,19 | 0,33 |
 | W8 | 33,8 | 34,6 | 34,6 | 0,040 | 0,032 | 0,032 | 0,10 | 0,086 | 0,085 |
 
-„Holm“ = nominaler p-Wert (χ² mit 18 df), Holm über 8 Wellen innerhalb der Variante. „kalibriert“ = gepoolte Skalierung aus der Kalibrierungsstudie, ebenfalls Holm. Tabelle [`a1aus_haupttest.csv`](../../results/modellauswahl/tables/a1aus_haupttest.csv), dort auch die Tests je Kreistyp.
+„Holm“ = nominaler p-Wert (χ² mit 18 df), Holm über 8 Wellen innerhalb der Variante. „kalibriert“ = gepoolte Skalierung aus der Kalibrierungsstudie, ebenfalls Holm. Tabelle [`a1aus_haupttest.csv`](../../../results/modellauswahl/archiv/tables/a1aus_haupttest.csv), dort auch die Tests je Kreistyp.
 
-![Einfluss der auffälligen Kreise gegen zufällig entfernte Kreise](../../results/modellauswahl/figures/fig42_a1_ausreisser_einfluss.png)
+![Einfluss der auffälligen Kreise gegen zufällig entfernte Kreise](../../../results/modellauswahl/archiv/figures/fig42_a1_ausreisser_einfluss.png)
 
 **Was die Abbildung zeigt:** Links die Variante „Kern“, rechts „Alle“. Oben die Änderung von χ² des Haupttests gegenüber allen 400 Kreisen, unten die größte Änderung eines der 21 Kreistyp-Koeffizienten in Einheiten seines SE. Orange: die auffälligen Kreise entfernt. Grau: ebenso viele zufällig gewählte unauffällige Kreise entfernt (30 Ziehungen je Welle).
 
@@ -135,7 +137,7 @@ Die Exzess-Kurtosis liegt je Welle bei 0,1–2,2 (W5 am höchsten). Die auffäll
 | W7 | −0,1 | −0,4 bis 1,5 | **−3,0** | −1,8 bis 2,1 | Jena −3,8 |
 | W8 | 0,7 | −1,3 bis 1,1 | 0,8 | −2,4 bis 1,9 | Werra-Meißner-Kreis +2,3 |
 
-Fett: außerhalb der 95-%-Spanne der Zufallsziehungen. W5 „Kern“ liegt knapp innerhalb (−3,67 gegen −3,69). Positives Δχ² = Altersunterschied des Kreistyp-Effekts deutlicher. Die Einzelbeiträge stehen für alle 50 Kreise in [`a1aus_kreise.csv`](../../results/modellauswahl/tables/a1aus_kreise.csv).
+Fett: außerhalb der 95-%-Spanne der Zufallsziehungen. W5 „Kern“ liegt knapp innerhalb (−3,67 gegen −3,69). Positives Δχ² = Altersunterschied des Kreistyp-Effekts deutlicher. Die Einzelbeiträge stehen für alle 50 Kreise in [`a1aus_kreise.csv`](../../../results/modellauswahl/archiv/tables/a1aus_kreise.csv).
 
 - **Den Haupttest bewegen kaum die Kern-Kreise.** Weicht ein Kreis in allen Altersgruppen gleich stark ab, verschiebt sich nur sein Niveau. Das nimmt der Kreis-Faktor auf, das Altersmuster bleibt. Von den 11 Kern-Kreisen ändern nur Bitburg-Prüm (W3, +3,3) und Vechta (W5, −2,8) χ² um mehr als 1.
 - **Entscheidend sind Kreise mit Abweichungen in einzelnen Altersgruppen.** Sie fallen nur in der Variante „Alle“ heraus:
@@ -159,7 +161,7 @@ Die 21 Kreistyp-Koeffizienten je Welle ändern sich wenig:
 | W7 | 0,005 | 0,13 | 0,18 | 0,035 | 0,52 | 0,39 |
 | W8 | 0,018 | 0,30 | 0,17 | 0,020 | 0,42 | 0,30 |
 
-Δ auf der log-IRR-Skala. „Zufall 95 %“ = 95-%-Quantil der größten Änderung (in SE) über die 30 Zufallsziehungen. Tabellen [`a1aus_koeffizienten.csv`](../../results/modellauswahl/tables/a1aus_koeffizienten.csv) (alle Koeffizienten) und [`a1aus_koef_zusammenfassung.csv`](../../results/modellauswahl/tables/a1aus_koef_zusammenfassung.csv).
+Δ auf der log-IRR-Skala. „Zufall 95 %“ = 95-%-Quantil der größten Änderung (in SE) über die 30 Zufallsziehungen. Tabellen [`a1aus_koeffizienten.csv`](../../../results/modellauswahl/archiv/tables/a1aus_koeffizienten.csv) (alle Koeffizienten) und [`a1aus_koef_zusammenfassung.csv`](../../../results/modellauswahl/archiv/tables/a1aus_koef_zusammenfassung.csv).
 
 - **Klein:** Ohne die Kern-Kreise ändert sich kein Koeffizient um mehr als 0,023 (rund 2 % auf der IRR-Skala) oder 0,50 SE. Ohne alle auffälligen Kreise sind es höchstens 0,057 (rund 6 %) bzw. 0,75 SE.
 - **Mehr als beim Weglassen zufälliger Kreise:** In 4 von 8 Wellen (Kern) bzw. 6 von 8 (Alle) ist die größte Änderung größer als in allen 30 Zufallsziehungen. Das ist zu erwarten: Extreme Kreise haben mehr Hebel als durchschnittliche.
@@ -175,7 +177,7 @@ Die 21 Kreistyp-Koeffizienten je Welle ändern sich wenig:
 | Pearson-Dispersion über der Referenz (von 56) | 30 | 29 | 29 | 30 / 30 |
 | Pearson-Dispersion unter der Referenz (von 56) | 0 | 0 | 0 | 0 / 0 |
 
-Tabelle [`a1aus_diagnose.csv`](../../results/modellauswahl/tables/a1aus_diagnose.csv). Referenz = 95-%-Bereich des parametrischen Bootstraps von A1 aus Task 01.
+Tabelle [`a1aus_diagnose.csv`](../../../results/modellauswahl/archiv/tables/a1aus_diagnose.csv). Referenz = 95-%-Bereich des parametrischen Bootstraps von A1 aus Task 01.
 
 **Nein.** Obwohl die Auswahl über die Residuen von A1 die Diagnose begünstigt (Abschnitt 2), liegen ohne alle 50 auffälligen Kreise immer noch 123 von 168 Residualkorrelationen außerhalb der Referenz. Bei benachbarten Altersgruppen ändert sich nichts (39 von 48). Die zu starke Abhängigkeit benachbarter Altersgruppen betrifft also die **Masse der Kreise** und nicht einzelne Ausreißer. Das passt zur Kalibrierungsstudie und zu Rang 2: A1 bildet die Abhängigkeit zwischen den Altersgruppen eines Kreises nicht vollständig ab, und auch zwei Faktoren reichen dafür nicht.
 
@@ -200,25 +202,25 @@ Tabelle [`a1aus_diagnose.csv`](../../results/modellauswahl/tables/a1aus_diagnose
 
 | Skript | Inhalt | Laufzeit (macOS, aarch64, 10 Kerne, `AUS_CORES=9`) |
 |---|---|---|
-| [`31_ausreisser_01_fit.R`](../../Scripts/modellauswahl/31_ausreisser_01_fit.R) | Auswahl der Kreise; 554 Anpassungen von A1: voll, Kern, Alle (24), Zufallsreferenz (480), einzeln (50) | rund 26 min (24 Varianten 1,1 min; Zufallsreferenz 22,2 min; einzeln 2,6 min) |
-| [`31_ausreisser_02_auswertung.R`](../../Scripts/modellauswahl/31_ausreisser_02_auswertung.R) | Kontrolle gegen A1, Daten zu den Kreisen, Tabellen, Abbildungen | rund 10 s |
+| [`31_ausreisser_01_fit.R`](../../../Scripts/modellauswahl/archiv/31_ausreisser_01_fit.R) | Auswahl der Kreise; 554 Anpassungen von A1: voll, Kern, Alle (24), Zufallsreferenz (480), einzeln (50) | rund 26 min (24 Varianten 1,1 min; Zufallsreferenz 22,2 min; einzeln 2,6 min) |
+| [`31_ausreisser_02_auswertung.R`](../../../Scripts/modellauswahl/archiv/31_ausreisser_02_auswertung.R) | Kontrolle gegen A1, Daten zu den Kreisen, Tabellen, Abbildungen | rund 10 s |
 
 **Kontrollen im Auswertungsskript:**
 
 - Die Variante „voll“ reproduziert den Haupttest aus der Kalibrierungsstudie (χ²) sowie Residualkorrelationen und Dispersion aus Task 01 (χ² auf 10⁻⁶, Residualkorrelationen und Dispersion auf 10⁻⁸ genau).
 - „Kern“ enthält in W1, W5 und W6 genau die im Gesamtbericht genannten Kreise.
 - Der Anteil ohne Alter für Vechta (W5) stimmt mit dem Gesamtbericht überein (16 %).
-- Alle 554 Anpassungen sind konvergiert, die Hessematrix ist positiv definit ([`a1aus_konvergenz.csv`](../../results/modellauswahl/tables/a1aus_konvergenz.csv)).
+- Alle 554 Anpassungen sind konvergiert, die Hessematrix ist positiv definit ([`a1aus_konvergenz.csv`](../../../results/modellauswahl/archiv/tables/a1aus_konvergenz.csv)).
 - Randregel: In W4–W6 wird θ für 40–59 wie in A1 auf 10⁴ gesetzt. In 5 Anpassungen in W5 (darunter „Alle“) lag die Schätzung knapp darunter (rund 9.400–9.930) und blieb frei. Das ist praktisch dieselbe Varianz.
 
 **Ausführen** (aus dem Projektordner):
 
 ```bash
-LANG=de_DE.UTF-8 AUS_CORES=9 Rscript Scripts/modellauswahl/31_ausreisser_01_fit.R
+LANG=de_DE.UTF-8 AUS_CORES=9 Rscript Scripts/modellauswahl/archiv/31_ausreisser_01_fit.R
 ```
 
 ```bash
-LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/31_ausreisser_02_auswertung.R
+LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/archiv/31_ausreisser_02_auswertung.R
 ```
 
 **Einstellungen für 01:** `AUS_CORES` (Standard 8), `AUS_NRAND` (Zufallsziehungen je Welle und Größe, Standard 30), `AUS_REFIT=1` (alles neu anpassen). Vorhandene Ergebnisse werden übersprungen; jede Zufallsziehung hat ihren eigenen Seed. Die Skripte sind **nicht** in `run_all.R` eingetragen. Das Auswertungsskript braucht die Tabellen aus Task 01 (`a1diag_simres_ausreisser.csv`, `a1diag_boot_residkorrelation.csv`, `a1diag_boot_dispersion.csv`) und aus der Kalibrierung (`a1kal_beobachtet.csv`, `a1kal_p_empfindlichkeit.csv`) und bricht ohne UTF-8-Locale ab.
@@ -227,7 +229,7 @@ LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/31_ausreisser_02_auswertung.R
 
 - **Abbildungen** (`results/modellauswahl/figures/`): `fig42_a1_ausreisser_einfluss.png`, `fig43_a1_ausreisser_verlauf.png`.
 - **Tabellen** (`results/modellauswahl/tables/`, Präfix `a1aus_`): `konvergenz`, `kreise`, `kreisfaktor`, `haupttest`, `koeffizienten`, `koef_zusammenfassung`, `diagnose`.
-- **Objekte** (`data_processed/modellauswahl/ausreisser/`, 2,3 MB):
+- **Objekte** (`data_processed/modellauswahl/archiv/ausreisser/`, 2,3 MB):
   - `fit_<Variante>_<Welle>_<Ziehung>.rds` je Anpassung: entfernte Kreise, Kreistyp-Koeffizienten mit SE, Wald-Tests, θ, Ladungen, Pearson-Dispersion, Residualkorrelationen.
   - Bei Ziehung 00 zusätzlich die bedingten Modi u_k.
   - Die Objekte enthalten keine Fallzahlen.

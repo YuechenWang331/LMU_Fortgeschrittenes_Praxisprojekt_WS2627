@@ -23,7 +23,7 @@
 # Einstellungen: AUS_CORES (Standard 8), AUS_NRAND (Ziehungen je Welle und Groesse, Standard 30).
 # Auswertung: 31_ausreisser_02_auswertung.R
 
-source("Scripts/modellauswahl/29_kalib_00_funs.R")      # a1_data, fit_main, fit_ok, a1_extract, pearson_disp_stats, wald_kt, ...
+source("Scripts/modellauswahl/archiv/29_kalib_00_funs.R")      # a1_data, fit_main, fit_ok, a1_extract, pearson_disp_stats, wald_kt, ...
 library(parallel)
 
 AUS_DIR <- file.path(DIR_CLEAN, "ausreisser")

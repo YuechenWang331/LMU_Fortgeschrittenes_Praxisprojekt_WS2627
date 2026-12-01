@@ -2,17 +2,15 @@
 
 **Stand: 01.12.2026** · Teilprojekt „Modellauswahl“ im Gruppen-Repo · **Arbeitsstand, kein beschlossenes Modell:** A1 ist ein Vorschlag. Welches Modell wir verwenden, entscheidet die Gruppe; das gewählte Modell stellen wir in der Zwischenpräsentation (04.12.2026) vor. Alle Ergebnisse sind vorläufig (Kovariatensatz nicht festgelegt, noch nicht mit Finn abgestimmt).
 
-**Neu seit 26.11.2026:** simulationsbasierte Residualdiagnostik von A1 ([11.1](#111-passt-a1-zu-den-daten)), Poisson gegen NB2 in allen 56 m1-Zellen ([9, Schritt 2](#schritt-2-überdispersion--negativ-binomial)), A1 mit sieben Kovariatensätzen einschließlich ergänztem Tourismus 2020 ([12.4](#124-a1-mit-sieben-kovariatensätzen)). Die Tabellen in Abschnitt 0, 14 und 15 sind entsprechend aktualisiert.
+**Neu am 01.12.2026:** Das Projekt ist auf das Niveau der Kurse zurückgeführt (Lineare Modelle, Konzepte der statistischen Modellierung, Inferenz). A1 ist jetzt ein **negativ-binomiales GLMM mit zufälligem Achsenabschnitt je Kreis**, getestet mit einem **LR-Test** und Holm-Korrektur. Analysen über diesem Niveau stehen nicht mehr in diesem Bericht, sondern im Archiv ([11.3](#113-im-archiv-analysen-über-dem-kursniveau)).
 
 > **Wozu dieses Dokument?** Es zeigt allen in der Gruppe, wo dieser Teil steht: was gemacht wurde, welche Probleme aufgetreten sind, **welche gelöst und welche offen sind**, welche Modelle gerechnet wurden und warum derzeit A1 vorgeschlagen wird. Es ist die Grundlage für die gemeinsame Modellentscheidung.
 >
-> **Abschnitt 0 (ca. drei Seiten) reicht für die Diskussion.** Die Abschnitte 1–17 sind das ausführliche Archiv mit allen Belegen, Abbildungen und Vergleichen, auch den Wegen, die nicht funktioniert haben (damit sie niemand ein zweites Mal geht). Jede Aussage verweist auf das Skript, die Tabelle oder die Abbildung, aus der sie stammt.
+> **Abschnitt 0 reicht für die Diskussion.** Die Abschnitte 1–17 enthalten die Belege, Abbildungen und Vergleiche, auch die Wege, die nicht funktioniert haben (damit sie niemand ein zweites Mal geht). Jede Aussage verweist auf das Skript, die Tabelle oder die Abbildung, aus der sie stammt.
 >
-> **Sprachgebrauch:** „A1“ bzw. „Hauptmodell A1“ heißt in diesem Dokument immer **vorgeschlagenes** Hauptmodell. Datei- und Skriptnamen wie `22_main_model_tmb.R` oder `fig27_hauptmodell_…` stammen aus der Arbeitsphase und bedeuten keine Entscheidung. „m1“ ist das Ausgangsmodell (56 getrennte Modelle), nicht A1.
+> **Sprachgebrauch:** „A1“ heißt in diesem Dokument immer **vorgeschlagenes** Hauptmodell. Datei- und Skriptnamen wie `22_main_model_tmb.R` oder `fig27_hauptmodell_…` stammen aus der Arbeitsphase und bedeuten keine Entscheidung. „m1“ ist das Ausgangsmodell (56 getrennte Modelle), nicht A1.
 >
-> Noch ausführlicher (Zwischenstände, technische Details): [`phase1_datenaudit.md`](phase1_datenaudit.md), [`phase2_deskriptiv.md`](phase2_deskriptiv.md), [`phase3_modelle.md`](phase3_modelle.md) (Teil 1–12). Diese drei Dateien sind die laufend geführte Arbeitsdokumentation; dieses Dokument fasst sie zusammen.
->
-> Einzelberichte (30.11.2026), hier zusammengefasst: [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md) (Skripte 26), [`Poisson_vs_NB2_m1.md`](Poisson_vs_NB2_m1.md) (Skript 27), [`A1_Kovariatensaetze.md`](A1_Kovariatensaetze.md) (Skripte 28).
+> Noch ausführlicher (Zwischenstände, technische Details): [`phase1_datenaudit.md`](phase1_datenaudit.md), [`phase2_deskriptiv.md`](phase2_deskriptiv.md), [`phase3_modelle.md`](phase3_modelle.md) (Teil 1–12). Einzelbericht: [`Poisson_vs_NB2_m1.md`](Poisson_vs_NB2_m1.md) (Skript 27). Die frühere, ausführliche Fassung dieses Berichts mit allen Zusatzanalysen liegt im Archiv: [`archiv/Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md`](archiv/Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md).
 
 ## Inhalt
 
@@ -28,7 +26,7 @@
 8. [Der Weg zum Modellvorschlag A1 (Stufe 1–6)](#8-der-weg-zum-modellvorschlag-a1-stufe-16)
 9. [Der Modellvorschlag A1 Schritt für Schritt](#9-der-modellvorschlag-a1-schritt-für-schritt)
 10. [Ergebnisse von A1 (vorläufig)](#10-ergebnisse-von-a1-vorläufig)
-11. [Modellgüte, Robustheit und Alternativen (Option D, Option III)](#11-modellgüte-robustheit-und-alternativen-option-d-option-iii)
+11. [Modellgüte und Robustheit](#11-modellgüte-und-robustheit)
 12. [Kovariaten: Auswahl und Sensitivität](#12-kovariaten-auswahl-und-sensitivität)
 13. [Was nicht funktioniert hat](#13-was-nicht-funktioniert-hat)
 14. [Annahmen und Einschränkungen](#14-annahmen-und-einschränkungen)
@@ -40,12 +38,11 @@
 
 ## 0. Für die Gruppe: Stand in Kürze
 
-
 ### 0.1 Was in diesem Teil gemacht wurde
 
-Untersucht wurde für jede der acht Wellen, ob der Zusammenhang zwischen dem BBSR-Kreistyp und der gemeldeten COVID-19-Inzidenz je nach Altersgruppe unterschiedlich ausfällt. Dazu wurden zunächst getrennte Modelle je Welle und Altersgruppe gerechnet, anschließend die sieben Altersgruppen je Welle in einem Modell zusammengeführt und die Varianzannahmen geprüft. Als Hauptmodell wird **A1** vorgeschlagen, weil es die Abhängigkeit der Altersgruppen innerhalb eines Kreises und ihre unterschiedlich starke Streuung berücksichtigt. Mit dem aktuellen Kovariatensatz zeigen sich in W3 bis W6 in allen geprüften Spezifikationen Unterschiede zwischen den Altersgruppen (auch mit räumlichem Effekt und mit zwei Kreis-Faktoren), in W2 in drei von vier. Die Einordnung von W2 und W8 hängt von der Modellspezifikation ab. Mit anderen inhaltlich begründeten Kovariatensätzen bleibt der Test in W2–W6 signifikant; die Höhe der Kreistyp-Effekte hängt dagegen vom Kovariatensatz ab ([12.4](#124-a1-mit-sieben-kovariatensätzen)). Modell und Kovariatensatz legen wir gemeinsam fest.
+Untersucht wurde für jede der acht Wellen, ob der Zusammenhang zwischen dem BBSR-Kreistyp und der gemeldeten COVID-19-Inzidenz je nach Altersgruppe unterschiedlich ausfällt. Dazu wurden zunächst getrennte Modelle je Welle und Altersgruppe gerechnet, anschließend die sieben Altersgruppen je Welle in einem Modell zusammengeführt und die Varianzannahmen geprüft. Als Hauptmodell wird **A1** vorgeschlagen: ein negativ-binomiales GLMM je Welle mit **zufälligem Achsenabschnitt je Kreis** (verbindet die Altersgruppen eines Kreises) und **eigenem θ je Altersgruppe** (unterschiedlich starke Streuung). In W3 bis W6 unterscheidet sich der Kreistyp-Effekt deutlich zwischen den Altersgruppen, in W2 und W8 nur als Hinweis, in W1 und W7 nicht. Die Höhe der Kreistyp-Effekte hängt vom Kovariatensatz ab, der noch festzulegen ist ([12](#12-kovariaten-auswahl-und-sensitivität)).
 
-**Umfang dieses Teilprojekts:** Datenaufbereitung (COVID-Fälle, Bevölkerung, Strukturmerkmale), Welleneinteilung, deskriptive Auswertung, Vergleich der Urbanisierungsmaße, Modellanpassung und Diagnose (einschließlich simulationsbasierter Residualdiagnostik von A1), drei Alternativen (Option D, Option III, A1 mit zwei Kreis-Faktoren), Sensitivität von A1 gegenüber dem Kovariatensatz. Alles ist mit den Skripten in `Scripts/modellauswahl/` reproduzierbar ([Abschnitt 3](#3-ordner-dateien-ausführen-und-reproduzierbarkeit)).
+**Umfang dieses Teilprojekts:** Datenaufbereitung (COVID-Fälle, Bevölkerung, Strukturmerkmale), Welleneinteilung, deskriptive Auswertung, Vergleich der Urbanisierungsmaße, Modellanpassung und Diagnose, Sensitivität gegenüber Raumeffekt und Kovariaten. Alles ist mit den Skripten in `Scripts/modellauswahl/` reproduzierbar ([Abschnitt 3](#3-ordner-dateien-ausführen-und-reproduzierbarkeit)).
 
 | | |
 |---|---|
@@ -53,8 +50,8 @@ Untersucht wurde für jede der acht Wellen, ob der Zusammenhang zwischen dem BBS
 | **Einheit** | 400 Kreise × 7 Altersgruppen × 8 Wellen (W1–W8, März 2020 bis März 2023) |
 | **Zielgröße** | gemeldete Fälle je Kreis × Altersgruppe × Welle, Offset log(Bevölkerung) → kumulative Inzidenz der Welle |
 | **Urbanisierung** | BBSR-Siedlungsstruktureller Kreistyp (4 Stufen, Referenz kreisfreie Großstadt) |
-| **Vorschlag A1** | je Welle ein negativ-binomiales GLMM über alle 7 Altersgruppen; Kreistyp, Bundesland und Kovariaten **altersspezifisch**; ein Kreis-Faktor mit Ladung je Altersgruppe; **eigenes θ je Altersgruppe** (`glmmTMB`) |
-| **Haupttest** | Wald-Test „Kreistyp-Effekt in allen Altersgruppen gleich“ (18 Kontraste) je Welle, Holm über 8 Wellen |
+| **Vorschlag A1** | je Welle ein negativ-binomiales GLMM über alle 7 Altersgruppen; Kreistyp, Bundesland und Kovariaten **altersspezifisch**; **zufälliger Achsenabschnitt je Kreis**; **eigenes θ je Altersgruppe** (`glmmTMB`) |
+| **Haupttest** | LR-Test „Kreistyp-Effekt in allen Altersgruppen gleich“ (Modell mit gegen ohne Kreistyp × Alter, df 18) je Welle, Holm über 8 Wellen |
 
 ### 0.2 Wie es zum Vorschlag A1 kam
 
@@ -67,17 +64,12 @@ Jede Stufe hat ein Problem der vorigen gelöst. Die meisten Ansätze werden weit
 | 2 | GAM mit Einzelalter 0–79 | Effekt ohne feste Altersgrenzen; dieselben Muster | **Ergänzung** (Wunsch von Dr. Klima) | [Stufe 2](#stufe-2-gam-mit-einzelalter-ergänzung-teil-2) |
 | 3 | m1 + räumlicher Effekt (MRF) | Residuen von m1 räumlich autokorreliert (Moran's I Median 0,20); Kreistyp-Effekte bleiben stabil (r = 0,95) | **Diagnose, Sensitivität** | [Stufe 3](#stufe-3-räumliche-struktur-teil-4) |
 | 4 | ein Modell je Welle für alle 7 Altersgruppen, **gemeinsames θ**, Kreis-Effekt + MRF | Kreistyp × Alter erstmals direkt getestet; aber ein θ passt nicht: Pearson-Dispersion 0–5 bis **3,41** (W5), 80+ in allen acht Wellen über 1,6 → KI genau bei der Kernaussage zu schmal | **Sensitivität** (räumlicher Effekt); vom 21. bis 24.11. der Arbeitsvorschlag | [Stufe 4](#stufe-4-ein-gemeinsames-modell-aller-altersgruppen-gemeinsames-θ--mrf-teil-5) |
-| 5 | θ je Altersgruppe **und** Raumeffekt mit `mgcv`/`glmmTMB` (A2, A1s) | zu langsam bzw. Hessematrix nicht positiv definit | **abgebrochen**; später mit INLA gelöst (Option III) | [Stufe 5](#stufe-5-θ-je-altersgruppe-und-raumeffekt--was-nicht-ging) |
-| 6 | **A1:** wie Stufe 4, aber θ je Altersgruppe und Kreis-Faktor mit Ladung je Altersgruppe, ohne MRF | Dispersion passt (W5, 0–5: 3,41 → **0,99**); die Altersgruppen eines Kreises bleiben verbunden → Test möglich | **Vorschlag Hauptmodell** | [9](#9-der-modellvorschlag-a1-schritt-für-schritt), [10](#10-ergebnisse-von-a1-vorläufig) |
-| – | Option III: A1 + räumlicher Kreis-Faktor (BYM2, INLA) | dieselben Muster; Tests gleich außer W8 | **Sensitivität** (Raum), mögliche Alternative | [11.3](#113-option-iii-a1-mit-räumlichem-kreis-effekt-inla) |
-| – | Simulationsbasierte Residualdiagnostik von A1 (Skripte 26, parametrischer Bootstrap 8 × 500) | niedrige Pearson-Dispersion von 40–59 ist unter A1 erwartbar; benachbarte Altersgruppen eines Kreises korrelieren aber stärker, als A1 erzeugt | **Diagnose** | [11.1](#111-passt-a1-zu-den-daten) |
-| – | **A1 mit zwei Kreis-Faktoren** („Rang 2“, Skript 25) | nach A1 korrelieren die Residuen benachbarter Altersgruppen desselben Kreises noch (z. B. 0–5 mit 6–17 bis 0,71, außerhalb der A1-eigenen Simulationsreferenz); mit zwei Faktoren AIC in allen Wellen um 228–421 besser, Kreistyp-Effekte fast gleich (r = 0,998); Tests gleich außer W2 (lokale Optima) und W8 | **Kandidat**, offen für die Gruppenentscheidung | [11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2) |
-| – | Option D: ein Modell über alle 8 Wellen | prüft „ändert sich das Altersmuster über die Wellen?“ in **einem** Test (p ≈ 10⁻¹⁶); Bundesland dort teils zufällig → andere Adjustierung als A1 | **Option** für die Frage nach den Verläufen | [11.4](#114-option-d-ein-modell-über-alle-wellen) |
-| – | A1 mit sieben Kovariatensätzen (Skripte 28) | Haupttest mit den Confounder-Sätzen K1–K3 in W2–W6 signifikant, Altersmuster fast gleich; das Niveau der Kreistyp-Effekte verschiebt sich; mit allen 26 Merkmalen r = 0,63 (wie m1) | **Sensitivität** (Kovariaten) | [12.4](#124-a1-mit-sieben-kovariatensätzen) |
+| 5 | θ je Altersgruppe **und** Raumeffekt mit `mgcv`/`glmmTMB` | zu langsam bzw. Hessematrix nicht positiv definit | **abgebrochen**; Raumeffekt bleibt Sensitivität (Stufe 4) | [Stufe 5](#stufe-5-θ-je-altersgruppe-und-raumeffekt--was-nicht-ging) |
+| 6 | **A1:** wie Stufe 4, aber θ je Altersgruppe und zufälliger Achsenabschnitt je Kreis, ohne MRF; LR-Test | Dispersion passt (W5, 0–5: 3,41 → **1,00**); die Altersgruppen eines Kreises bleiben verbunden → Test möglich | **Vorschlag Hauptmodell** | [9](#9-der-modellvorschlag-a1-schritt-für-schritt), [10](#10-ergebnisse-von-a1-vorläufig) |
 | – | Ankunftszeit (Kaplan-Meier, Cox) | Unterschiede liegen im Niveau, kaum im Zeitpunkt; stark schwellenabhängig | **Ergänzung** (Anhang) | [5.3](#53-was-dabei-verloren-geht-und-wie-wir-es-geprüft-haben) |
 | – | datengetriebene Clustertypologie | keine Clusterstruktur; schlechter als gar kein Raummaß | **verworfen** | [7.5](#75-datengetriebene-typologie-clusteranalyse--verworfen) |
 
-**Warum gerade A1:** Das gemeinsame θ hat die Streuung genau in den beiden Gruppen unterschätzt, auf die es ankommt (0–5 und 80+). Ein eigenes θ je Altersgruppe ändert die Standardfehler um 15–30 %, der räumliche Effekt nur um 1–3 % ([Stufe 5](#stufe-5-θ-je-altersgruppe-und-raumeffekt--was-nicht-ging)). A1 behebt das größere Problem und behält den gemeinsamen Test über die Altersgruppen. **Preis:** In A1 bleibt räumliche Autokorrelation in den Kreis-Residuen (Moran's I 0,04–0,24, signifikant in W2–W8). Option III modelliert sie; die Schlüsse ändern sich dort nur bei W8. **Offen** ist außerdem, ob ein zweiter Kreis-Faktor nötig ist: Er passt deutlich besser (AIC), ändert die Kreistyp-Effekte aber kaum ([11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2)). Die simulationsbasierte Diagnose stützt A1 bei der niedrigen Dispersion von 40–59, zeigt aber dieselbe Restkorrelation benachbarter Altersgruppen; ob sie den Haupttest beeinflusst, ist nicht geprüft ([11.1](#111-passt-a1-zu-den-daten)).
+**Warum A1:** Das gemeinsame θ hat die Streuung genau in den beiden Gruppen unterschätzt, auf die es ankommt (0–5 und 80+). Ein eigenes θ je Altersgruppe ändert die Standardfehler um 15–30 %, der räumliche Effekt nur um 1–3 % ([Stufe 5](#stufe-5-θ-je-altersgruppe-und-raumeffekt--was-nicht-ging)). A1 behebt das größere Problem und behält den gemeinsamen Test über die Altersgruppen. Der zufällige Achsenabschnitt je Kreis ist das Standard-GLMM aus den Kursen. **Preis:** In A1 bleibt räumliche Autokorrelation in den Kreis-Residuen (Moran's I 0,05–0,21, signifikant in W2–W8); im Vorgängermodell mit MRF ändern sich die Kreistyp-Effekte dadurch kaum (r = 0,970). Außerdem hängen benachbarte Altersgruppen eines Kreises stärker zusammen, als ein gemeinsamer Kreis-Effekt abbildet; der Test kann deshalb etwas zu liberal sein ([14](#14-annahmen-und-einschränkungen)).
 
 Alle gerechneten Ansätze und Sackgassen im Detail: [Abschnitt 8](#8-der-weg-zum-modellvorschlag-a1-stufe-16) und [Abschnitt 13](#13-was-nicht-funktioniert-hat).
 
@@ -85,75 +77,59 @@ Alle gerechneten Ansätze und Sackgassen im Detail: [Abschnitt 8](#8-der-weg-zum
 
 ![A1: Kreistyp-Effekt je Altersgruppe und Welle](../../results/modellauswahl/figures/fig27_hauptmodell_kreistyp_alter.png)
 
-**Lesebeispiel W5:** Bei gleichem Bundesland und gleichen Kovariaten hat ein dünn besiedelter Kreis gegenüber einer Großstadt bei den 0–5-Jährigen ein Inzidenzverhältnis (IRR) von **0,90** (10 % niedriger), bei 80+ von **1,15** (15 % höher). Genau das meint „der Zusammenhang unterscheidet sich zwischen den Altersgruppen“. Die Striche sind unkorrigierte 95 %-KI **einzelner** IRR; der Test in der Panel-Überschrift prüft für alle drei Kreistypen gemeinsam, ob der Effekt in allen Altersgruppen gleich ist (18 Kontraste). Die Punktschätzer veranschaulichen das Muster. Als einzelner, **explorativer** Kontrast ist bisher nur 80+ gegen 0–5 berechnet: In W5 ist das Verhältnis der beiden IRR (Typ 4) **1,28 [1,16; 1,41]** (unkorrigiertes 95 %-KI, A1). Das ist ein eigener Kontrast und nicht Teil des Haupttests mit 18 Kontrasten; andere Paare sind nicht getestet ([10](#10-ergebnisse-von-a1-vorläufig)). Ausführliche Leseanleitung: [Abschnitt 10](#10-ergebnisse-von-a1-vorläufig).
+**Lesebeispiel W5:** Bei gleichem Bundesland und gleichen Kovariaten hat ein dünn besiedelter Kreis gegenüber einer Großstadt bei den 0–5-Jährigen ein Inzidenzverhältnis (IRR) von **0,90** (10 % niedriger), bei 80+ von **1,15** (15 % höher). Genau das meint „der Zusammenhang unterscheidet sich zwischen den Altersgruppen“. Die Striche sind unkorrigierte 95 %-KI **einzelner** IRR; der Test in der Panel-Überschrift prüft für alle drei Kreistypen gemeinsam, ob der Effekt in allen Altersgruppen gleich ist (LR-Test, 18 df). Die Punktschätzer veranschaulichen das Muster. Als einzelner, **explorativer** Kontrast ist bisher nur 80+ gegen 0–5 berechnet: In W5 ist das Verhältnis der beiden IRR (Typ 4) **1,28 [1,16; 1,41]** (unkorrigiertes 95 %-KI, A1). Das ist ein eigener Kontrast und nicht Teil des Haupttests; andere Paare sind nicht getestet ([10](#10-ergebnisse-von-a1-vorläufig)). Ausführliche Leseanleitung: [Abschnitt 10](#10-ergebnisse-von-a1-vorläufig).
 
-**Test Kreistyp × Alter je Welle, Holm-korrigiert, in vier Spezifikationen** ([`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv), [`inla_tests.csv`](../../results/modellauswahl/tables/inla_tests.csv), [`rank2_tests.csv`](../../results/modellauswahl/tables/rank2_tests.csv); INLA seriell gerechnet, [3.3](#33-reproduzierbarkeit-geprüft)):
+**Test Kreistyp × Alter je Welle** (LR-Test, df 18, Holm über 8 Wellen; [`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv)):
 
-| Welle | A1 (`glmmTMB`) | A1 in INLA, ohne Raumeffekt | A1 + BYM2 (Option III) | A1 mit zwei Kreis-Faktoren (Rang 2) |
-|---|---:|---:|---:|---:|
-| W1 | 0,72 | 0,78 | 0,72 | 0,56 |
-| W2 | 0,0081 | 0,023 | 0,011 | 0,12¹ |
-| W3 | 2,5·10⁻⁷ | 5,1·10⁻⁶ | 9,4·10⁻⁷ | 7,1·10⁻⁶ |
-| W4 | 4,3·10⁻⁵ | 8,0·10⁻⁵ | 3,5·10⁻⁴ | 4,1·10⁻⁵ |
-| W5 | 0,0021 | 0,0037 | 0,011 | 0,0015 |
-| W6 | 3,7·10⁻¹¹ | 1,0·10⁻¹⁰ | 1,4·10⁻¹⁰ | 1,3·10⁻¹¹ |
-| W7 | 0,11 | 0,16 | 0,13 | 0,12 |
-| W8 | **0,040** | **0,075** | **0,13** | **0,024** |
+| Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Holm-p | 0,62 | 0,0044 | 3,1·10⁻⁸ | 1,1·10⁻⁴ | 0,0020 | 2,9·10⁻¹¹ | 0,097 | 0,025 |
 
-¹ Mit zwei Kreis-Faktoren hat W2 zwei lokale Optima (Abstand der Loglikelihood 15). Die bessere Lösung ergibt 0,12, die andere (Standardstart von `glmmTMB`) 0,017 ([11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2)).
-
-- **W3–W6:** in allen vier Spezifikationen unter 5 %.
-- **W1 und W7:** in keiner.
-- **W2:** in A1 und in beiden INLA-Varianten unter 5 %, mit zwei Kreis-Faktoren nicht (0,12; dort abhängig vom lokalen Optimum).
-- **W8:** Schon der Wechsel des Schätzverfahrens (INLA, gerundete Fallzahlen, Test aus Posterior-Ziehungen) hebt p über 5 % (0,075), der Raumeffekt noch weiter (0,13); mit zwei Kreis-Faktoren liegt p darunter (0,024). Laut einer externen Prüfung hängt W8 auch vom genauen Wellenende ab.
-- Vorschlag: **W2 und W8 als „spezifikationsabhängig“** berichten, nicht als signifikant.
-- **Andere Kovariatensätze** (A1, [12.4](#124-a1-mit-sieben-kovariatensätzen)): W2–W6 bleiben mit allen Confounder-Sätzen (K1–K3) signifikant, W1 in keinem Satz. W7 ist nur mit K0 und K3 signifikant, W8 mit K0–K3, aber nicht mit 6 Hauptkomponenten oder allen 26 Merkmalen. W7 ist damit ebenfalls satzabhängig.
+- **W3–W6:** deutlich (Holm-p höchstens 1,1·10⁻⁴).
+- **W2 und W8:** unter 5 %, in weiterführenden Prüfungen über dem Kursniveau aber nicht stabil ([11.3](#113-im-archiv-analysen-über-dem-kursniveau)); W8 ist mit Bonferroni nicht signifikant (0,066). Vorschlag: „deutlich in W3–W6, Hinweise in W2 und W8“.
+- **W1 und W7:** nicht signifikant.
 
 **Was man inhaltlich sieht** (Details in [10](#10-ergebnisse-von-a1-vorläufig)):
-- Kleine Kinder (0–5) haben in dünn besiedelten Kreisen in W1 und W5–W8 eine niedrigere Inzidenz als in Großstädten (IRR 0,63–0,90).
+- Kleine Kinder (0–5) haben in dünn besiedelten Kreisen in W1 und W5–W8 eine niedrigere Inzidenz als in Großstädten (IRR 0,61–0,90).
 - Erwachsene und Ältere liegen in ländlichen Kreisen in W2–W4 höher (80+ in W2/W3: 1,30/1,31).
-- Typ 2–4 liegen in 47 von 56 Zellen (Welle × Altersgruppe) auf **derselben Seite** der Großstadt. Eine strikt geordnete Abstufung Großstadt < Typ 2 < Typ 3 < Typ 4 (bzw. umgekehrt) gibt es aber nur in 17 von 56 Zellen ([`main_kt_coef.csv`](../../results/modellauswahl/tables/main_kt_coef.csv), Punktschätzer). Es ist also eher „gleiche Richtung“ als ein sauberer Stadt–Land-Gradient.
-- Alles gilt **mit dem bisherigen Kovariatensatz K1** (SGB-II, Anteil 65+, Tourismus). Mit anderen Confounder-Sätzen bleibt das **Altersmuster** fast gleich (r ≥ 0,93); das **Niveau** der IRR verschiebt sich, z. B. dünn besiedelt in W1 (Mittel über die Altersgruppen) 0,78 mit K1 und 0,90 mit PC1 + PC2 ([12.4](#124-a1-mit-sieben-kovariatensätzen)). Aussagen über die Höhe des Stadt–Land-Unterschieds deshalb immer mit dem Kovariatensatz berichten.
+- Typ 2–4 liegen in 48 von 56 Zellen (Welle × Altersgruppe) auf **derselben Seite** der Großstadt. Eine strikt geordnete Abstufung Großstadt < Typ 2 < Typ 3 < Typ 4 (bzw. umgekehrt) gibt es aber nur in 19 von 56 Zellen ([`main_kt_coef.csv`](../../results/modellauswahl/tables/main_kt_coef.csv), Punktschätzer). Es ist also eher „gleiche Richtung“ als ein sauberer Stadt–Land-Gradient.
+- Alles gilt **mit dem vorläufigen Kovariatensatz** (SGB-II, Anteil 65+, Tourismus). Mit mehr Kovariaten werden die Kreistyp-Effekte kleiner (im Ausgangsmodell m1 mit allen 26 Merkmalen: r = 0,68 zu den bisherigen Effekten, [12](#12-kovariaten-auswahl-und-sensitivität)). Aussagen über die Höhe des Stadt–Land-Unterschieds deshalb immer mit dem Kovariatensatz berichten.
 
 ### 0.4 Was gelöst ist und was offen ist
 
 | Thema | Stand | Was gemacht wurde / was fehlt | Details |
 |---|---|---|---|
 | Kreis-Verknüpfung (44 doppelte Namen, Berliner Bezirke, Eisenach) | **gelöst** | Verknüpfung nur über AGS; Berlin zusammengefasst; Eisenach in den Wartburgkreis | [4.1](#41-covid-daten-rki-von-dr-klima), [4.3](#43-strukturmerkmale-genesis-bbsr) |
-| Fälle ohne Altersangabe (einzelne Kreise bis 16 %) | **gelöst** | proportional verteilt; Sensitivität: log-IRR ändern sich um höchstens 0,009 (m1). In A1 ändert das Runden der dadurch nicht ganzzahligen Fallzahlen die Kreistyp-Koeffizienten um höchstens 0,0008 | [4.1](#41-covid-daten-rki-von-dr-klima) |
+| Fälle ohne Altersangabe (einzelne Kreise bis 16 %) | **gelöst** | proportional verteilt; Sensitivität: log-IRR ändern sich um höchstens 0,009 (m1) | [4.1](#41-covid-daten-rki-von-dr-klima) |
 | Bevölkerungsnenner (RKI vs. GENESIS, Bruch ab 2022) | **gelöst** | RKI-Nenner; GENESIS als Sensitivität (höchstens 0,016) | [4.2](#42-bevölkerung-rki--oder-genesis-nenner) |
 | Überdispersion | **gelöst** | negativ-binomiales Modell; in allen 56 m1-Zellen geprüft (Pearson-Dispersion Poisson Median 28,04, NB2 1,10) | [9](#schritt-2-überdispersion--negativ-binomial) |
-| Abhängigkeit der Altersgruppen eines Kreises (Kernfrage direkt testen) | **gelöst in A1** | Kreis-Faktor mit Ladung je Altersgruppe | [9, Schritt 6](#schritt-6-ein-modell-für-alle-altersgruppen--der-kreis-faktor) |
-| unterschiedliche Streuung je Altersgruppe | **gelöst in A1** | θ je Altersgruppe (W5, 0–5: Dispersion 3,41 → 0,99) | [9, Schritt 7](#schritt-7-eigenes-θ-je-altersgruppe) |
+| Abhängigkeit der Altersgruppen eines Kreises (Kernfrage direkt testen) | **gelöst in A1** | zufälliger Achsenabschnitt je Kreis | [9, Schritt 6](#schritt-6-ein-modell-für-alle-altersgruppen--der-kreis-effekt) |
+| unterschiedliche Streuung je Altersgruppe | **gelöst in A1** | θ je Altersgruppe (W5, 0–5: Dispersion 3,41 → 1,00) | [9, Schritt 7](#schritt-7-eigenes-θ-je-altersgruppe) |
 | Konvergenz von A1 | **gelöst** | mehr Iterationen; θ(40–59) in W4–W6 auf 10⁴ festgehalten (numerische Obergrenze, nicht „Poisson“; Effekte ±0,001) | [9, Schritt 7](#schritt-7-eigenes-θ-je-altersgruppe) |
-| räumliche Autokorrelation | **teilweise** | in A1 nicht modelliert; Option III modelliert sie (Schlüsse gleich außer W8); ein altersspezifischer Rest (Kinder) bleibt auch dort | [11.3](#113-option-iii-a1-mit-räumlichem-kreis-effekt-inla) |
-| Restkorrelation benachbarter Altersgruppen desselben Kreises nach A1 (z. B. 0–5 mit 6–17 bis 0,71) | **teilweise** | mit eigener Simulationsreferenz bestätigt (500 Neuanpassungen je Welle): 126 von 168 Paaren × Wellen außerhalb, benachbarte Altersgruppen in allen Wellen zu stark korreliert (W2, 0–5 mit 6–17: 0,71 gegenüber −0,12 bis 0,09). Kandidat mit zwei Kreis-Faktoren gerechnet: AIC deutlich besser, Kreistyp-Effekte fast gleich, Test in W2 und W8 anders; ob nötig, entscheidet die Gruppe. Nicht geprüft: ob Rang 2 die Korrelationen reproduziert | [11.1](#111-passt-a1-zu-den-daten), [11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2) |
-| Kalibrierung des Haupttests bei dieser Restkorrelation | **offen** | ob die Abhängigkeit der Altersgruppen eines Kreises die Standardfehler und den Wald-Test Kreistyp × Alter verzerrt, ist nicht geprüft (Vorschlag: simulationsbasierte Kalibrierung, ergänzend robuste SE) | [15](#15-offene-fragen) |
-| Reproduzierbarkeit von Option III (INLA) | **weitgehend gelöst** | mit mehreren Rechenfäden änderten sich DIC/WAIC stark zwischen identischen Läufen. Seit 26.11. seriell (`INLA_THREADS=1:1`) mit festem Seed je Welle × Modell. Ein zweiter serieller Lauf war in 5 von 8 Wellen identisch; in W1, W3, W8 wich das DIC um bis zu 50 ab (Testschlüsse, φ und Vorzeichen des DIC/WAIC-Vergleichs gleich). Der DIC/WAIC-Vergleich BYM2 vs. iid ist ohnehin nicht eindeutig → nicht für die Modellwahl verwenden | [3.3](#33-reproduzierbarkeit-geprüft), [11.3](#113-option-iii-a1-mit-räumlichem-kreis-effekt-inla) |
-| niedrige Pearson-Dispersion bei 40–59 (0,31–0,56) | **gelöst** | parametrischer Bootstrap mit Neuanpassung (500 je Welle): in allen 8 Wellen im 95-%-Bereich dessen, was A1 selbst erzeugt (p↓ 0,19–0,78). Ursache: 40–59 liefert 47–68 % der Information über den Kreis-Faktor (wegen des großen θ); marginal ist 40–59 nicht unterdispers | [11.1](#111-passt-a1-zu-den-daten) |
-| Pearson-Dispersion der übrigen Altersgruppen (0,85–1,08) | **zu beachten** | gegenüber der A1-eigenen Referenz (Median 0,82–0,99) in 30 von 48 Zellen etwas zu hoch, getrieben von wenigen Kreisen mit großen Residuen; W1 marginal überdispers (1,22). „≈ 1“ ist für bedingte Residuen nicht der Sollwert | [11.1](#111-passt-a1-zu-den-daten) |
+| räumliche Autokorrelation | **teilweise** | in A1 nicht modelliert (Moran's I 0,05–0,21); im Vorgängermodell mit MRF ändern sich die Kreistyp-Effekte kaum (r = 0,970) | [Stufe 4](#stufe-4-ein-gemeinsames-modell-aller-altersgruppen-gemeinsames-θ--mrf-teil-5), [11.1](#111-passt-a1-zu-den-daten) |
+| Zusammenhang benachbarter Altersgruppen eines Kreises über den Kreis-Effekt hinaus | **zu beachten** | ein gemeinsamer Kreis-Effekt bildet ihn nicht ab; der Test ist dadurch möglicherweise etwas zu liberal → W2 und W8 vorsichtig berichten | [14](#14-annahmen-und-einschränkungen) |
+| niedrige Pearson-Dispersion bei 40–59 (0,25–0,61) | **erklärt** | 40–59 hat die meisten Fälle und ein sehr großes θ; der Kreis-Effekt wird vor allem aus dieser Gruppe geschätzt, deshalb sind ihre bedingten Residuen klein | [11.1](#111-passt-a1-zu-den-daten) |
 | LR-Test „θ je Altersgruppe“ bei festgehaltenem θ (W4–W6) | **zu beachten** | die LR-Werte zeigen die Verbesserung; die χ²₆-Verteilung ist am Rand nur näherungsweise gültig | [11.1](#111-passt-a1-zu-den-daten) |
 | Wellen statt Wochen | **Vorschlag, zur Bestätigung durch die Gruppe** | Effekt wechselt zwischen den Wellen das Vorzeichen; wochenweise in W1 41 % Zellen ohne Fall; Timing geprüft | [5](#5-zeitliche-einheit-wellen-statt-wochen) |
 | Kreistyp als Urbanisierungsmaß (statt Lage, Kreisart, Cluster) | **Vorschlag, zur Bestätigung durch die Gruppe** | Lage misst Zentralität, „sehr peripher“ nur 18 Kreise, mit dem Kreistyp kollinear | [7](#7-urbanisierungsmaß-kreistyp-statt-lage-dichte-kreisart-oder-cluster) |
 | Bundesland statt Ost/West; grobes Altersschema | **Vorschlag, zur Bestätigung durch die Gruppe** | Ost/West ist Confounder und zu grob; feines Schema bringt nachweisbar nichts (Test konservativ) | [6.4](#64-kontrolle-des-bundeslands), [4.4](#44-altersgruppen-grob-statt-fein) |
-| **Kovariatensatz** | **Sensitivität geprüft, Auswahl offen – wichtigster Punkt** | A1 mit sieben Sätzen gerechnet. Mit den Confounder-Sätzen K1–K3 bleibt der Haupttest in W2–W6 signifikant und das Altersmuster fast gleich (r ≥ 0,93); das Niveau der Kreistyp-Effekte verschiebt sich (K3: r = 0,88). Mit allen 26 Merkmalen r = **0,63** (m1: 0,68), Haupttest nur noch W3, W6. A1 ist nicht robuster als m1. Offen: Hauptsatz über einen DAG festlegen | [12.4](#124-a1-mit-sieben-kovariatensätzen) |
-| Tourismus 2020 fehlt für 25 Kreise | **gelöst** | ergänzt (2021-Wert × Median-Verhältnis 2020/2021 = 0,966): Kreistyp-Koeffizienten ändern sich um höchstens 0,0007, Holm-p um höchstens 0,0009 | [12.4](#124-a1-mit-sieben-kovariatensätzen) |
+| **Kovariatensatz** | **Auswahl offen – wichtigster Punkt** | vorläufig SGB-II, Anteil 65+, Tourismus; im Ausgangsmodell ändern mehr Kovariaten die Kreistyp-Effekte stark (alle 26 Merkmale: r = 0,68). Vorschlag: Hauptsatz über einen DAG festlegen | [12](#12-kovariaten-auswahl-und-sensitivität) |
+| Tourismus 2020 fehlt für 25 Kreise | **gelöst** | ergänzt (2021-Wert × Median-Verhältnis 2020/2021 = 0,966): Kreistyp-Koeffizienten ändern sich um höchstens 0,0007 | [4.3](#43-strukturmerkmale-genesis-bbsr) |
 | Kreistyp oder Dichte | **offen** | lineare Dichte passt in 5 von 8 Wellen besser; die Muster sind gleich | [7.3](#73-warum-kreistyp-und-nicht-bevölkerungsdichte) |
-| Verläufe über die Wellen | **offen** | A1 vergleicht die Wellen nur beschreibend; Option D testet formal | [11.4](#114-option-d-ein-modell-über-alle-wellen) |
-| Bundesland fest oder zufällig | **offen** | im Vorgängermodell unkritisch (r = 0,99); in Option D wichtig (54 → 33 Signifikanzen) | [11.4](#114-option-d-ein-modell-über-alle-wellen) |
+| Verläufe über die Wellen | **beschreibend** | Vergleich der acht Wellenmodelle (fig27); ein formaler Test über alle Wellen liegt über dem Kursniveau (Archiv) | [10](#10-ergebnisse-von-a1-vorläufig) |
 | Strukturwerte enthalten Pandemiejahre | **offen** | Mittel 2020–2023; Werte von 2019 wären sauberer | [4.3](#43-strukturmerkmale-genesis-bbsr) |
 
 ### 0.5 Was die Gruppe entscheiden muss
 
-**Vor der Zwischenpräsentation**, in dieser Reihenfolge. Die Modelle beantworten verschiedene Fragen und stehen deshalb nicht alle auf einer Liste.
-1. **Hauptanalyse innerhalb einer Welle: A1 oder Rang 2?** Beide schätzen je Welle, ob sich der Kreistyp-Effekt zwischen den Altersgruppen unterscheidet. Rang 2 passt nach AIC deutlich besser, ändert die Kreistyp-Effekte aber kaum und hat lokale Optima (W2) ([11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2)). Die Residualdiagnose zeigt nach A1 eine Abhängigkeit benachbarter Altersgruppen, die ein Faktor nicht abbildet ([11.1](#111-passt-a1-zu-den-daten)); ob Rang 2 sie abbildet, ist nicht geprüft. Das nicht gewählte Modell wird Sensitivitätsanalyse.
-2. **Verläufe über die Wellen: Option D für die formale Antwort?** Option D beantwortet eine andere Frage: Ändert sich das Altersmuster über die Wellen (ein Test, p ≈ 10⁻¹⁶)? Zu entscheiden ist, ob wir diese Frage formal mit D beantworten oder nur beschreibend über die acht Wellenmodelle ([11.4](#114-option-d-ein-modell-über-alle-wellen)).
-3. **Raumeffekt: wie Option III berichten?** Option III ist die räumliche Sensitivitätsanalyse zu A1: gleiche Schlüsse außer W8, DIC/WAIC ohne klares Bild ([11.3](#113-option-iii-a1-mit-räumlichem-kreis-effekt-inla)). Zu entscheiden ist, ob sie im Anhang steht oder im Hauptteil.
+**Vor der Zwischenpräsentation**, in dieser Reihenfolge:
+1. **Hauptmodell A1 bestätigen:** je Welle zufälliger Achsenabschnitt je Kreis, θ je Altersgruppe, LR-Test mit Holm ([9](#9-der-modellvorschlag-a1-schritt-für-schritt)).
+2. **Verläufe über die Wellen** beschreibend über die acht Wellenmodelle berichten (fig27).
+3. **Raumeffekt:** das Vorgängermodell mit MRF ([Stufe 4](#stufe-4-ein-gemeinsames-modell-aller-altersgruppen-gemeinsames-θ--mrf-teil-5)) als Sensitivität im Anhang.
 4. **Festlegungen bestätigen:** Wellen statt Wochen (vgl. das Wochenmodell in [`reports/Modellwahl.md`](../Modellwahl.md)), Kreistyp statt Dichte, Bundesland fest.
 
 **Die zwei inhaltlichen Schwerpunkte der Diskussion:**
-1. **Kovariatensatz:** Welche Merkmale sind Confounder? Vorschlag: über einen DAG festlegen statt über CV/AIC. Der Vergleich in A1 ist gerechnet ([12.4](#124-a1-mit-sieben-kovariatensätzen)): Zwischen K1, K2 und K3 ändert sich die Antwort auf die Kernfrage nicht, nur das Niveau. Zu entscheiden ist der Hauptsatz und ob K4/K5 (mögliche Mediatoren: Pendler, Zentralität) nur als Sensitivität berichtet werden.
-2. **Verläufe über die Wellen:** Reicht der beschreibende Vergleich der acht Wellenmodelle, oder braucht es den formalen Test aus Option D? Wie berichten wir W2 und W8?
+1. **Kovariatensatz:** Welche Merkmale sind Confounder? Vorschlag: über einen DAG festlegen statt über CV/AIC ([12.3](#123-folgerung)). Danach A1 mit diesem Satz neu rechnen (Skript 22, ca. 1 Minute).
+2. **W2 und W8:** als Hinweis berichten, nicht als gesicherten Befund?
 
 Weitere Fragen (auch an Finn): [Abschnitt 15](#15-offene-fragen).
 
@@ -178,19 +154,19 @@ Dr. Klima hat am 12.11.2026 die Altersgruppen (grob 7, fein 13) und eine nicht a
 | Nr. | Teilfrage | Wo beantwortet |
 |---|---|---|
 | F1 | Unterscheidet sich die Inzidenz zwischen Kreistypen, **adjustiert** für Bundesland und Strukturmerkmale – je Welle und Altersgruppe? | A1: Kreistyp-Koeffizienten (IRR), [Abschnitt 10](#10-ergebnisse-von-a1-vorläufig) |
-| F2 | **Ist dieser Unterschied in allen Altersgruppen gleich?** (Kern der Fragestellung) | A1: Wald-Test Kreistyp × Alter je Welle, Holm |
-| F3 | Ändert sich das Muster **über die Wellen** („Verläufe“)? | A1: Vergleich der 8 Wellenmodelle (beschreibend); formal in [Option D](#114-option-d-ein-modell-über-alle-wellen) |
+| F2 | **Ist dieser Unterschied in allen Altersgruppen gleich?** (Kern der Fragestellung) | A1: LR-Test Kreistyp × Alter je Welle, Holm |
+| F3 | Ändert sich das Muster **über die Wellen** („Verläufe“)? | A1: Vergleich der 8 Wellenmodelle (beschreibend) |
 | F4 | Wie sieht der Effekt **ohne feste Altersgrenzen** aus? | GAM mit Einzelalter 0–79 ([Stufe 2](#stufe-2-gam-mit-einzelalter-ergänzung-teil-2)) |
 | F5 | Kommt eine Welle in ländlichen Kreisen **später** an? | Kaplan-Meier/Cox ([5.3](#53-was-dabei-verloren-geht-und-wie-wir-es-geprüft-haben)), nur ergänzend |
-| F6 | Welche weiteren Strukturmerkmale gehören ins Modell? | Auswahl offen (DAG); Sensitivität von A1 gegenüber sieben Sätzen in [12.4](#124-a1-mit-sieben-kovariatensätzen) |
+| F6 | Welche weiteren Strukturmerkmale gehören ins Modell? | Auswahl offen (DAG); Kovariatensätze im Ausgangsmodell verglichen ([12](#12-kovariaten-auswahl-und-sensitivität)) |
 
 ### 1.3 Was A1 beantwortet – und was nicht
 
 | beantwortet | beantwortet **nicht** |
 |---|---|
-| ob sich der Kreistyp-Effekt zwischen Altersgruppen unterscheidet (je Welle, ein Test mit 18 Kontrasten, Holm über 8 Wellen) | **Ursachen** (z. B. Schultests, Kitas, Pflegeheime): ökologische Analyse auf Kreisebene, Aussagen über Kreise, nicht Personen |
+| ob sich der Kreistyp-Effekt zwischen Altersgruppen unterscheidet (je Welle, ein LR-Test mit 18 Freiheitsgraden, Holm über 8 Wellen) | **Ursachen** (z. B. Schultests, Kitas, Pflegeheime): ökologische Analyse auf Kreisebene, Aussagen über Kreise, nicht Personen |
 | Richtung und Größe des Effekts je Kreistyp × Altersgruppe × Welle (IRR gegenüber Großstadt, **im selben Bundesland** und **bei gleichen Kovariaten**) | Infektionen: modelliert wird die **gemeldete** Inzidenz (Testumfang und Teststrategien ändern sich nach Zeit und Alter) |
-| wo die Unterschiede zwischen Altersgruppen am deutlichsten sichtbar sind (Punktschätzer: 0–5 vs. Erwachsene, 80+ in W2/W3; explorativ berechnet ist nur der Kontrast 80+ gegen 0–5) | ob sich das Muster **zwischen** den Wellen signifikant ändert (nur durch Vergleich der Abbildungen → Option D) |
+| wo die Unterschiede zwischen Altersgruppen am deutlichsten sichtbar sind (Punktschätzer: 0–5 vs. Erwachsene, 80+ in W2/W3; explorativ berechnet ist nur der Kontrast 80+ gegen 0–5) | ob sich das Muster **zwischen** den Wellen signifikant ändert (nur durch Vergleich der Abbildungen) |
 | ob der Kreistyp überhaupt mit der Inzidenz zusammenhängt, nur über die einzelnen Koeffizienten (der Haupttest prüft nur *Unterschiede zwischen Altersgruppen*; hätten alle Altersgruppen IRR 1,2, wäre er nicht signifikant) | Timing innerhalb einer Welle (→ Ankunftszeit-Analyse) |
 
 ---
@@ -208,16 +184,15 @@ Dr. Klima hat am 12.11.2026 die Altersgruppen (grob 7, fein 13) und eine nicht a
 | 21.11. | **Ost/West → Bundesland**; Dichte-Quartile gestrichen; **Kreistyp als Hauptmaß**, Dichte als Robustheit, Lage als Zusatz, Kreisart nur deskriptiv | Kollinearität, Interpretierbarkeit, Länder-Konfundierung | 09 |
 | 21.11. | beide Altersschemata gerechnet → **grobes Schema** für die Hauptdarstellung | fein ändert nichts, grob genauer | 15 |
 | 21.11. | getrennte NB-Modelle (m0–m3), GAM mit Einzelalter, räumliche Analyse (Moran's I, MRF), gemeinsames Modell aller Altersgruppen mit MRF als **Arbeitsvorschlag**; PCA/CV, Ankunftszeit, Cluster | – | 12, 13, 16–21 |
-| 24.11. | Prüfung der Anpassung: **gemeinsames θ passt nicht** (0–5, 80+) → **neuer Vorschlag A1 mit θ je Altersgruppe** (`glmmTMB`), MRF-Modell wird Sensitivität | KI bei der Kernaussage zu schmal | 22 |
+| 24.11. | Prüfung der Anpassung: **gemeinsames θ passt nicht** (0–5, 80+) → **neuer Vorschlag mit θ je Altersgruppe** (`glmmTMB`), MRF-Modell wird Sensitivität | KI bei der Kernaussage zu schmal | 22 |
 | 24.11. | GAM-Adjustierung an A1 angeglichen (Bundesland und Kovariaten altersspezifisch) | Übereinstimmung GAM ↔ Gruppenmodelle nur r = 0,70–0,74 | 13, 18 |
 | 24.11. | Eisenach in `04_clean_structural.R` ausdrücklich mit Wartburgkreis zusammengelegt (vorher stillschweigend herausgefallen; Ergebnisse unverändert) | Sauberkeit, Kreistyp-Anzahl 102 statt 103 | 04 |
-| 25.11. | **Option D** (ein Modell über alle Wellen) und **Option III** (A1 + räumlicher BYM2-Effekt, INLA) als Diskussionsoptionen umgesetzt | „Verläufe“ formal testen; θ je Gruppe und Raumeffekt zusammen | 23, 24 |
 | 26.11. | Übernahme ins Gruppen-Repo; dieses Dokument als Grundlage für die Modellentscheidung der Gruppe | Gruppe kennt die Modelle und Probleme noch nicht | dieses Dokument |
-| 26.11. | Nach einer zweiten externen Prüfung: Kontrolle der RKI-Inzidenz mit den Fällen mit Altersangabe; `BOOT_B` im Pipeline-Lauf Pflicht; fig05 mit Pseudo-log-Achse; **INLA seriell** (weitgehend reproduzierbar); **Kandidat A1 mit zwei Kreis-Faktoren** (Skript 25) | Bootstrap-Bänder waren in einem Standardlauf still ersetzt worden; DIC/WAIC nicht reproduzierbar; Restkorrelation benachbarter Altersgruppen nach A1 | 02, 11, 13, 24, 25, `run_all.R` |
-| 30.11. | **Simulationsbasierte Residualdiagnostik von A1** (simulierte Residuen, parametrischer Bootstrap mit 8 × 500 Neuanpassungen, Einfluss der Altersgruppen auf den Kreis-Faktor) | Erklärung der niedrigen Dispersion bei 40–59 war ungeprüft | 26, [Bericht](A1_Simulationsbasierte_Residualdiagnostik.md) |
+| 26.11. | Nach einer zweiten externen Prüfung: Kontrolle der RKI-Inzidenz mit den Fällen mit Altersangabe; `BOOT_B` im Pipeline-Lauf Pflicht; fig05 mit Pseudo-log-Achse | Bootstrap-Bänder waren in einem Standardlauf still ersetzt worden | 02, 11, 13, `run_all.R` |
 | 30.11. | **Poisson gegen NB2 in allen 56 m1-Zellen** | bisher nur das Lehrbeispiel W5, 18–39 | 27, [Bericht](Poisson_vs_NB2_m1.md) |
-| 30.11. | **A1 mit sieben Kovariatensätzen**, darunter Tourismus 2020 ergänzt | Kovariatensensitivität war nur in m1 geprüft | 28, [Bericht](A1_Kovariatensaetze.md) |
-| 30.11.–01.12. | Folien zum Modellteil der Zwischenpräsentation (A1 als Vorschlag, Backup B1–B3 mit Diagnostik und Kovariatensätzen) | Vorstellung am 04.12. | [`results/Zwischenpräsentation/Modellierung/`](../../results/Zwischenpräsentation/Modellierung/) |
+| 25.11.–01.12. | Weiterführende Analysen über dem Kursniveau (flexiblere Kreis-Struktur, Modell über alle Wellen, Bayes-Modell mit Raumeffekt, Simulationen, Kalibrierung, Kovariatensätze, auffällige Kreise) | Robustheit | Archiv ([11.3](#113-im-archiv-analysen-über-dem-kursniveau)) |
+| 30.11.–01.12. | Folien zum Modellteil der Zwischenpräsentation (noch mit der früheren Kreis-Struktur; Backup B1–B3) | Vorstellung am 04.12. | [`results/Zwischenpräsentation/Modellierung/`](../../results/Zwischenpräsentation/Modellierung/) |
+| 01.12. | **Rückführung auf das Kursniveau:** A1 mit zufälligem Achsenabschnitt je Kreis und LR-Test; Zusatzanalysen ins Archiv | Methoden sollen den Kursen entsprechen und in der Gruppe erklärbar sein; gleiche Schlüsse | 22, [Stufe 6](#stufe-6-modellvorschlag-a1-teil-10) |
 | offen | **Modellentscheidung der Gruppe**, danach Vorstellung in der Zwischenpräsentation (04.12.2026) | – | [0.5](#05-was-die-gruppe-entscheiden-muss) |
 
 ---
@@ -230,11 +205,12 @@ Alles liegt in Unterordnern `modellauswahl/`; die übrigen Ordner des Gruppen-Re
 
 | Ordner im Gruppen-Repo | Inhalt |
 |---|---|
-| [`Scripts/modellauswahl/`](../../Scripts/modellauswahl/) | R-Skripte 01–28 (26–28 einzeln auszuführen, nicht in `run_all.R`), `00_setup.R` (Pfade, Konstanten, Hilfsfunktionen, Formeln), `00_theme.R` (Abbildungsstil), `run_all.R` (Pipeline) |
+| [`Scripts/modellauswahl/`](../../Scripts/modellauswahl/) | R-Skripte 01–22 und 27, `00_setup.R` (Pfade, Konstanten, Hilfsfunktionen, Formeln), `00_theme.R` (Abbildungsstil), `run_all.R` (Pipeline) |
 | [`data_processed/modellauswahl/`](../../data_processed/modellauswahl/) | bereinigte Daten und gespeicherte Modelle (`.rds`), von den Skripten erzeugt |
-| [`results/modellauswahl/figures/`](../../results/modellauswahl/figures/) | Abbildungen fig01–fig38 (grob, teils zusätzlich `_fine`; fig30–fig38 aus den Skripten 26–28) |
+| [`results/modellauswahl/figures/`](../../results/modellauswahl/figures/) | Abbildungen fig01–fig27 und fig35 (grob, teils zusätzlich `_fine`) |
 | [`results/modellauswahl/tables/`](../../results/modellauswahl/tables/) | alle Ergebnistabellen (`.csv`) |
-| [`reports/modellauswahl/`](./) | dieses Dokument, die Arbeitsdokumentation Phase 1–3 und die Einzelberichte zu den Skripten 26–28 |
+| [`reports/modellauswahl/`](./) | dieses Dokument, die Arbeitsdokumentation Phase 1–3 und der Bericht zu Poisson gegen NB2 |
+| `…/modellauswahl/archiv/` (in `Scripts`, `reports`, `results`, `data_processed`) | Analysen über dem Kursniveau, nicht mehr Teil der Pipeline ([`Scripts/modellauswahl/archiv/README.md`](../../Scripts/modellauswahl/archiv/README.md)) |
 | `data_raw/`, `data_geo/` | Rohdaten werden **gemeinsam** genutzt (Byte für Byte identisch mit den Dateien, die schon im Repo liegen; geprüft 26.11.2026); Kreisgrenzen aus `data_geo/landkreise_simplify200.geojson` (BKG VG250, vereinfacht; „© GeoBasis-DE / BKG (Daten verändert)“) |
 
 Die Skripte sind gegenüber der ursprünglichen Arbeitskopie **nur in den Pfaden** angepasst (`Scripts/modellauswahl/`, `data_processed/modellauswahl/`, `results/modellauswahl/`, `data_geo/`). Dazu kommen Beschriftungen („Modellvorschlag A1“ bzw. „Ausgangsmodell m1“ statt „Hauptmodell“). Außerdem rendert `run_all.R --release` hier keine Quarto-Dokumente, weil die Folien nur im Arbeitsordner liegen.
@@ -244,47 +220,27 @@ Die Skripte sind gegenüber der ursprünglichen Arbeitskopie **nur in den Pfaden
 Aus dem Wurzelordner des Gruppen-Repos:
 
 ```bash
-BOOT_B=0   Rscript Scripts/modellauswahl/run_all.R      # gesamte Pipeline, GAM ohne Bootstrap (ca. 1–1,5 Stunden)
+BOOT_B=0   Rscript Scripts/modellauswahl/run_all.R      # gesamte Pipeline, GAM ohne Bootstrap
 BOOT_B=100 Rscript Scripts/modellauswahl/run_all.R      # gesamte Pipeline mit Kreis-Bootstrap wie in den Abbildungen (zusätzlich ca. 20 min)
 BOOT_B=100 Rscript Scripts/modellauswahl/run_all.R 08   # ab Skript 08 (z. B. nach geänderten Wellengrenzen; BOOT_B nötig, weil 13 mitläuft)
 Rscript Scripts/modellauswahl/run_all.R 11              # nur die Abbildungen
-Rscript Scripts/modellauswahl/22_main_model_tmb.R       # nur A1 (ca. 3–4 min); Abbildungen danach mit run_all.R 11
-Rscript Scripts/modellauswahl/run_all.R 22              # A1, Option D, Option III, Rang 2, danach alle Abbildungen
-Rscript Scripts/modellauswahl/run_all.R --release       # Abgabelauf: alles ab 01, BOOT_B = 100, INLA Pflicht
+Rscript Scripts/modellauswahl/22_main_model_tmb.R       # nur A1 (ca. 1 min mit 8 Kernen); Abbildungen danach mit run_all.R 11
+Rscript Scripts/modellauswahl/27_poisson_nb2_m1.R       # Poisson gegen NB2 in allen 56 m1-Zellen (einzeln)
+Rscript Scripts/modellauswahl/run_all.R --release       # Abgabelauf: alles ab 01, BOOT_B = 100
 ```
 
 - Jedes Skript läuft in einem eigenen R-Prozess; Abbruch beim ersten Fehler.
-- Laufzeiten: Skript 23 (Option D) ca. 20–35 min, 24 (INLA, seriell) ca. 5–15 min, 25 (Rang 2) ca. 25 min, 13 mit Bootstrap ca. 20 min.
-- **`BOOT_B` ist Pflicht, sobald `13_gam_age.R` mitläuft** (sonst Abbruch). `BOOT_B=0` ersetzt die gespeicherten Bootstrap-Bänder durch modellbasierte (deutlich zu schmal); `BOOT_B=100` reproduziert die veröffentlichten Bänder. Hintergrund: Ein Standardlauf hatte die Bootstrap-Intervalle früher stillschweigend ersetzt (externe Prüfung 26.11.2026).
-- **INLA (Skript 24) rechnet seriell** (`INLA_THREADS=1:1`, Standard) und ist so weitgehend reproduzierbar (siehe 3.3). Mit mehreren Rechenfäden (z. B. `INLA_THREADS=4:1`) ist es schneller, aber DIC/WAIC ändern sich zwischen identischen Läufen.
-- Skript 25: Zahl der Startwerte über `R2_STARTS` (Standard 5).
-- **Skripte 26–28 sind nicht in `run_all.R`** (die Pipeline bleibt unverändert); sie setzen den Lauf bis Skript 22 voraus. Befehle und Einstellungen stehen in den Einzelberichten. Laufzeiten mit 9 Kernen: Bootstrap `26_a1_diag_03_bootstrap.R` ca. 3,5 Stunden (8 × 500, fortsetzbar), übrige 26er-Skripte je höchstens wenige Minuten; `28_a1_kovsets_01_fit.R` ca. 3,5 min. `28_a1_kovsets_02_auswertung.R` bricht ohne UTF-8-Locale ab (`LANG=de_DE.UTF-8 Rscript …`), weil sonst die Umlaute in den Abbildungen zerstört werden.
-- Pakete: data.table, ggplot2, scales, ragg, MASS, sandwich, mgcv, sf, survival, cluster, glmmTMB; für Skript 24 zusätzlich INLA (nicht auf CRAN: `install.packages("INLA", repos = c(getOption("repos"), INLA = "https://inla.r-inla-download.org/R/stable"))`) und sn. Ohne INLA überspringt `run_all.R` das Skript 24 (mit `--release` Abbruch).
-- Protokoll des letzten Laufs: [`results/modellauswahl/session_info.txt`](../../results/modellauswahl/session_info.txt) – Modus, Git-Stand, gelaufene und übersprungene Skripte, Bootstrap, INLA-Rechenfäden, Startwerte von Skript 25, R- und Paketversionen.
+- **`BOOT_B` ist Pflicht, sobald `13_gam_age.R` mitläuft** (sonst Abbruch). `BOOT_B=0` ersetzt die gespeicherten Bootstrap-Bänder durch modellbasierte (deutlich zu schmal); `BOOT_B=100` reproduziert die veröffentlichten Bänder.
+- Skript 22 rechnet die 8 Wellen parallel (`MAIN_CORES`, Standard 8).
+- Pakete: data.table, ggplot2, scales, ragg, MASS, sandwich, mgcv, sf, survival, cluster, glmmTMB.
+- Protokoll des letzten Laufs: [`results/modellauswahl/session_info.txt`](../../results/modellauswahl/session_info.txt) – Modus, Git-Stand, gelaufene Skripte, Bootstrap, R- und Paketversionen.
 
 ### 3.3 Reproduzierbarkeit (geprüft)
 
 - **24.11.2026:** In einem leeren Ordner, nur mit `scripts/` und `data_raw/`, lief die damalige Pipeline (21 Skripte, ca. 5 Minuten) vollständig durch. 49 von 50 Tabellen waren **Byte für Byte identisch**; die 50. (`gam_age_curves.csv`) hatte identische Schätzer und unterschied sich nur durch die fehlenden Bootstrap-Spalten (ohne `BOOT_B`) und die Zeilenfolge.
 - **26.11.2026 (im Gruppen-Repo):** Alle 27 Skripte lassen sich parsen; `00_setup.R` findet alle Ordner, liest Kovariaten (400 Kreise) und GENESIS-Dateien. `15_compare_schemes.R` und `21_cluster_typology.R` liefen aus dem Gruppen-Repo und erzeugten **dieselben Tabellen Byte für Byte**.
-- **26.11.2026, Wiederholungslauf von A1, Option D und Option III im Gruppen-Repo** (`run_all.R 22`, 44 Minuten; Versionen in `session_info.txt`):
-  - **A1 (Skript 22) und Option D (Skript 23): alle Tabellen und gespeicherten Modelle Byte für Byte identisch.**
-  - **Option III (Skript 24, INLA), damals mit mehreren Rechenfäden: nicht exakt reproduzierbar.** Testschlüsse und Koeffizienten blieben gleich (Abweichung ≤ 0,02). Das DIC derselben Spezifikation änderte sich aber um bis zu 220 Punkte, und der Vergleich BYM2 vs. iid hatte in 5 von 8 Wellen ein anderes Vorzeichen.
-- **26.11.2026, Korrektur nach der zweiten externen Prüfung** (im Arbeitsordner gerechnet und übernommen):
-  - INLA rechnet jetzt **seriell** (`INLA_THREADS=1:1`).
-  - Vor den Posterior-Ziehungen wird je Welle × Modell ein eigener R-Seed gesetzt, weil `inla.posterior.sample` die Hyperparameter-Konfigurationen mit dem R-Zufallsgenerator wählt.
-  - Im Arbeitsordner waren zwei serielle Läufe identisch. Mit mehreren Rechenfäden lag das DIC von W5/BYM2 in zwei Läufen bei 37.634 bzw. 37.787.
-  - Gegenüber den früheren (mehrfädigen) Werten: Koeffizienten praktisch gleich (BYM2 r = 0,9999, max. Abweichung 0,009), Holm ähnlich, aber der DIC/WAIC-Vergleich BYM2 vs. iid sieht anders aus ([11.3](#113-option-iii-a1-mit-räumlichem-kreis-effekt-inla)).
-  - **Alle INLA-Zahlen in diesem Bericht stammen aus dem seriellen Lauf.**
-  - Ebenfalls übernommen: `BOOT_B=100`-Lauf von Skript 13 mit Protokoll der Bootstrap-Wiederholungen (Tabellen Byte für Byte gleich), fig05 neu, Skript 25 (Rang 2, 11.5).
-- **26.11.2026 abends, Kontrolllauf im Gruppen-Repo** (`run_all.R 24`: Skripte 24, 25 und 11, 27 Minuten; Protokoll in `session_info.txt`). Die `modellauswahl`-Dateien waren dabei noch nicht committet; deshalb steht dort „Git-Stand d993bd9 (sauber)“.
-  - **Rang 2 (Skript 25):** alle Tabellen und `rank2_models.rds` Byte für Byte identisch mit dem Arbeitsordner.
-  - **Abbildungen:** fig05, fig13 und fig14 identisch mit dem Arbeitsordner. fig11, fig15, fig18, fig19, fig27 und fig29 unterscheiden sich nur durch die Beschriftungen im Gruppen-Repo („A1“, „Ausgangsmodell m1“).
-  - **INLA (Skript 24, seriell):** 5 von 8 Wellen identisch. In W1, W3 und W8 wich das DIC um bis zu 50 ab (z. B. W8-`iid` Holm 0,075 → 0,082). Testschlüsse, φ und das Vorzeichen des DIC/WAIC-Vergleichs blieben gleich. Seriell ist INLA also **weitgehend, aber nicht vollständig** reproduzierbar; die Ursache ist offen.
-  - **Im Repo stehen die INLA-Ergebnisse aus dem Arbeitsordner** (Stand 26.11.2026). Sie passen zu allen Zahlen in diesem Bericht; fig29 ist mit ihnen gezeichnet.
-- **30.11.2026, Skripte 26–28 (Kontrollen eingebaut):**
-  - Skript 26 reproduziert A1 und die bisherige Pearson-Dispersion exakt (Abweichungen ≤ 4·10⁻¹⁵). Alle 4.000 Bootstrap-Neuanpassungen konvergierten mit positiv definiter Hessematrix; Pilot- und Hauptlauf sind in den 2.240 überlappenden Werten identisch.
-  - Skript 27 reproduziert alle 56 NB2-Fits von m1 (Koeffizienten, SE, θ, AIC).
-  - Skript 28 reproduziert mit K1 alle 168 Kreistyp-Koeffizienten, SE und Wald-Statistiken von A1 (Abweichungen ≤ 5·10⁻¹⁶) und bricht sonst ab.
+- **30.11.2026:** Skript 27 reproduziert alle 56 NB2-Fits von m1 (Koeffizienten, SE, θ, AIC).
+- **01.12.2026:** Zwei Läufe von Skript 22 (A1) ergaben Byte für Byte identische Tabellen; alle 8 Wellen konvergieren mit positiv definiter Hessematrix.
 
 ---
 
@@ -353,7 +309,7 @@ Stolpersteine, die jeder kennen sollte, der mit diesen Dateien arbeitet:
 2. **Pendler-Dateien** sind auf Gemeindeebene: Kreis-AGS = Stellen 2–6 des Codes (`P081165004046` → `08116`); bis 55 % unbekannte Zellen bei den Auspendlern auf Gemeindeebene; keine Pendlerströme, nur Summen.
 3. **Wertsymbole:** `-` = genau 0; `.`, `x`, `/`, `...` = unbekannt/gesperrt (NA, **nicht** 0).
 4. **Eisenach:** 2020 in GENESIS und in den BBSR-Dateien noch eigener Kreis (16056), in den RKI-Daten schon im Wartburgkreis (16063) → alle 2020er Werte und die Fläche zusammengelegt (sonst Raten dort um ca. 25 % verzerrt). Beide haben dieselbe BBSR-Kategorie (Kreistyp 4, Lage 3). Kurzbericht im Gruppen-Repo: [`Prüfbericht_Eisenach_Wartburgkreis_Kurzfassung.md`](../Prüfbericht_Eisenach_Wartburgkreis_Kurzfassung.md).
-5. **Tourismus 2020** fehlt für 25 Kreise; ihr Mittel stammt nur aus 2021–2023 und ist **systematisch zu hoch** (2020 war das Tiefjahr: Median 2,19 vs. 2,35–3,62 Übernachtungen je Einwohner). **Geprüft am 30.11.2026:** Ergänzt man 2020 mit dem 2021-Wert des Kreises × Median-Verhältnis 2020/2021 der übrigen 375 Kreise (0,966), ändern sich die Kreistyp-Koeffizienten von A1 um höchstens 0,0007 ([12.4](#124-a1-mit-sieben-kovariatensätzen), Satz K1t). Für A1 ohne Bedeutung.
+5. **Tourismus 2020** fehlt für 25 Kreise; ihr Mittel stammt nur aus 2021–2023 und ist **systematisch zu hoch** (2020 war das Tiefjahr: Median 2,19 vs. 2,35–3,62 Übernachtungen je Einwohner). **Geprüft am 30.11.2026:** Ergänzt man 2020 mit dem 2021-Wert des Kreises × Median-Verhältnis 2020/2021 der übrigen 375 Kreise (0,966), ändern sich die Kreistyp-Koeffizienten um höchstens 0,0007 (geprüft am früheren Modell, Archiv). Für die Ergebnisse ohne Bedeutung.
 6. **Zeitkonstanz:** Strukturmerkmale gehen als **Mittelwert 2020–2023** ein. Die Niveaus ändern sich in der Pandemie (Tourismus 2,19 → 3,62; Schutzsuchende springen 2022 mit den Geflüchteten aus der Ukraine), die **Rangfolge der Kreise kaum**:
 
    | Merkmal | ρ 2020 vs. 2023 | ρ 2021 vs. 2023 | ρ 2022 vs. 2023 |
@@ -452,7 +408,7 @@ Die Wochendaten liegen vor, und ein Wochenmodell (z. B. Poisson mit gemeinsamem 
    Gerade die Gruppen der Kernaussage (0–5, 80+) und die erste Welle wären wochenweise von Nullen geprägt. Auf Wellenebene (22.400 Zeilen) ist das Problem viel kleiner (W1, 0–5: 71 von 400 Kreisen ohne Fall).
 3. **Zeitliche Abhängigkeit, Meldeverzug, Feiertage:** Aufeinanderfolgende Wochen desselben Kreises sind stark abhängig, die Meldewoche ist nicht die Infektionswoche, und Feiertage verschieben Meldungen. Ein Wochenmodell bräuchte dafür eine eigene Struktur (AR-Terme, glatte Zeittrends je Kreis), sonst sind die Standardfehler zu klein. Die kumulative Inzidenz einer Welle ist dagegen unempfindlich gegen Verschiebungen um ein, zwei Wochen.
 4. **Das, was die Aggregation wegwirft (das Timing), haben wir eigens geprüft** (5.3): Die Unterschiede zwischen den Kreistypen liegen vor allem im **Niveau**, kaum im Zeitpunkt.
-5. **„Verläufe“ bleiben testbar:** Ob sich das Stadt–Land-Muster über die Wellen ändert, wird in einem Modell über alle Wellen als **ein** Test geprüft (Option D, Abschnitt 11.4).
+5. **„Verläufe“ bleiben testbar:** Ob sich das Stadt–Land-Muster über die Wellen ändert, wird über den Vergleich der acht Wellenmodelle beschrieben (fig27); ein formaler Test in einem Modell über alle Wellen liegt über dem Kursniveau (Archiv).
 6. **Zeit:** Ein belastbares Wochenmodell mit Autokorrelation war bis zur Abschlusspräsentation (Ende Januar) nicht realistisch und hätte mit dem Rest der Analyse (kumulative Inzidenz) wenig gemeinsam. Das Protokoll stellt die Wahl „vollständige Zeitverläufe oder einzelne Wellen“ ausdrücklich der Gruppe frei.
 
 **Kosten dieser Wahl (ehrlich):**
@@ -655,7 +611,6 @@ Die ganze Fläche zeigt [fig20](../../results/modellauswahl/figures/fig20_gam_di
 - **Im Modell** (AIC-Summe über 56 Zellen): Kreistyp 272.624, **4 Cluster 272.780 – schlechter als gar kein Raummaß (272.707)**; 2 Cluster 272.616, also gleichauf mit dem Kreistyp.
 
 ---
-
 ## 8. Der Weg zum Modellvorschlag A1 (Stufe 1–6)
 
 Die Datenstruktur ist für alle Modelle gleich: y = kumulative Fälle je Kreis k × Altersgruppe a (× Welle w), Offset log(mittlere Bevölkerung der Welle). Warum Zählmodell, Offset und negativ-binomial: siehe [Abschnitt 9](#9-der-modellvorschlag-a1-schritt-für-schritt).
@@ -807,7 +762,7 @@ Lesart: ΔAIC const − int > 0 → altersspezifischer Kreistyp-Effekt passt bes
 - **Kontrolle:** ML-Schätzung mit `gam` statt `bam` ergibt in W4 dieselben Kreistyp-Koeffizienten (±0,002).
 - Mit MRF sind 75 von 168 Koeffizienten signifikant, ohne 55.
 
-**In diesem Vorgängermodell** führten fünf Arten, die Abhängigkeit zu behandeln, zu derselben Richtung der Effekte: GLMM mit Kreis-Effekt + MRF, GLMM ohne MRF, GEE (robust nach Kreis), getrennte Modelle mit cluster-robusten SE, Kreis-Bootstrap im GAM. Die Tests sind dabei aber **verschieden** gebaut (Wald-Test im gemeinsamen Modell, robuste SE, Bootstrap-Bänder über das Einzelalter) und daher nicht eins zu eins vergleichbar. Im gemeinsamen Modell mit gemeinsamem θ war Kreistyp × Alter in W2–W8 signifikant, in W1 nicht. **Für A1 gilt das nicht mehr:** Dort ist der Test nur in W2–W6 Holm-signifikant, W7 nicht (0,11) und W8 spezifikationsabhängig (0,040; [10](#10-ergebnisse-von-a1-vorläufig)). Vermutlich kam ein Teil der früheren Signifikanz von den zu schmalen Intervallen bei 0–5 und 80+ (siehe unten).
+**In diesem Vorgängermodell** führten fünf Arten, die Abhängigkeit zu behandeln, zu derselben Richtung der Effekte: GLMM mit Kreis-Effekt + MRF, GLMM ohne MRF, GEE (robust nach Kreis), getrennte Modelle mit cluster-robusten SE, Kreis-Bootstrap im GAM. Die Tests sind dabei aber **verschieden** gebaut (Wald-Test im gemeinsamen Modell, robuste SE, Bootstrap-Bänder über das Einzelalter) und daher nicht eins zu eins vergleichbar. Im gemeinsamen Modell mit gemeinsamem θ war Kreistyp × Alter in W2–W8 signifikant, in W1 nicht. **Für A1 (θ je Altersgruppe) gilt das nicht mehr:** Dort ist der Test in W2–W6 Holm-signifikant, W7 nicht (0,097) und W8 nur knapp (0,025; [10](#10-ergebnisse-von-a1-vorläufig)). Vermutlich kam ein Teil der früheren Signifikanz von den zu schmalen Intervallen bei 0–5 und 80+ (siehe unten).
 
 **Problem (Diagnose am 24.11.2026): ein θ für alle Altersgruppen passt nicht.** NB-Pearson-Dispersion (Σr²/n) je Altersgruppe und Welle in diesem Modell:
 
@@ -822,7 +777,6 @@ Lesart: ΔAIC const − int > 0 → altersspezifischer Kreistyp-Effekt passt bes
 | **80+** | 2,59 | 2,13 | 2,06 | 2,01 | 1,61 | 1,71 | 2,10 | 2,23 |
 
 Die Dispersion sollte ≈ 1 sein. Je Welle hatten 35–54 Beobachtungen ein |Pearson-Residuum| > 3, fast alle bei 0–5 und 80+. Das gemeinsame θ ist ein Kompromiss: Die echte Streuung bei 0–5 und 80+ ist größer als angenommen → **Konfidenzintervalle dort zu schmal, Sterne zu zahlreich**, bei Erwachsenen zu konservativ. Das betrifft genau die Kernaussage (kleine Kinder vs. Erwachsene, Ältere). (Der Kreis-Zufallseffekt war außerdem in 7 von 8 Wellen nicht normalverteilt, Shapiro p < 0,05 – für die festen Effekte weniger wichtig.)
-
 ### Stufe 5: θ je Altersgruppe **und** Raumeffekt – was nicht ging
 
 Ziel war ein Modell mit eigenem θ je Altersgruppe **und** räumlichem Effekt. Mit `mgcv`/`glmmTMB` (getestet am 24.11.2026):
@@ -837,13 +791,12 @@ Ziel war ein Modell mit eigenem θ je Altersgruppe **und** räumlichem Effekt. M
 | **A1c:** `glmmTMB` mit gemeinsamem θ | reproduziert `int_nosp` (r = 0,9999, SE-Verhältnis 1,00) → Umsetzung korrekt |
 
 **Abwägung:** Eigenes θ je Altersgruppe ändert die Standardfehler um **15–30 %** (0–5 ×1,27, 80+ ×1,17, Erwachsene ×0,84–0,88), der räumliche Effekt nur um **1–3 %** (Stufe 3/4), und die Kreistyp-Effekte kaum (r = 0,97). Drei Optionen wurden diskutiert:
-- **I (derzeitiger Vorschlag):** A1 als Hauptmodell (θ je Gruppe, kein MRF); MRF-Modell und GEE als Robustheit. Grund: Das Problem mit der größeren Wirkung auf die Schlüsse (Dispersion) ist gelöst; der Raumeffekt zeigte keine Konfundierung. Kosten: Restautokorrelation.
+- **I (umgesetzt, Stufe 6):** A1 als Hauptmodell (θ je Gruppe, kein MRF); MRF-Modell und GEE als Robustheit. Grund: Das Problem mit der größeren Wirkung auf die Schlüsse (Dispersion) ist gelöst; der Raumeffekt zeigte keine Konfundierung. Kosten: Restautokorrelation.
 - **II:** MRF-Modell als Hauptmodell, A1 als Robustheit – Kosten: KI bei 0–5 und 80+ zu schmal, genau bei der Kernaussage.
-- **III:** beides mit Stan/INLA – am 25.11. mit INLA umgesetzt (Abschnitt 11.3): Schlüsse bis auf W8 gleich.
-
+- **III:** beides mit Stan/INLA – am 25.11. mit INLA umgesetzt: Schlüsse bis auf W8 gleich; über dem Kursniveau, im Archiv.
 ### Stufe 6: Modellvorschlag A1 (Teil 10)
 
-[`22_main_model_tmb.R`](../../Scripts/modellauswahl/22_main_model_tmb.R) (ca. 3–4 min, `glmmTMB` 1.1.15). Seit 24.11.2026 der Vorschlag aus diesem Teilprojekt; **in der Gruppe noch nicht entschieden** ([0.5](#05-was-die-gruppe-entscheiden-muss)). Vollständige Erklärung im nächsten Abschnitt.
+[`22_main_model_tmb.R`](../../Scripts/modellauswahl/22_main_model_tmb.R) (ca. 1 min mit 8 Kernen, `glmmTMB` 1.1.15). Wie Stufe 4, aber mit eigenem θ je Altersgruppe und ohne MRF; die Altersgruppen eines Kreises verbindet ein **zufälliger Achsenabschnitt je Kreis**. Vom 24. bis 30.11.2026 stand an dieser Stelle eine flexiblere Kreis-Struktur mit eigener Ladung je Altersgruppe. Sie passt nach AIC besser, ändert Kreistyp-Effekte und Tests aber nicht (Korrelation der Kreistyp-Koeffizienten 0,999) und liegt seit 01.12.2026 im Archiv. **In der Gruppe noch nicht entschieden** ([0.5](#05-was-die-gruppe-entscheiden-muss)). Vollständige Erklärung im nächsten Abschnitt.
 
 ---
 
@@ -906,7 +859,7 @@ Faktor ≈ 14 ≈ √192 – mit Poisson wäre fast alles „signifikant“. **N
 **Konfundierung:** Von den 75 östlichen Kreisen sind 48 % dünn besiedelt (Typ 4), von den 325 westlichen nur 20 %; gleichzeitig unterscheidet sich die Inzidenz zwischen Ost und West je Welle stark.
 
 - **Bundesland als fester Effekt** (16 Stufen): Der Kreistyp-Effekt wird **nur innerhalb der Länder** geschätzt. Nebenwirkung: In Hamburg, Bremen, Berlin (nur Typ 1) und im Saarland (nur Typ 2) gibt es innerhalb des Landes keinen Kreistyp-Kontrast – diese 10 Kreise (25 % der Großstadtbevölkerung) tragen nichts zum Kreistyp-Effekt bei.
-- **Kovariaten (vorläufig, Satz K1),** Mittelwerte 2020–2023, z-standardisiert (`exp(δ)` = IRR je +1 SD): `z_sgb2` (SGB-II-Empfänger je 1.000, soziale Lage), `z_p65` (Anteil 65+, Altersstruktur), `z_ltour` (log Übernachtungen je Einwohner, Tourismus; die fehlenden Werte 2020 sind ohne Bedeutung, [12.4](#124-a1-mit-sieben-kovariatensätzen)). Andere Sätze: [12.4](#124-a1-mit-sieben-kovariatensätzen).
+- **Kovariaten (vorläufig, Satz K1),** Mittelwerte 2020–2023, z-standardisiert (`exp(δ)` = IRR je +1 SD): `z_sgb2` (SGB-II-Empfänger je 1.000, soziale Lage), `z_p65` (Anteil 65+, Altersstruktur), `z_ltour` (log Übernachtungen je Einwohner, Tourismus; die fehlenden Werte 2020 sind ohne Bedeutung, [12](#12-kovariaten-auswahl-und-sensitivität)). Andere Sätze: [12](#12-kovariaten-auswahl-und-sensitivität).
 
 **Die Adjustierung verändert den Effekt deutlich** (Lehrbeispiel, NB):
 
@@ -917,69 +870,72 @@ Faktor ≈ 14 ≈ √192 – mit Poisson wäre fast alles „signifikant“. **N
 | + 3 Kovariaten | **1,08** | 1,04–1,13 |
 
 Mehr Adjustierung ist aber nicht automatisch besser (Mediatoren → Überadjustierung, Abschnitt 12).
-
 ### Schritt 5: alles altersspezifisch (Interaktionen)
 
 Die Frage „unterscheidet sich der Zusammenhang zwischen Altersgruppen?“ verlangt, dass **jede Altersgruppe ihre eigenen Kreistyp-Effekte** hat: `grp:kt` → β_{a,t}, 7 × 3 = **21 Kreistyp-Koeffizienten je Welle**. Auch Bundesland und Kovariaten wirken je Altersgruppe verschieden (`grp:state`, `grp:(z_sgb2 + z_p65 + z_ltour)`): Wäre der Bundesland-Effekt für alle Altersgruppen gleich, eine landesweite Schultest-Strategie wirkte aber nur bei Kindern, würde der Rest in die Kreistyp × Alter-Interaktion „durchsickern“ (genau das ist im GAM passiert, Stufe 2).
 
 Feste Koeffizienten je Welle: 7 (Altersgruppe) + 21 (Kreistyp) + 105 (Bundesland) + 21 (Kovariaten) = **154**.
 
-**Wichtige Beobachtung:** Wenn *alles* mit der Altersgruppe interagiert und es keinen Zufallseffekt gibt, zerfällt ein gemeinsames Modell mit eigenem θ je Altersgruppe mathematisch in **7 getrennte Modelle** (m1) mit denselben Schätzern. Auch A1 liegt nahe an m1 (r = 0,973, mittlere |Δ| 0,014). Der Gewinn des gemeinsamen Modells liegt beim **Testen** → Schritt 6.
+**Wichtige Beobachtung:** Wenn *alles* mit der Altersgruppe interagiert und es keinen Zufallseffekt gibt, zerfällt ein gemeinsames Modell mit eigenem θ je Altersgruppe mathematisch in **7 getrennte Modelle** (m1) mit denselben Schätzern. Auch A1 liegt nahe an m1 (r = 0,972, mittlere |Δ| 0,015). Der Gewinn des gemeinsamen Modells liegt beim **Testen** → Schritt 6.
+### Schritt 6: ein Modell für alle Altersgruppen – der Kreis-Effekt
 
-### Schritt 6: ein Modell für alle Altersgruppen – der Kreis-Faktor
-
-Die 7 Zeilen eines Kreises sind **nicht unabhängig**: Ein Kreis mit vielen Ausbrüchen oder viel Testen liegt meist in mehreren Altersgruppen über dem Erwarteten. Die getrennten Fits liefern deshalb keine Kovarianz zwischen den Altersgruppen, mit der man direkt testen könnte, ob z. B. 0,90 (0–5) und 1,15 (80+) verschieden sind. A1 modelliert die Abhängigkeit mit **einem gemeinsamen Kreis-Faktor** (reduzierter Rang 1):
+Die 7 Zeilen eines Kreises sind **nicht unabhängig**: Ein Kreis mit vielen Ausbrüchen oder viel Testen liegt meist in mehreren Altersgruppen über dem Erwarteten. Die getrennten Fits liefern deshalb keine Kovarianz zwischen den Altersgruppen, mit der man direkt testen könnte, ob z. B. 0,90 (0–5) und 1,15 (80+) verschieden sind. A1 modelliert die Abhängigkeit mit einem **zufälligen Achsenabschnitt je Kreis** (Random Intercept, wie im Kurs):
 
 ```
-Kreis-Anteil im linearen Prädiktor:   λ_a · u_k        u_k ~ N(0, 1)
+Kreis-Anteil im linearen Prädiktor:   b_k        b_k ~ N(0, σ_b²)
 ```
 
-- `u_k`: wie stark Kreis k insgesamt über (> 0) oder unter (< 0) dem Erwarteten liegt;
-- `λ_a`: **Ladung** der Altersgruppe a (= SD des Kreis-Effekts in dieser Altersgruppe); in R `rr(0 + grp | ags, d = 1)`.
-- Geschätzte SD (|λ_a|): W1 0,34–0,63, W5 0,07–0,11, W8 0,10–0,27 ([`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv), Spalte `sd_kreis`).
+- `b_k`: wie stark Kreis k insgesamt über (> 0) oder unter (< 0) dem Erwarteten liegt, gleich in allen Altersgruppen; in R `(1 | ags)`.
+- Geschätzte SD σ_b: W1 0,42, W2 0,24, W3 0,26, W4 0,25, W5 0,08, W6 0,14, W7 0,14, W8 0,20 ([`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv), Spalte `sd_kreis`). In W1 unterscheiden sich die Kreise am stärksten.
 
-| Variante | Problem |
+| Variante | Bewertung |
 |---|---|
-| `(1 \| Kreis)`: ein Kreis-Effekt, gleich groß für alle Altersgruppen | zu starr; Rang 1 ist nach AIC besser (W2 −27, W5 −167); die Kreistyp-Koeffizienten ändern sich aber nur um ≤ 0,002 |
+| **`(1 \| Kreis)` (A1)** | ein Kreis-Effekt, gleich groß für alle Altersgruppen; Standard-GLMM aus dem Kurs |
+| Kreis-Effekt mit eigener Ladung je Altersgruppe | flexibler, nach AIC besser, aber dieselben Kreistyp-Effekte (r = 0,999) und Tests; über dem Kursniveau → Archiv |
 | eigener, unabhängiger Kreis-Effekt je Altersgruppe (`diag(0 + grp \| ags)`) | je Welle nur **eine** Zeile pro Kreis × Altersgruppe → nicht von der NB-Überdispersion unterscheidbar (**nicht identifizierbar**) |
-| **Rang 1 (A1)** | verbindet die Altersgruppen eines Kreises, mit eigener Stärke je Altersgruppe |
 
 Damit ist A1 ein **GLMM** (feste Effekte aus Schritt 3–5 + Zufallseffekt aus Schritt 6).
 
 ### Schritt 7: eigenes θ je Altersgruppe
 
-Diagnose am Vorgängermodell: siehe Tabelle in Stufe 4 (0–5 bis 3,41, 80+ bis 2,59, 40–59 bis 0,26). **Lösung:** Dispersionsformel `~ 0 + grp`, also θ_a je Altersgruppe.
-- LR-Test „θ in allen Altersgruppen gleich“ (df 6): 403–1.584 je Welle; AIC 391–1.574 besser.
-- Geschätzte θ_a: 0–5 4,4–37; 80+ 4,0–82; 18–39 26–876; 40–59 308–4.480 bzw. festgehalten.
-- **Randregel:** Bei 40–59 läuft θ in W4–W6 gegen sehr große Werte (kaum Überdispersion über den Kreis-Faktor hinaus); dann ist die Hessematrix nicht positiv definit und es gibt keine Standardfehler. Regel: θ > 10⁴ wird auf 10⁴ festgehalten und das Modell neu angepasst. **10⁴ ist eine numerische Obergrenze, nicht „gleich Poisson“:** Das Verhältnis Varianz / Poisson-Varianz = 1 + μ/θ liegt bei den großen Fallzahlen noch deutlich über 1 (W5, 40–59: Median 2,07; externe Prüfung). Die Kreistyp-Koeffizienten ändern sich durch die Grenze um ≤ 0,001 (extern mit Grenze 10⁶ geprüft: ≤ 0,00024, kein KI-Wechsel). Der LR-Test „θ gleich“ (df 6) ist in diesen Wellen nur eine grobe Näherung (ein Parameter auf dem Rand); ein formaler Test bräuchte einen parametrischen Bootstrap mit derselben Randregel.
+Diagnose am Vorgängermodell: siehe Tabelle in Stufe 4 (0–5 bis 3,41, 80+ bis 2,59, 40–59 bis 0,26). **Lösung:** Dispersionsformel `~ 0 + grp`, also θ_a je Altersgruppe (vergleichbar mit einer eigenen Varianz je Gruppe bei heteroskedastischen Fehlern im linearen Modell).
+- LR-Test „θ in allen Altersgruppen gleich“ (df 6): 621–1.614 je Welle; AIC 609–1.604 besser.
+- Geschätzte θ_a: 0–5 4,3–37; 80+ 3,2–78; 18–39 28–936; 40–59 1.000–2.900 bzw. festgehalten.
+- **Randregel:** Bei 40–59 läuft θ in W4–W6 gegen sehr große Werte (kaum Überdispersion über den Kreis-Effekt hinaus); dann ist die Hessematrix nicht positiv definit und es gibt keine Standardfehler. Regel: θ > 10⁴ wird auf 10⁴ festgehalten und das Modell neu angepasst. **10⁴ ist eine numerische Obergrenze, nicht „gleich Poisson“:** Das Verhältnis Varianz / Poisson-Varianz = 1 + μ/θ liegt bei den großen Fallzahlen noch deutlich über 1 (W5, 40–59: Median 2,07; externe Prüfung). Die Kreistyp-Koeffizienten ändern sich durch die Grenze um ≤ 0,001. Der LR-Test „θ gleich“ (df 6) ist in diesen Wellen nur eine grobe Näherung (ein Parameter auf dem Rand).
 - **Optimierer:** `iter.max = 5000`, `eval.max = 10000`; mit dem Standard (300) bricht `glmmTMB` ohne Konvergenz ab.
 - **Nicht ganzzahlige Fallzahlen:** Die NB-Loglikelihood nutzt `lgamma` und ist stetig; die Warnung von `glmmTMB` wird unterdrückt.
 
 ### Das vollständige Modell
 
 ```
-y_ka ~ NB(μ_ka, θ_a)
+y_ka | b_k ~ NB(μ_ka, θ_a)            Var = μ_ka + μ_ka² / θ_a
 
 log μ_ka = log Bev_ka                 Offset
          + α_a                        Niveau der Altersgruppe
          + β_{a,Typ(k)}               Kreistyp-Effekt je Altersgruppe (Referenz Großstadt)
          + γ_{a,Land(k)}              Bundesland je Altersgruppe
          + δ_a' x_k                   SGB-II, 65+, Tourismus je Altersgruppe
-         + λ_a · u_k                  Kreis-Faktor, u_k ~ N(0, 1)
+         + b_k                        Kreis-Effekt, b_k ~ N(0, σ_b²)
 ```
 
 ```r
-glmmTMB(cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour)
-                + rr(0 + grp | ags, d = 1) + offset(log(pop_rki)),
-        dispformula = ~ 0 + grp, family = nbinom2, data = d,
-        control = glmmTMBControl(optCtrl = list(iter.max = 5000, eval.max = 10000)))
+mod <- glmmTMB(cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour)
+                       + (1 | ags) + offset(log(pop_rki)),
+               dispformula = ~ 0 + grp, family = nbinom2, data = d,
+               control = glmmTMBControl(optCtrl = list(iter.max = 5000, eval.max = 10000)))
+mod0 <- update(mod, . ~ . - grp:kt + kt)   # ohne Kreistyp × Alter: ein Kreistyp-Effekt für alle Altersgruppen
+anova(mod0, mod)                            # LR-Test, df 18
 ```
+
+(Im Skript sind beide Formeln ausgeschrieben; Holm-Korrektur mit `p.adjust(p, "holm")` über die 8 Wellen.)
 
 **Kontrolle:** Mit gemeinsamem θ und `(1 | Kreis)` reproduziert dasselbe Skript das Vorgängermodell ohne MRF (Kreistyp-Koeffizienten r = 0,9999, SE-Verhältnis 1,00).
 
 ### Der Haupttest
 
-- H₀: β_{a,t} = β_{0–5,t} für alle 6 übrigen Altersgruppen a und alle 3 Typen t → **18 Kontraste**, Wald-Test (χ², df 18); zusätzlich je Typ einzeln (df 6).
+- H₀: β_{a,t} = β_t für alle 7 Altersgruppen a und alle 3 Typen t (der Kreistyp-Effekt ist in allen Altersgruppen gleich).
+- **LR-Test:** A1 gegen das Modell, in dem der Kreistyp nur einen gemeinsamen Effekt hat (`grp:kt` → `kt`); 21 − 3 = **18 Freiheitsgrade**.
+- Zum Vergleich der **Wald-Test** derselben Hypothese (18 Kontraste β_{a,t} − β_{0–5,t}; je Typ einzeln df 6): gleiche Schlüsse ([`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv), Spalten `chi2`, `p`, `p_holm`).
 - **Holm-Korrektur** über die 8 Wellen (8 globale Tests).
 - Er prüft **nicht**, ob der Kreistyp überhaupt mit der Inzidenz zusammenhängt, sondern nur, ob der Effekt **zwischen den Altersgruppen verschieden** ist.
 
@@ -989,118 +945,88 @@ glmmTMB(cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour)
 
 ![A1: Kreistyp-Effekt je Altersgruppe und Welle](../../results/modellauswahl/figures/fig27_hauptmodell_kreistyp_alter.png)
 
-**Wie man die Abbildung liest:** ein Panel je Welle (mit Zeitraum); x = Altersgruppe; y = Inzidenzverhältnis gegenüber der kreisfreien Großstadt (log-Skala, gestrichelt = 1 = kein Unterschied); drei Farben = Typ 2 (städtisch, gelb), Typ 3 (ländlich mit Verdichtung, hellblau), Typ 4 (dünn besiedelt, dunkelblau); Striche = 95 %-KI (unkorrigiert). In der Panel-Überschrift: Wald-Test Kreistyp × Alter (18 Kontraste) mit Holm-p. **Ein Punkt bei 0,8** heißt: In dieser Welle und Altersgruppe ist die Inzidenz in Kreisen dieses Typs 20 % niedriger als in Großstädten **im selben Bundesland und bei gleichen Kovariaten**. Der **Unterschied zwischen zwei Altersgruppen** ist das Verhältnis der IRR, z. B. W5, Typ 4: 80+ 1,15 / 0–5 0,90 ≈ 1,28. **Wichtig:** Die Striche sind unkorrigierte 95 %-KI **einzelner** IRR. Der Test in der Überschrift prüft dagegen gemeinsam für alle drei Kreistypen, ob der Effekt in allen Altersgruppen gleich ist; er sagt nicht, *welche* Altersgruppen sich unterscheiden. Dafür braucht es eigene Kontrasttests. Berechnet ist bisher nur einer (Tabelle unten).
+**Wie man die Abbildung liest:** ein Panel je Welle (mit Zeitraum); x = Altersgruppe; y = Inzidenzverhältnis gegenüber der kreisfreien Großstadt (log-Skala, gestrichelt = 1 = kein Unterschied); drei Farben = Typ 2 (städtisch, gelb), Typ 3 (ländlich mit Verdichtung, hellblau), Typ 4 (dünn besiedelt, dunkelblau); Striche = 95 %-KI (unkorrigiert). In der Panel-Überschrift: LR-Test Kreistyp × Alter (18 df) mit p und Holm-p. **Ein Punkt bei 0,8** heißt: In dieser Welle und Altersgruppe ist die Inzidenz in Kreisen dieses Typs 20 % niedriger als in Großstädten **im selben Bundesland und bei gleichen Kovariaten**. Der **Unterschied zwischen zwei Altersgruppen** ist das Verhältnis der IRR, z. B. W5, Typ 4: 80+ 1,15 / 0–5 0,90 ≈ 1,28. **Wichtig:** Die Striche sind unkorrigierte 95 %-KI **einzelner** IRR. Der Test in der Überschrift prüft dagegen gemeinsam für alle drei Kreistypen, ob der Effekt in allen Altersgruppen gleich ist; er sagt nicht, *welche* Altersgruppen sich unterscheiden. Dafür braucht es eigene Kontrasttests. Berechnet ist bisher nur einer (Tabelle unten).
 
-**Explorativer Kontrast 80+ gegen 0–5** (Typ 4 „dünn besiedelt“, A1). Er ist in [`25_rank2_tmb.R`](../../Scripts/modellauswahl/25_rank2_tmb.R) mitberechnet: [`rank2_alt_jung.csv`](../../results/modellauswahl/tables/rank2_alt_jung.csv), Zeilen `model = A1`, auch für Typ 2/3 und für Rang 2. Gezeigt wird das Verhältnis IRR(80+) / IRR(0–5) mit unkorrigiertem 95 %-KI aus der gemeinsamen Kovarianz in A1:
+**Explorativer Kontrast 80+ gegen 0–5** (Typ 4 „dünn besiedelt“; in [`22_main_model_tmb.R`](../../Scripts/modellauswahl/22_main_model_tmb.R) mitberechnet, [`main_alt_jung.csv`](../../results/modellauswahl/tables/main_alt_jung.csv), auch für Typ 2/3). Gezeigt wird das Verhältnis IRR(80+) / IRR(0–5) mit unkorrigiertem 95 %-KI aus der gemeinsamen Kovarianz in A1:
 
 | | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---|---|---|---|---|---|---|---|
-| 80+ / 0–5 | 1,08 [0,67; 1,76] | 1,36\* [1,12; 1,64] | 1,30\* [1,08; 1,56] | 1,13 [0,98; 1,30] | 1,28\* [1,16; 1,41] | 1,40\* [1,24; 1,57] | 1,22\* [1,08; 1,39] | 1,20\* [1,02; 1,40] |
+| 80+ / 0–5 | 1,11 [0,69; 1,80] | 1,36\* [1,12; 1,65] | 1,30\* [1,08; 1,55] | 1,13 [0,97; 1,30] | 1,28\* [1,16; 1,41] | 1,39\* [1,24; 1,57] | 1,23\* [1,08; 1,39] | 1,20\* [1,02; 1,41] |
 
-Lesart: > 1 heißt, der Stadt–Land-Unterschied fällt bei 80+ „ländlicher“ aus als bei 0–5. In 6 von 8 Wellen schließt das KI die 1 aus. Das ist **ein einzelner, nachträglich gewählter Kontrast ohne Korrektur für multiples Testen** und ersetzt nicht den Haupttest (18 Kontraste, Holm). Er zeigt nur, dass das Paar mit dem sichtbarsten Unterschied auch einzeln getestet deutlich ausfällt. Andere Paare (z. B. 0–5 gegen 18–39) sind nicht gerechnet. Mit zwei Kreis-Faktoren sind die Verhältnisse bis auf W1 (1,15) identisch.
+Lesart: > 1 heißt, der Stadt–Land-Unterschied fällt bei 80+ „ländlicher“ aus als bei 0–5. In 6 von 8 Wellen schließt das KI die 1 aus. Das ist **ein einzelner, nachträglich gewählter Kontrast ohne Korrektur für multiples Testen** und ersetzt nicht den Haupttest. Er zeigt nur, dass das Paar mit dem sichtbarsten Unterschied auch einzeln getestet deutlich ausfällt. Andere Paare (z. B. 0–5 gegen 18–39) sind nicht gerechnet.
 
 **Was man sieht:**
-- **W1:** große Unsicherheit (wenige Fälle, 71 Kreise ohne Fall bei 0–5), ländliche Kreise eher niedriger, aber **kein Altersunterschied** (p = 0,72).
+- **W1:** große Unsicherheit (wenige Fälle, 71 Kreise ohne Fall bei 0–5), ländliche Kreise eher niedriger, aber **kein Altersunterschied** (p = 0,62).
 - **W2–W4:** Erwachsene und Ältere in ländlichen Kreisen höher (80+ in W2/W3 1,30/1,31), Kinder nahe 1.
-- **W5:** fast alle Altersgruppen ab 6 Jahren in ländlichen Kreisen leicht höher (1,06–1,15), **0–5 niedriger** (0,90); schmale KI, weil W5 sehr viele Fälle hat.
+- **W5:** fast alle Altersgruppen ab 6 Jahren in ländlichen Kreisen leicht höher (1,07–1,15), **0–5 niedriger** (0,90); schmale KI, weil W5 sehr viele Fälle hat.
 - **W6–W8:** Erwachsene nahe 1, **0–5 in ländlichen Kreisen deutlich niedriger** (0,69–0,82).
-- Die Punktschätzer der drei Typen zeigen meist **in dieselbe Richtung**: Typ 2–4 liegen in 47 von 56 Zellen (Welle × Altersgruppe) auf derselben Seite der Großstadt. Eine strikt geordnete Abstufung Großstadt < Typ 2 < Typ 3 < Typ 4 (bzw. umgekehrt) gibt es aber nur in 17 von 56 Zellen. Von einem durchgängigen Stadt–Land-**Gradienten** kann man deshalb nicht sprechen (nachgezählt am 26.11.2026 aus [`main_kt_coef.csv`](../../results/modellauswahl/tables/main_kt_coef.csv), ohne Unsicherheit).
+- Die Punktschätzer der drei Typen zeigen meist **in dieselbe Richtung**: Typ 2–4 liegen in 48 von 56 Zellen (Welle × Altersgruppe) auf derselben Seite der Großstadt. Eine strikt geordnete Abstufung Großstadt < Typ 2 < Typ 3 < Typ 4 (bzw. umgekehrt) gibt es aber nur in 19 von 56 Zellen. Von einem durchgängigen Stadt–Land-**Gradienten** kann man deshalb nicht sprechen (nachgezählt aus [`main_kt_coef.csv`](../../results/modellauswahl/tables/main_kt_coef.csv), ohne Unsicherheit).
 
-**Tests je Welle** ([`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv); Option III aus [`inla_tests.csv`](../../results/modellauswahl/tables/inla_tests.csv), seriell; Rang 2 aus [`rank2_tests.csv`](../../results/modellauswahl/tables/rank2_tests.csv)). Die Spalte „LR θ je Altersgruppe“ ist in W4–W6 (θ am Rand festgehalten) nur eine grobe Näherung an χ²₆:
+**Tests je Welle** ([`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv)). Die Spalte „LR θ je Altersgruppe“ ist in W4–W6 (θ am Rand festgehalten) nur eine grobe Näherung an χ²₆:
 
-| Welle | χ² (df 18) | p | Holm (8 Wellen) | LR θ je Altersgruppe | Moran's I Kreis-Residuen (p) | θ festgehalten | Holm mit Raumeffekt (Option III) | Holm mit zwei Kreis-Faktoren (Rang 2) |
-|---|---:|---:|---:|---:|---|---|---:|---:|
-| W1 | 14,1 | 0,72 | 0,72 | 403 | 0,04 (0,084) | – | 0,72 | 0,56 |
-| W2 | 40,1 | 0,0020 | 0,0081 | 1.150 | 0,08 (0,013) | – | 0,011 | 0,12 |
-| W3 | 70,7 | 3,5·10⁻⁸ | 2,5·10⁻⁷ | 792 | 0,12 (0,001) | – | 9,4·10⁻⁷ | 7,1·10⁻⁶ |
-| W4 | 56,6 | 7,1·10⁻⁶ | 4,3·10⁻⁵ | 919 | 0,09 (0,005) | 40–59 | 3,5·10⁻⁴ | 4,1·10⁻⁵ |
-| W5 | 45,0 | 4,1·10⁻⁴ | 0,0021 | 1.584 | 0,24 (0,001) | 40–59 | 0,011 | 0,0015 |
-| W6 | 92,8 | 4,6·10⁻¹² | 3,7·10⁻¹¹ | 809 | 0,21 (0,001) | 40–59 | 1,4·10⁻¹⁰ | 1,3·10⁻¹¹ |
-| W7 | 28,7 | 0,053 | 0,11 | 682 | 0,16 (0,001) | – | 0,13 | 0,12 |
-| W8 | 33,8 | 0,013 | **0,040** | 732 | 0,11 (0,002) | – | **0,13** | **0,024** |
+| Welle | LR-χ² (df 18) | p | Holm (8 Wellen) | Wald-χ² (df 18) | LR θ je Altersgruppe | Moran's I Kreis-Residuen (p) | θ festgehalten |
+|---|---:|---:|---:|---:|---:|---|---|
+| W1 | 15,7 | 0,62 | 0,62 | 15,7 | 621 | 0,05 (0,060) | – |
+| W2 | 42,0 | 0,0011 | 0,0044 | 42,6 | 1.178 | 0,08 (0,013) | – |
+| W3 | 75,9 | 4,4·10⁻⁹ | 3,1·10⁻⁸ | 77,3 | 778 | 0,14 (0,001) | – |
+| W4 | 54,0 | 1,8·10⁻⁵ | 1,1·10⁻⁴ | 55,3 | 906 | 0,16 (0,001) | 40–59 |
+| W5 | 45,0 | 4,1·10⁻⁴ | 0,0020 | 45,7 | 1.614 | 0,21 (0,001) | 40–59 |
+| W6 | 93,3 | 3,7·10⁻¹² | 2,9·10⁻¹¹ | 97,0 | 983 | 0,21 (0,001) | 40–59 |
+| W7 | 29,0 | 0,049 | 0,097 | 29,4 | 856 | 0,15 (0,001) | – |
+| W8 | 35,5 | 0,0082 | **0,025** | 35,8 | 713 | 0,10 (0,001) | – |
 
-→ In A1 Holm-signifikant in **W2–W6**, W1 und W7 nicht; mit Bonferroni ebenfalls nur W2–W6. **W8 ist spezifikationsabhängig** (in A1 knapp unter 0,05; INLA ohne Raumeffekt 0,075, mit BYM2 0,13, mit zwei Kreis-Faktoren 0,024; laut externer Prüfung auch abhängig vom Wellenende). **W2** ist mit zwei Kreis-Faktoren nicht signifikant (0,12, abhängig vom lokalen Optimum; [11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2)). In den übrigen Spezifikationen ist W2 signifikant.
+→ In A1 Holm-signifikant in **W2–W6 und W8**, W1 und W7 nicht; mit Bonferroni nur W2–W6 (W8: 0,066). Der Wald-Test gibt dieselben Schlüsse. **W2 und W8** sind in weiterführenden Prüfungen über dem Kursniveau (flexiblere Kreis-Struktur, Raumeffekt, Kalibrierung des Tests; [11.3](#113-im-archiv-analysen-über-dem-kursniveau)) nicht in allen Varianten signifikant; W8 hängt laut externer Prüfung auch vom genauen Wellenende ab. Vorschlag: beide als Hinweis berichten.
 
 **Typ 4 („dünn besiedelt“) gegenüber Großstadt, IRR** (\* = 95 %-KI ohne 1, unkorrigiert; Typ 2 und 3: [`main_kt_coef.csv`](../../results/modellauswahl/tables/main_kt_coef.csv), Spalten `irr`, `lo`, `hi`):
 
 | Altersgruppe | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---|---|---|---|---|---|---|---|
-| 0–5 | 0,63\* | 0,96 | 1,01 | 1,00 | 0,90\* | 0,69\* | 0,82\* | 0,79\* |
-| 6–17 | 0,97 | 0,96 | 1,03 | 1,05 | 1,06\* | 0,90\* | 1,01 | 0,95 |
-| 18–39 | 0,78\* | 1,12\* | 1,15\* | 1,15\* | 1,08\* | 0,91\* | 1,01 | 0,96 |
+| 0–5 | 0,61\* | 0,96 | 1,01 | 1,00 | 0,90\* | 0,69\* | 0,82\* | 0,79\* |
+| 6–17 | 0,96 | 0,96 | 1,02 | 1,05 | 1,07\* | 0,90\* | 1,01 | 0,95 |
+| 18–39 | 0,78\* | 1,12 | 1,15\* | 1,15\* | 1,08\* | 0,91\* | 1,01 | 0,96 |
 | 40–59 | 0,82 | 1,13\* | 1,12 | 1,08 | 1,08\* | 0,97 | 1,03 | 0,96 |
 | 60–69 | 0,78\* | 1,15\* | 1,14 | 1,06 | 1,11\* | 0,99 | 1,01 | 0,92 |
-| 70–79 | 0,82 | 1,14 | 1,15 | 1,18\* | 1,10\* | 0,97 | 1,00 | 0,92 |
-| 80+ | 0,68 | 1,30\* | 1,31\* | 1,13 | 1,15\* | 0,96 | 1,00 | 0,95 |
+| 70–79 | 0,83 | 1,14\* | 1,16\* | 1,18\* | 1,10\* | 0,97 | 1,00 | 0,92 |
+| 80+ | 0,68\* | 1,30\* | 1,31\* | 1,13 | 1,15\* | 0,96 | 1,00 | 0,95 |
 
-Insgesamt 54 von 168 Kreistyp-Koeffizienten signifikant (95 %, unkorrigiert).
+Insgesamt 56 von 168 Kreistyp-Koeffizienten signifikant (95 %, unkorrigiert).
 
 **Gegenüber dem Vorgängermodell (gemeinsames θ + MRF):** 0–5 in W2–W4 jetzt nahe 1 (0,96–1,01; vorher 1,02–1,10); 80+ in W2/W3 kleiner (1,30/1,31 statt 1,41/1,47); 80+ in W4 nicht mehr signifikant (1,13); W7 und W8 nicht mehr Bonferroni-signifikant (vorher W2–W8).
 
 **Antworten auf die Teilfragen (vorläufig, rein beschreibend):**
 - **F1:** Ja, adjustiert gibt es Kreistyp-Unterschiede; sie sind meist moderat (IRR 0,6–1,3).
-- **F2:** Der Kreistyp-Effekt **unterscheidet sich zwischen den Altersgruppen** in W2–W6 (A1, Holm; W3–W6 in allen geprüften Spezifikationen, W2 nicht mit zwei Kreis-Faktoren), W8 spezifikationsabhängig, W1 und W7 nicht. Am deutlichsten sichtbar (Punktschätzer) sind die Unterschiede zwischen **kleinen Kindern und Erwachsenen** und bei den **Älteren in W2/W3**; Der explorative Kontrast 80+ gegen 0–5 (Typ 4) schließt in 6 von 8 Wellen die 1 aus (unkorrigiert, Tabelle oben); weitere Paare sind nicht getestet.
-- **F3:** Das Altersmuster ändert sich über die Wellen (Erwachsene in ländlichen Kreisen höher in W2–W4, dann nahe 1; 0–5 niedriger ab W5). Formal bestätigt in Option D (Typ × Alter × Welle, p ≈ 10⁻¹⁶).
+- **F2:** Der Kreistyp-Effekt **unterscheidet sich zwischen den Altersgruppen** deutlich in W3–W6; in W2 und W8 gibt es Hinweise darauf, in W1 und W7 nicht. Am deutlichsten sichtbar (Punktschätzer) sind die Unterschiede zwischen **kleinen Kindern und Erwachsenen** und bei den **Älteren in W2/W3**; der explorative Kontrast 80+ gegen 0–5 (Typ 4) schließt in 6 von 8 Wellen die 1 aus (unkorrigiert, Tabelle oben); weitere Paare sind nicht getestet.
+- **F3:** Das Altersmuster ändert sich über die Wellen (Erwachsene in ländlichen Kreisen höher in W2–W4, dann nahe 1; 0–5 niedriger ab W5). Das ist ein beschreibender Vergleich der acht Wellenmodelle, kein formaler Test.
 - **Deutung** (Kita/Schule, Testen in Pflegeheimen, Kontaktmuster, Testverhalten) formulieren wir als Gruppe; mit diesen Daten ist sie nicht prüfbar.
 
 ---
 
-## 11. Modellgüte, Robustheit und Alternativen (Option D, Option III)
+## 11. Modellgüte und Robustheit
 
 ### 11.1 Passt A1 zu den Daten?
 
 | Prüfung | Ergebnis | Bewertung |
 |---|---|---|
-| θ je Altersgruppe nötig? | LR-Test (df 6) 403–1.584 je Welle | ja, deutlich; in W4–W6 (θ(40–59) am Rand festgehalten) ist die χ²₆-Verteilung nur näherungsweise gültig – die LR-Werte zeigen die Verbesserung, den p-Wert dort vorsichtig lesen |
-| Pearson-Dispersion | 0,85–1,08 in allen Altersgruppen außer 40–59 (0,31–0,56) | gegen die A1-eigene Simulationsreferenz geprüft: 40–59 **passt**, übrige Gruppen **leicht zu hoch** (siehe unten) |
-| Residualkorrelation zwischen den Altersgruppen eines Kreises | benachbarte Altersgruppen stärker, entfernte negativer korreliert als unter A1 (126 von 168 Paaren × Wellen außerhalb der Referenz) | **Hinweis auf Fehlspezifikation** des Rang-1-Kreis-Faktors → [11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2) |
-| simulationsbasierte Residuen (unbedingt) | 1 von 56 Zellen KS-p < 0,05; keine Muster gegen die Vorhersage; keine Zero-Inflation; W1 marginal überdispers (1,22) | passt bis auf W1 |
-| Modell- vs. robuste SE (GEE, Cluster Kreis) | robust/A1: 0–5 1,00 · 80+ 1,00 · übrige 1,09–1,13 | bei Erwachsenen A1-SE ca. 10 % kleiner |
-| SE gegenüber Vorgängermodell | Vorgänger/A1: 0–5 0,79, 80+ 0,80, 18–59 1,15–1,18 | Vorgänger war bei 0–5/80+ zu optimistisch |
-| räumliche Autokorrelation der Kreis-Residuen | Moran's I 0,04–0,24, signifikant in W2–W8 | **teilweise ein Problem** → Option III |
+| θ je Altersgruppe nötig? | LR-Test (df 6) 621–1.614 je Welle | ja, deutlich; in W4–W6 (θ(40–59) am Rand festgehalten) ist die χ²₆-Verteilung nur näherungsweise gültig – die LR-Werte zeigen die Verbesserung, den p-Wert dort vorsichtig lesen |
+| Pearson-Dispersion | 0,80–1,08 in allen Altersgruppen außer 40–59 (0,25–0,61) | passt; 40–59 siehe unten |
+| räumliche Autokorrelation der Kreis-Residuen | Moran's I 0,05–0,21, signifikant in W2–W8 | **teilweise ein Problem**; mit MRF (Stufe 4) ändern sich die Kreistyp-Effekte kaum (r = 0,970) |
 | Randfälle | θ(40–59) sehr groß in W4–W6 | auf 10⁴ festgehalten (numerische Obergrenze, nicht Poisson), Effekte ±0,001 |
 
 **Pearson-Dispersion je Altersgruppe in A1** (vorher siehe Stufe 4; [`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv)):
 
 | Altersgruppe | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---|---|---|---|---|---|---|---|
-| 0–5 | 1,03 | 1,05 | 1,06 | 1,05 | 0,99 | 1,00 | 1,03 | 1,02 |
-| 6–17 | 1,08 | 1,04 | 0,99 | 0,95 | 0,96 | 0,99 | 0,97 | 1,02 |
-| 18–39 | 0,98 | 0,89 | 0,85 | 0,88 | 0,92 | 0,88 | 0,86 | 0,88 |
-| 40–59 | 0,55 | 0,51 | 0,50 | 0,31 | 0,38 | 0,34 | 0,56 | 0,40 |
-| 60–69 | 0,91 | 0,86 | 0,91 | 0,96 | 0,88 | 0,96 | 0,88 | 0,90 |
-| 70–79 | 0,92 | 1,00 | 1,04 | 1,08 | 0,98 | 1,03 | 0,98 | 1,02 |
-| 80+ | 0,97 | 1,00 | 1,05 | 1,03 | 1,00 | 1,02 | 1,02 | 1,06 |
+| 0–5 | 1,03 | 1,05 | 1,05 | 1,04 | 1,00 | 1,00 | 1,05 | 1,02 |
+| 6–17 | 1,08 | 1,04 | 0,97 | 0,94 | 0,94 | 1,02 | 0,98 | 1,02 |
+| 18–39 | 0,96 | 0,87 | 0,80 | 0,89 | 0,88 | 0,88 | 0,86 | 0,86 |
+| 40–59 | 0,44 | 0,49 | 0,56 | 0,35 | 0,25 | 0,29 | 0,49 | 0,61 |
+| 60–69 | 0,94 | 0,88 | 0,92 | 0,96 | 0,94 | 0,95 | 0,87 | 0,80 |
+| 70–79 | 0,97 | 1,02 | 1,03 | 1,08 | 0,99 | 1,02 | 0,98 | 1,00 |
+| 80+ | 1,00 | 0,99 | 1,06 | 1,03 | 1,00 | 1,02 | 1,02 | 1,04 |
 
-**Warum ist 40–59 so niedrig?** Bis 26.11. nur eine Erklärung: Der Kreis-Faktor u_k wird vor allem aus den 40- bis 59-Jährigen geschätzt und „passt“ sich an diese Gruppe an, deshalb sind ihre Residuen (gegeben u_k) klein.
+**Warum ist 40–59 so niedrig?** Die Pearson-Residuen sind **bedingt** auf den geschätzten Kreis-Effekt. 40–59 hat in jeder Welle die meisten Fälle und ein sehr großes θ; der Kreis-Effekt wird deshalb vor allem aus dieser Gruppe geschätzt und „passt“ sich an sie an, ihre Residuen werden klein. Für bedingte Residuen ist 1 deshalb nicht der Sollwert. Eine Simulationsprüfung am früheren Modell hat das bestätigt (Archiv).
 
-**Geprüft mit simulierten Daten (30.11.2026)** – Skripte [`26_a1_diag_*.R`](../../Scripts/modellauswahl/26_a1_diag_00_funs.R), ausführlich in [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md):
-- **Parametrischer Bootstrap mit Neuanpassung:** je Welle 500 Datensätze aus dem angepassten A1 simuliert und mit A1 (einschließlich Randregel) neu angepasst. Das liefert die Verteilung der Pearson-Dispersion, die A1 selbst erzeugt. Alle 4.000 Neuanpassungen konvergierten.
-- **Simulationsbasierte Residuen** nach dem DHARMa-Prinzip, **unbedingt** (u_k neu gezogen, prüft das ganze Modell) und **bedingt** (u_k fest). DHARMa ist nicht installiert; der Algorithmus ist selbst nachgebaut, weil die bedingte Simulation von `glmmTMB` für die Rang-1-Struktur nicht verlässlich ist.
-- **Einfluss der Altersgruppen auf den Kreis-Faktor:** Anteil an der Information über u_k und A1 ohne je eine Altersgruppe (56 Neuanpassungen).
-
-![Pearson-Dispersion 40–59: beobachtet vs. Bootstrap-Referenz unter A1](../../results/modellauswahl/figures/fig30_a1_bootstrap_dispersion_40_59.png)
-
-**Was die Abbildung zeigt:** je Welle die Pearson-Dispersion von 40–59 in den 500 Bootstrap-Datensätzen (Box 25–75 %, Linie 2,5–97,5 %) und den beobachteten Wert (rot); \* = Wellen mit θ(40–59) = 10⁴.
-
-| Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| beobachtet | 0,55 | 0,51 | 0,50 | 0,31 | 0,38 | 0,34 | 0,56 | 0,40 |
-| 95-%-Bereich unter A1 | 0,41–0,60 | 0,37–0,57 | 0,38–0,57 | 0,29–0,43 | 0,34–0,48 | 0,30–0,45 | 0,45–0,62 | 0,32–0,50 |
-| Informationsanteil von 40–59 an u_k | 51 % | 53 % | 53 % | 68 % | 64 % | 67 % | 47 % | 62 % |
-
-([`a1diag_boot_dispersion.csv`](../../results/modellauswahl/tables/a1diag_boot_dispersion.csv), [`a1diag_info_verteilung.csv`](../../results/modellauswahl/tables/a1diag_info_verteilung.csv))
-
-- **40–59 passt:** In allen acht Wellen liegt der beobachtete Wert im 95-%-Bereich, meist nahe am Median (p↓ 0,19–0,78). A1 erzeugt Werte um 0,3–0,6, obwohl die Daten nach Konstruktion exakt aus A1 stammen; auch das Wellenmuster (W4–W6 am niedrigsten) wird reproduziert. **Marginal** (unbedingte Simulation) ist 40–59 nicht unterdispers (Verhältnis 0,97–1,36).
-- **Mechanismus:** 40–59 liefert 47–68 % der Information über u_k, 18–39 bei ähnlich vielen Fällen nur 9–19 %. Grund ist das große θ (kaum Streuung über den Kreis-Faktor hinaus), nicht die Fallzahl. Ohne 40–59 ändert sich u_k am stärksten, bleibt aber im Wesentlichen derselbe (r ≥ 0,954); die Kreistyp-Koeffizienten der übrigen Gruppen ändern sich in W2–W8 um höchstens 0,006.
-- **Übrige Altersgruppen leicht zu hoch:** Für bedingte Residuen ist 1 nicht der Sollwert; A1 erzeugt Mediane von 0,82–0,99. Die beobachteten Werte liegen in **30 von 48 Zellen über dem 97,5-%-Quantil**, in keiner darunter ([`a1diag_boot_dispersion.csv`](../../results/modellauswahl/tables/a1diag_boot_dispersion.csv), fig31). Der typische Kreis wird gut beschrieben (Median von r² fast immer im Referenzbereich); der Überschuss kommt aus wenigen Kreisen mit großen Residuen. Dazu passt, dass in der unbedingten Simulation Beobachtungen außerhalb der simulierten Spanne gehäuft in W2, W5 und W6 auftreten (z. B. W5: Vechta, Borken, Solingen, Duisburg; W1: Tirschenreuth in fünf Altersgruppen; [`a1diag_simres_ausreisser.csv`](../../results/modellauswahl/tables/a1diag_simres_ausreisser.csv)).
-- **Residualkorrelation:** Benachbarte Altersgruppen eines Kreises korrelieren in allen Wellen stärker als unter A1 (0–5 mit 6–17 0,24–0,71 gegenüber Referenz-Median ≈ −0,02; 70–79 mit 80+ 0,41–0,63), weit entfernte negativer ([`a1diag_boot_residkorrelation.csv`](../../results/modellauswahl/tables/a1diag_boot_residkorrelation.csv)). Für W2, 0–5 mit 6–17: 0,71 gegenüber −0,12 bis 0,09; die externe Prüfung fand −0,11 bis 0,08. Das Muster ist mit einem zweiten Kreis-Faktor vereinbar ([11.5](#115-kandidat-a1-mit-zwei-kreis-faktoren-rang-2)).
-- **Kein Hinweis** auf Zero-Inflation (nur W1 relevant: 93 beobachtete gegen 87,7 simulierte Nullen), auf Muster der Residuen gegen die Vorhersage oder auf ein Problem, das speziell 40–59 betrifft.
-- **W1:** marginal mehr Streuung zwischen Kreisen als A1 erzeugt (1,22; p = 0,044), vor allem 40–79.
-
-**Folgerung:** Die niedrige Dispersion von 40–59 ist kein Problem von A1. Die Restkorrelation zwischen Altersgruppen ist eines. **Offen** ist, ob sie die modellbasierten Standardfehler und den Wald-Test Kreistyp × Alter verzerrt (Kalibrierung, [15](#15-offene-fragen)) und ob Rang 2 sie mit einer eigenen Simulationsreferenz reproduziert. Künftig die Dispersion mit dem A1-eigenen Referenzbereich berichten statt mit „≈ 1“.
-
-**Schätzer im Vergleich:** A1 vs. Vorgänger mit MRF r = 0,972 (mittlere |Δ| 0,034); A1 vs. GEE r = 0,846; A1 vs. m1 r = 0,973. Strukturmerkmale zeitkonstant: Rangkorrelation 2020 vs. 2023 für SGB-II 0,986, 65+ 0,988, Tourismus 0,967.
+**Schätzer im Vergleich:** A1 vs. Vorgängermodell mit MRF r = 0,970 (mittlere |Δ| 0,034, SE-Verhältnis im Median 0,99); A1 vs. GEE r = 0,841; A1 vs. m1 r = 0,972. Strukturmerkmale zeitkonstant: Rangkorrelation 2020 vs. 2023 für SGB-II 0,986, 65+ 0,988, Tourismus 0,967.
 
 ### 11.2 Robustheit der Kreistyp-Effekte (Übersicht)
 
@@ -1109,134 +1035,23 @@ Insgesamt 54 von 168 Kreistyp-Koeffizienten signifikant (95 %, unkorrigiert).
 | Nenner | RKI vs. GENESIS (m1) | Δ log-IRR im Mittel 0,002 (max. 0,016) |
 | Fälle ohne Alter | mit vs. ohne Verteilung (m1) | Δ im Mittel 0,0008 (max. 0,0088) |
 | Altersschema | grob vs. fein (m1) | r = 0,996; Q-Test 0 von 96, aber konservativ |
-| Raumeffekt | m1 vs. m1 + MRF; A1 vs. gemeinsames θ + MRF | r = 0,954 (25 von 168 KI wechseln); r = 0,972 |
-| Raumeffekt **und** θ je Gruppe | A1 vs. BYM2 (INLA, Option III) | r = 0,93–1,00 (18 von 168 KI wechseln); Holm gleich außer W8 (0,040 → 0,13) |
-| zweiter Kreis-Faktor | A1 vs. Rang 2 (Skript 25) | r = 0,998, mittlere \|Δ\| 0,003 (1 von 168 KI wechselt); Holm gleich außer W2 (0,0081 → 0,12, lokale Optima) und W8 (0,040 → 0,024) |
-| Inferenz | A1 vs. GEE | SE-Verhältnis 0–5 und 80+ 1,00, übrige 1,09–1,13 |
+| Raumeffekt | m1 vs. m1 + MRF; A1 vs. gemeinsames θ + MRF | r = 0,954 (25 von 168 KI wechseln); r = 0,970 |
+| Inferenz | A1 vs. GEE (robuste SE, Cluster Kreis) | r = 0,841; gleiche Richtung |
 | Urbanisierungsmaß | lineare Dichte vs. Dichte-Fläche (GAM) | Kontrast dicht/dünn Δ 0,008–0,021 |
-| Alter stetig | GAM über Gruppen gemittelt vs. A1 | r = 0,93 |
-| Fälle ohne Alter, Rundung | A1 mit gerundeten Fallzahlen | max. Δ 0,0008 |
+| Alter stetig | GAM über Gruppen gemittelt vs. gemeinsames Modell | r = 0,93 |
 | **Kovariaten** | 3 bisherige vs. alle 26 Merkmale (m1) | **r = 0,68**, signifikant 54 → 24 |
-| **Kovariaten (A1)** | K1 vs. Confounder-Sätze K2 (ohne Tourismus) / K3 (PC1 + PC2) | r = 0,99 / 0,88; Altersmuster r = 0,995 / 0,93; Haupttest W2–W6 in beiden signifikant |
-| **Kovariaten (A1)** | K1 vs. alle 26 Merkmale (K5) | **r = 0,63**, signifikant 54 → 22; Haupttest nur W3, W6 |
-| Tourismus 2020 | A1 mit ergänzten Werten 2020 (K1t) | max. Δ 0,0007 |
 
-„(m1)“ = am Ausgangsmodell geprüft, für A1 nicht wiederholt. „KI wechseln“ = das 95 %-Intervall schließt 1 in einem Modell aus, im anderen nicht. **Zusammengefasst:** stabil gegenüber Nenner, fehlenden Altersangaben und Raumeffekt; ähnliche Richtung bei Altersschema und Dichte, aber einzelne Intervalle, Untergruppen und W8 ändern sich. **Gegenüber der Kovariatenwahl** ist das Niveau der Effekte empfindlich, der Haupttest in W2–W6 mit den Confounder-Sätzen nicht ([12.4](#124-a1-mit-sieben-kovariatensätzen)).
+„(m1)“ = am Ausgangsmodell geprüft. „KI wechseln“ = das 95 %-Intervall schließt 1 in einem Modell aus, im anderen nicht. **Zusammengefasst:** stabil gegenüber Nenner, fehlenden Altersangaben und Raumeffekt; ähnliche Richtung bei Altersschema und Dichte, aber einzelne Intervalle ändern sich. **Gegenüber der Kovariatenwahl** ist das Niveau der Effekte empfindlich ([12](#12-kovariaten-auswahl-und-sensitivität)).
 
-### 11.3 Option III: A1 mit räumlichem Kreis-Effekt (INLA)
+### 11.3 Im Archiv: Analysen über dem Kursniveau
 
-[`24_spatial_theta_inla.R`](../../Scripts/modellauswahl/24_spatial_theta_inla.R) (INLA 25.10.19), Teil 12 – löst den Zielkonflikt aus Stufe 5: INLA erlaubt eine eigene NB-Likelihood (eigenes θ) je Altersgruppe **und** einen räumlich strukturierten Kreis-Faktor.
-
-> **Reproduzierbarkeit:** Mit mehreren Rechenfäden war INLA nicht reproduzierbar (DIC/WAIC änderten sich zwischen identischen Läufen). Seit 26.11.2026 läuft Skript 24 seriell (`INLA_THREADS=1:1`) mit festem Seed je Welle × Modell. Ein zweiter serieller Lauf (im Gruppen-Repo) war in 5 von 8 Wellen identisch; in W1, W3 und W8 wich das DIC um bis zu 50 ab, Testschlüsse, φ und das Vorzeichen des DIC/WAIC-Vergleichs blieben gleich ([3.3](#33-reproduzierbarkeit-geprüft)). **Alle Zahlen unten stammen aus dem seriellen Lauf.** Gegenüber der früheren Fassung sind Koeffizienten und Tests praktisch gleich, der DIC/WAIC-Vergleich aber nicht.
-
-- **Modell:** feste Effekte wie A1; Kreis-Faktor wie A1 mit Ladung je Altersgruppe (0–5 Ladung 1, übrige als `copy` mit frei geschätzter Ladung). Varianten: `iid` (= A1 in INLA, Kontrolle) und `bym2` (Mischung aus räumlichem ICAR-Teil und unstrukturiertem Teil; φ = räumlicher Anteil, Riebler et al. 2016).
-- **Priors:** feste Effekte N(0, 1000); Kreis-SD PC-Prior P(SD > 1) = 0,01; φ PC-Prior P(φ < 0,5) = 2/3; Ladungen N(1, 10); θ INLA-Standard (hält θ(40–59) endlich, keine Randregel nötig).
-- **Fallzahlen gerundet** (INLA verlangt ganze Zahlen; Fehler ≤ 0,5 je Zelle).
-- **Test:** Wald-artig aus 2.000 Posterior-Ziehungen (18 Kontraste), Holm – eine Näherung, kein Bayes-Faktor. Modellvergleich über DIC/WAIC und Moran's I.
-
-![Option III: A1 mit BYM2](../../results/modellauswahl/figures/fig29_inla_bym2_kreistyp_alter.png)
-
-**Was die Abbildung zeigt:** gleicher Aufbau wie fig27, aber mit räumlichem Kreis-Faktor; Intervalle = 95 %-Kredibilitätsintervalle; in der Überschrift zusätzlich φ. Die Muster sind fast identisch mit fig27.
-
-| Welle | p (BYM2) | Holm (BYM2) | Holm (A1) | ΔDIC BYM2 − iid | ΔWAIC | φ (95 %-KrI) | Moran's I iid → BYM2 |
-|---|---|---|---|---|---|---|---|
-| W1 | 0,72 | 0,72 | 0,72 | −11 | −18 | 0,75 (0,57–0,89) | 0,04 → 0,00 |
-| W2 | 0,0021 | 0,011 | 0,0081 | −31 | −32 | 0,96 (0,88–1,00) | 0,08 → 0,06 |
-| W3 | 1,3·10⁻⁷ | 9,4·10⁻⁷ | 2,5·10⁻⁷ | +10 | +4 | 0,94 (0,84–0,99) | 0,13 → 0,10 |
-| W4 | 5,9·10⁻⁵ | 3,5·10⁻⁴ | 4,3·10⁻⁵ | −41 | −32 | 0,94 (0,86–0,99) | 0,09 → 0,07 |
-| W5 | 0,0026 | 0,011 | 0,0021 | +88 | +51 | 0,53 (0,32–0,75) | 0,24 → 0,26 |
-| W6 | 1,8·10⁻¹¹ | 1,4·10⁻¹⁰ | 3,7·10⁻¹¹ | +36 | −49 | 0,48 (0,02–0,97) | 0,21 → 0,21 |
-| W7 | 0,060 | 0,13 | 0,11 | −9 | −7 | 0,52 (0,29–0,80) | 0,16 → 0,15 |
-| W8 | 0,042 | 0,13 | 0,040 | +93 | +19 | 0,62 (0,43–0,85) | 0,11 → 0,12 |
-
-- **Kontrolle:** `iid` reproduziert A1 (r = 1,000, mittlere |Δ| 0,001, Posterior-SD/ML-SE 1,02–1,04).
-- **DIC/WAIC geben kein klares Bild:** BYM2 ist nach DIC besser in W1, W2, W4, W7 und schlechter in W3, W5, W6, W8, nach WAIC besser in W1, W2, W4, W6, W7. In der früheren, mehrfädigen Fassung stand hier „BYM2 besser in W2–W6 und W8“ – **diese Aussage gilt nicht mehr**. Für dieses Modell sind DIC/WAIC ohnehin wenig verlässlich (θ(40–59) kaum identifiziert, gerundete Fallzahlen). **Für die Entscheidung über Option III deshalb andere Gründe heranziehen** (Tests, Koeffizienten, Restautokorrelation, Aufwand).
-- **Räumlicher Anteil φ:** In W2–W4 ist der Kreis-Faktor fast rein räumlich (φ 0,94–0,96), ab W5 etwa zur Hälfte (0,48–0,62); in W6 ist φ kaum bestimmt (KrI 0,02–0,97).
-- **Kreistyp-Effekte:** r = 0,93–1,00 zu A1, mittlere |Δ| 0,008–0,034; Posterior-SD/SE(A1) je Welle im Median 0,88–1,06. 58 von 168 signifikant (A1 54), 18 KI wechseln. Typ 4: 0–5 W1 0,60, W5–W8 0,69–0,88 (alle KrI ohne 1); 80+ W2/W3 1,35/1,40; in W1 bei Erwachsenen und 80+ niedriger (0,63–0,78).
-- **Restliche Autokorrelation sinkt kaum** (außer in W1; Moran's I in der Tabelle). Der Kreis-Faktor selbst ist räumlich stark strukturiert, die restliche Autokorrelation steckt aber in **altersspezifischen** Abweichungen. In der früheren Fassung waren das in W5 vor allem 0–5 (I = 0,32) und 6–17 (0,27); diese Einzelwerte wurden seriell nicht neu ausgewertet. Ein gemeinsamer Kreis-Faktor kann das nicht auffangen; dafür bräuchte es einen eigenen räumlichen Effekt für Kinder (z. B. zweiter BYM2-Faktor). **Kinder haben eigene räumliche Muster** – selbst ein Diskussionspunkt (siehe auch 11.5).
-- **Kosten:** Bayes-Näherung, Rundung, Prior-Abhängigkeit (θ(40–59) Posterior-Median bis über 100.000), seriell ca. 5–15 Minuten, INLA nicht auf CRAN.
-
-### 11.4 Option D: ein Modell über alle Wellen
-
-[`23_cross_wave_tmb.R`](../../Scripts/modellauswahl/23_cross_wave_tmb.R) (ca. 20–35 min, `glmmTMB`), Teil 11 – beantwortet F3 formal. In A1 gibt es 8 getrennte Modelle; ob sich der Stadt–Land-Unterschied *zwischen* den Wellen ändert, wird dort nur durch Vergleich der Abbildungen beurteilt.
-
-**Modell:** alle 8 Wellen × 7 Altersgruppen × 400 Kreise = 22.400 Zeilen, NB2 mit ML; Zelle = Altersgruppe × Welle (56):
-`cases ~ 0 + Zelle + Zelle:Kreistyp + Bundesland + Zelle:(SGB-II + 65+ + Tourismus) + rr(0 + Altersgruppe | Kreis, d = 1) + Σ_w rr(0 + Altersgruppe:[Welle = w] | Kreis, d = 1) + (1 | Land:Welle) + (1 | Land:Altersgruppe) + (1 | Land:Altersgruppe:Welle) + offset`, Dispersion `~ 0 + Zelle`.
-- Kreistyp und Kovariaten je Zelle frei (wie A1, Koeffizienten direkt vergleichbar).
-- Kreis: **dauerhafter** Faktor u_k (gleich in allen Wellen, Ladung je Altersgruppe) + **welle-spezifischer** Faktor v_kw (Ladung je Altersgruppe **und** Welle = die Kreis-Struktur von A1).
-- Bundesland: fest + zufällig je Welle, Altersgruppe und Altersgruppe × Welle (fest je Zelle wären 840 Parameter) – der wichtigste Unterschied zu A1.
-- θ je Zelle (56), Randregel wie A1.
-- **Strukturwahl:** AIC gegenüber `(1 | Kreis:Welle)`: Ladungen nur je Altersgruppe −55, je Altersgruppe und Welle −2.149. Mit gleichen Ladungen über die Wellen waren die SE gegenüber A1 stark verzerrt (Verhältnis 0,73 in W1, 2,19 in W5), weil die Kreis-Streuung in W1 viel größer ist als in W5.
-
-![Option D: Verlauf des Kreistyp-Effekts über die Wellen](../../results/modellauswahl/figures/fig28_gesamtmodell_verlauf_kreistyp.png)
-
-**Was die Abbildung zeigt:** anders sortiert als fig27 – ein Panel je **Altersgruppe**, x = Welle, Linien verbinden die Effekte eines Kreistyps über die Zeit. So sieht man die **Verläufe** direkt: bei 0–5 von W1 (0,60) über ≈ 1 in W2–W4 zurück auf 0,72–0,90 in W5–W8; bei 80+ der Buckel in W2/W3 (1,23/1,25); bei Erwachsenen „höher in W2–W4, dann ≈ 1“. Die Tests stehen im Untertitel.
-
-| Test im selben Modell | Frage | χ² | df | p |
-|---|---|---:|---:|---:|
-| Typ × Alter × Welle | Ändert sich das Altersmuster über die Wellen? | 304 | 126 | 1,0·10⁻¹⁶ |
-| Typ × Alter (gemittelt über Wellen) | Gibt es im Mittel ein Altersmuster? | 49,3 | 18 | 9,6·10⁻⁵ |
-| Typ × Alter (in mindestens einer Welle) | ersetzt die 8 Tests + Holm aus A1 | 410 | 144 | 2,5·10⁻²⁷ |
-| Typ × Welle (gemittelt über Altersgruppen) | Ändert sich der mittlere Kreistyp-Effekt? | 48,0 | 21 | 6,9·10⁻⁴ |
-
-Je Welle (df 18, Holm) im Vergleich zu A1 ([`crosswave_tests.csv`](../../results/modellauswahl/tables/crosswave_tests.csv)):
-
-| Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
-|---|---|---|---|---|---|---|---|---|
-| Holm (D) | 0,39 | 0,023 | 1,4·10⁻⁸ | 3,9·10⁻⁴ | 0,0013 | 6,3·10⁻¹¹ | 0,10 | 0,018 |
-| Holm (A1) | 0,72 | 0,0081 | 2,5·10⁻⁷ | 4,3·10⁻⁵ | 0,0021 | 3,7·10⁻¹¹ | 0,11 | 0,040 |
-
-- **Kreis-Abweichungen sind überwiegend welle-spezifisch:** dauerhafter Faktor u_k verbessert das Modell klar (LR 1.250, AIC −1.240), ist aber klein (SD 0,03–0,09; am größten bei 70–79/80+ und 0–5); welle-spezifisch W1 0,35–0,65, W2–W4 0,17–0,31, W5 0,07–0,09, W6–W8 0,07–0,27. Ein Kreis, der in einer Welle über dem Erwarteten liegt, tut das in der nächsten kaum.
-- **Bundesland** (SD log-Skala): × Welle 0,27, × Altersgruppe 0,06, × Altersgruppe × Welle 0,07 – die Länder unterscheiden sich vor allem je Welle ([`crosswave_varcomp.csv`](../../results/modellauswahl/tables/crosswave_varcomp.csv)).
-- **Kreistyp-Koeffizienten vs. A1:** r = 0,93–1,00, mittlere |Δ| 0,002–0,043, SE-Verhältnis 0,99–1,06 – aber nur **33 statt 54 signifikant**. Grund: Bundesland × Altersgruppe × Welle ist hier zufällig (teilweise gepoolt), dadurch gehen auch Vergleiche **zwischen** Ländern in den Kreistyp-Effekt ein (in A1 nur innerhalb). „Bundesland fest oder zufällig“ ist in D also eine **inhaltliche** Entscheidung, keine reine Technik.
-- **Kosten:** ca. 12 Minuten je Anpassung (im Wiederholungslauf am 26.11. bei paralleler Last 35 Minuten für das ganze Skript); empfindliche Optimierung (Startwerte aus einer früheren Anpassung führten in ein lokales Optimum, Zielfunktion um 687 schlechter).
-
-**Einschätzung aus diesem Teilprojekt (keine Entscheidung):** A1 als Hauptmodell vorschlagen (einfach, schnell, Bundesland je Zelle fest), GAM als Ergänzung; D, III und Rang 2 (11.5) als Alternativen für die Gruppenentscheidung und die Diskussion mit Finn.
-
-### 11.5 Kandidat: A1 mit zwei Kreis-Faktoren (Rang 2)
-
-[`25_rank2_tmb.R`](../../Scripts/modellauswahl/25_rank2_tmb.R) (ca. 25 min, `glmmTMB`), neu am 26.11.2026 nach der zweiten externen Prüfung. Tabellen: [`rank2_tests.csv`](../../results/modellauswahl/tables/rank2_tests.csv), [`rank2_starts.csv`](../../results/modellauswahl/tables/rank2_starts.csv), [`rank2_kt_coef.csv`](../../results/modellauswahl/tables/rank2_kt_coef.csv), [`rank2_alt_jung.csv`](../../results/modellauswahl/tables/rank2_alt_jung.csv), [`rank2_resid_cor.csv`](../../results/modellauswahl/tables/rank2_resid_cor.csv).
-
-**Warum:** A1 erklärt die gemeinsame Abweichung eines Kreises über alle sieben Altersgruppen mit **einem** Faktor u_k ([9, Schritt 6](#schritt-6-ein-modell-für-alle-altersgruppen--der-kreis-faktor)). Nach A1 korrelieren die Pearson-Residuen derselben Kreise aber noch zwischen benachbarten Altersgruppen:
-- 0–5 mit 6–17: 0,24–0,71 je Welle;
-- 70–79 mit 80+: 0,41–0,63 je Welle.
-
-Der Wert für A1 in W2 (0–5 mit 6–17: 0,71) liegt weit außerhalb dessen, was A1 selbst in Simulationen erzeugt: 95-%-Bereich −0,12 bis 0,09 in der eigenen Bootstrap-Referenz (11.1), −0,11 bis 0,08 in der externen Prüfung. Insgesamt liegen 126 von 168 Paaren × Wellen außerhalb. Ein Faktor kann zwei verschiedene Muster (z. B. „Kinder“ und „Ältere“) nicht gleichzeitig abbilden.
-
-**Modell:** wie A1 (feste Effekte, Offset, θ je Altersgruppe, Randregel), nur `rr(0 + grp | ags, d = 2)` statt `d = 1`.
-- **Startwerte:** Das Rang-2-Modell hat lokale Optima. Je Welle werden deshalb 5 Startwerte gerechnet (Standardstart + 4 Zufallsladungen mit festen Seeds).
-- **Wahl der Lösung:** die mit der höchsten Loglikelihood unter den Lösungen mit Konvergenz und positiv definiter Hessematrix, **nicht nach p-Wert**.
-- **Kontrolle:** Das Skript rechnet A1 mit und prüft, dass es `main_kt_coef.csv` reproduziert.
-
-| Welle | ΔAIC (A1 − Rang 2) | Holm A1 | Holm Rang 2 | θ am Rand (Rang 2) |
-|---|---:|---:|---:|---|
-| W1 | 228 | 0,72 | 0,56 | 70–79 |
-| W2 | 421 | 0,0081 | **0,12** (Standardstart: 0,017) | – |
-| W3 | 276 | 2,5·10⁻⁷ | 7,1·10⁻⁶ | 6–17 |
-| W4 | 260 | 4,3·10⁻⁵ | 4,1·10⁻⁵ | 40–59, 70–79 |
-| W5 | 314 | 0,0021 | 0,0015 | 60–69 |
-| W6 | 409 | 3,7·10⁻¹¹ | 1,3·10⁻¹¹ | 70–79 |
-| W7 | 334 | 0,11 | 0,12 | 70–79 |
-| W8 | 327 | 0,040 | **0,024** | 40–59, 70–79 |
-
-**Ergebnisse:**
-- **Anpassung:** Rang 2 ist nach AIC in allen Wellen deutlich besser (228–421). Mit zwei Faktoren erreichen aber mehr Altersgruppen die θ-Grenze 10⁴, und die Fallzahlen sind nicht ganzzahlig. Der AIC-Vergleich ist deshalb eine Näherung.
-- **Kreistyp-Effekte praktisch gleich:** r = 0,998, mittlere |Δ| 0,003 (max. 0,055); SE-Verhältnis im Median 1,00; signifikant 54 → 55 (1 Koeffizient wechselt). Das Verhältnis der Typ-4-IRR „80+ zu 0–5“ ist bis auf W1 (1,08 → 1,15) identisch.
-- **Tests:** Holm < 5 % in W3–W6 und W8; W1, W7 nicht. **W2 hängt vom lokalen Optimum ab.** Zwei Lösungen konvergieren mit positiv definiter Hessematrix (Abstand der Loglikelihood 14,7). Die bessere ergibt Wald-p 0,039 (Holm 0,12), die des Standardstarts 0,004 (Holm 0,017). In den anderen Wellen kommen alle 5 Starts zur selben Lösung.
-- **Residualkorrelation:** Der zweite Faktor nimmt nicht gezielt die Kinder-Korrelation auf. 0–5 mit 6–17 wird in W2/W3 negativ (−0,59/−0,52), bleibt in W5 bei 0,52; 70–79 mit 80+ sinkt in allen Wellen, in 5 von 8 sogar unter 0. Bedingte Residuen sind auch bei richtigem Modell nicht unkorreliert. Ein Urteil bräuchte eine Simulationsreferenz für Rang 2, die noch fehlt.
-
-**Einordnung (keine Entscheidung):** Rang 2 passt deutlich besser, ändert die Aussagen über die Kreistyp-Effekte aber kaum. Der Preis:
-- lokale Optima (mehrere Starts nötig, W2-Test instabil);
-- mehr Parameter am θ-Rand;
-- ca. 25 Minuten Rechenzeit.
-
-Für die Gruppe stellt sich die Frage, ob Rang 2 das Hauptmodell wird oder A1 bleibt und Rang 2 als Sensitivitätsanalyse berichtet wird ([0.5](#05-was-die-gruppe-entscheiden-muss)).
+Gerechnet, aber nicht Teil des Hauptteils: eine flexiblere Kreis-Struktur (eigene Ladung je Altersgruppe, zwei Faktoren), ein Modell über alle Wellen, ein Bayes-Modell mit räumlichem Kreis-Effekt (INLA), simulationsbasierte Residualdiagnostik und Kalibrierung des Haupttests, sieben Kovariatensätze und eine Sensitivität ohne auffällige Kreise. Sie ändern die Kreistyp-Effekte kaum; W3–W6 sind in allen Varianten signifikant, W2 und W8 nicht in allen. Skripte, Berichte und Tabellen: [`Scripts/modellauswahl/archiv/README.md`](../../Scripts/modellauswahl/archiv/README.md), ausführliche frühere Fassung dieses Berichts: [`archiv/Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md`](archiv/Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md).
 
 ---
 
 ## 12. Kovariaten: Auswahl und Sensitivität
 
-[`19_covariates_pca_cv.R`](../../Scripts/modellauswahl/19_covariates_pca_cv.R) (ca. 25 s), Teil 7. In A1 (und in m1) stehen **vorläufig** SGB-II je 1.000 Einwohner, Anteil 65+ und log(Übernachtungen je Einwohner). Das ist **keine begründete Auswahl**. 12.1–12.3 stammen aus m1; seit 30.11.2026 ist A1 selbst mit sieben Kovariatensätzen gerechnet (12.4). Die Auswahl des Hauptsatzes ist weiter offen.
+[`19_covariates_pca_cv.R`](../../Scripts/modellauswahl/19_covariates_pca_cv.R) (ca. 25 s), Teil 7. In A1 (und in m1) stehen **vorläufig** SGB-II je 1.000 Einwohner, Anteil 65+ und log(Übernachtungen je Einwohner). Das ist **keine begründete Auswahl**. Die Zahlen in 12.1–12.3 stammen aus m1. Die Auswahl des Hauptsatzes ist weiter offen.
 
 ### 12.1 Hauptkomponenten
 
@@ -1276,54 +1091,7 @@ S3 gewinnt in W2–W4 (+0,03 bis +0,055) und verliert in W1, W7, W8 (Überanpass
 - Einige Merkmale messen selbst Urbanisierung (Einpendler, Pendlersaldo, Kita-Personal in PC3). Liegen sie auf dem Weg „Urbanisierung → Merkmal → Inzidenz“ (**Mediatoren**), nimmt ihre Adjustierung dem Kreistyp einen Teil des Effekts, den wir messen wollen (**Überadjustierung**).
 - Weil wir einen **Effekt** schätzen und nicht vorhersagen wollen, beantworten CV, AIC oder Lasso die falsche Frage; außerdem sind KI nach Selektion zu schmal.
 - **Vorschlag:** Confounder inhaltlich über einen **DAG** festlegen (soziale Lage und Altersstruktur, also PC1/PC2 oder deren stärkste Einzelmerkmale); Mobilitäts-/Zentralitätsmerkmale nicht als Confounder; S2/S3 als Sensitivität. Ideen für zusätzliche Merkmale: Einkommen (73111), Siedlungs- und Verkehrsfläche (33111), Zensus-Raster, altersspezifisch passende Merkmale (Kita-Plätze je Kind für 0–5, Pflegeheimplätze je 65+ für 80+), Werte von 2019.
-- **Nächster Schritt (erledigt, 12.4):** Alle Zahlen in 12.2 stammen aus m1. A1 selbst ist inzwischen mit inhaltlich begründeten Kovariatensätzen gerechnet und verglichen (Kreistyp-Effekte und Haupttest).
-
-### 12.4 A1 mit sieben Kovariatensätzen
-
-[`28_a1_kovsets_01_fit.R`](../../Scripts/modellauswahl/28_a1_kovsets_01_fit.R) (ca. 3,5 min mit 9 Kernen) und [`28_a1_kovsets_02_auswertung.R`](../../Scripts/modellauswahl/28_a1_kovsets_02_auswertung.R), 30.11.2026; ausführlich in [`A1_Kovariatensaetze.md`](A1_Kovariatensaetze.md). A1 wird je Welle exakt wie in Skript 22 angepasst, nur der Kovariatenblock wechselt (7 Sätze × 8 Wellen = 56 Anpassungen, alle konvergiert, Hessematrix positiv definit; K1 reproduziert A1 exakt). Die Sätze sind nach dem Vorschlag in 12.3 **inhaltlich** gewählt, nicht nach CV oder AIC.
-
-| Satz | Kovariaten (z-standardisiert, je Altersgruppe eigener Koeffizient) | Rolle |
-|---|---|---|
-| K0 | keine | Untergrenze: Wie viel macht Adjustierung aus? |
-| **K1** | SGB-II je 1.000, Anteil 65+, log Übernachtungen je Einwohner | **bisheriges A1, Referenz** |
-| K1t | wie K1, Tourismus 2020 für 25 Kreise ergänzt (2021-Wert × 0,966) | Tourismus 2020 (4.3) |
-| K2 | SGB-II, Anteil 65+ | Kern-Confounder ohne Tourismus |
-| K3 | PC1 + PC2 (12.1) | dieselben zwei Confounder-Dimensionen, breiter gemessen |
-| K4 | 6 Hauptkomponenten (= S2 in m1) | enthält mögliche Mediatoren (Zentralität, Pendler) |
-| K5 | alle 26 Merkmale (= S3 in m1; faktisch 25, Pendlersaldo = Ein − Aus ist linear abhängig) | obere Grenze der Adjustierung |
-
-**Kreistyp-Effekte gegenüber K1** (168 log-IRR; [`a1kov_vergleich.csv`](../../results/modellauswahl/tables/a1kov_vergleich.csv), [`a1kov_zerlegung.csv`](../../results/modellauswahl/tables/a1kov_zerlegung.csv)). Zerlegt wird je Welle und Kreistyp in das **Niveau** (Mittel über die sieben Altersgruppen, „Stadt oder Land insgesamt“) und das **Altersmuster** (Abweichung jeder Altersgruppe davon, „Kreistyp × Alter“):
-
-| Satz | r log-IRR | mittlere \|Δ\| | signifikant (K1: 54) | Anteil des Niveaus an der Änderung | r Altersmuster | Haupttest Holm < 0,05 |
-|---|---:|---:|---:|---:|---:|---|
-| K0 | 0,57 | 0,085 | 63 | 73 % | 0,73 | W2–W8 |
-| K1 | 1 | – | 54 | – | 1 | W2–W6, W8 |
-| K1t | 1,00 | 0,0002 | 54 | – | – | W2–W6, W8 |
-| K2 | 0,99 | 0,019 | 62 | 91 % | 0,995 | W2–W6, W8 |
-| K3 | 0,88 | 0,051 | 41 | 81 % | 0,93 | W2–W8 |
-| K4 | 0,89 | 0,042 | 33 | 66 % | 0,91 | W2–W6 |
-| K5 | 0,63 | 0,075 | 22 | 63 % | 0,70 | W3, W6 |
-
-„Signifikant“ = 95-%-KI ohne 1, unkorrigiert, nur zur Einordnung. Haupttest: Holm über 8 Wellen je Satz ([`a1kov_tests_holm.csv`](../../results/modellauswahl/tables/a1kov_tests_holm.csv)).
-
-![Haupttest je Kovariatensatz und Welle](../../results/modellauswahl/figures/fig37_a1_kovsets_haupttest.png)
-
-**Was die Abbildung zeigt:** Holm-p des Haupttests Kreistyp × Alter je Satz (Zeilen) und Welle (Spalten); die Farbe gibt die Klasse an (dunkelblau < 0,001 bis grau ≥ 0,05). fig36 zeigt die 168 Koeffizienten jedes Satzes gegen K1, fig38 die IRR dünn besiedelter Kreise je Altersgruppe für K0, K1, K3 und K5.
-
-- **Altersmuster robust, Niveau nicht:** Die Kovariaten verschieben vor allem das Niveau (in K2/K3 81–91 % der Änderung). Das Altersmuster bleibt mit K2/K3 fast gleich (r = 0,995 bzw. 0,93). Beispiel dünn besiedelt, Mittel über die Altersgruppen: W1 0,78 (K1) → 0,90 (K3), W2 1,10 → 1,04.
-- **Haupttest:** W3 und W6 sind in allen sieben Sätzen signifikant, W2, W4 und W5 in allen außer K5, W1 in keinem. W7 nur mit K0 und K3, W8 mit K0–K3. Mit den Confounder-Sätzen K1–K3 ist **W2–W6 durchgehend signifikant**.
-- **Tourismus ist für die Kreistyp-Effekte fast bedeutungslos** (K1 ≈ K2), auch die fehlenden Werte 2020 (K1t: Koeffizienten Δ ≤ 0,0007, Holm-p Δ ≤ 0,0009).
-- **Alle Merkmale (K5)** verändern einzelne Wellen fast vollständig: In W3/W4 korrelieren die Koeffizienten mit K1 nur mit r = 0,02 bzw. 0,10, der ländliche Überschuss von T4 (1,13/1,09) verschwindet (0,93/0,94). Die SE steigen im Median um 11 % (Kollinearität).
-- **Ohne Kovariaten (K0)** sind die SE um rund 25 % kleiner; die Strukturmerkmale hängen mit dem Kreistyp zusammen und erhöhen dessen Schätzunsicherheit.
-- **A1 ist nicht robuster als m1:** alle 26 Merkmale r = 0,63 (m1: 0,68), 6 Hauptkomponenten 0,89 (m1: 0,89), ohne Kovariaten 0,57 (m1: 0,49) ([`a1kov_m1_vergleich.csv`](../../results/modellauswahl/tables/a1kov_m1_vergleich.csv)). Der Kreis-Faktor fängt die Kovariatenwahl nicht ab; seine SD bleibt über die Sätze fast gleich (z. B. W1 0,42 / 0,41 / 0,38 für K0 / K1 / K5).
-- **AIC** (Summe über 8 Wellen, nur deskriptiv) gegenüber K1: K0 +696, K2 +56, K3 −83 (mit weniger Parametern), K4 −544, K5 −1.087. Mehr Merkmale verbessern die Anpassung, ändern aber die Größe, die wir schätzen wollen.
-
-**Folgerung:**
-1. Die Kernaussage „der Kreistyp-Effekt unterscheidet sich zwischen den Altersgruppen“ hält in W2–W6 mit allen Confounder-Sätzen; die Wahl zwischen K1, K2 und K3 ändert die Antwort auf die Kernfrage nicht.
-2. Die Höhe des Stadt–Land-Unterschieds nur mit dem Kovariatensatz und als Bandbreite über K1–K3 berichten.
-3. K4/K5 nur als Sensitivität: Ihre großen Änderungen können Überadjustierung durch Mediatoren sein. Ob ein Merkmal Confounder oder Mediator ist, entscheidet der DAG, nicht diese Rechnung.
-4. Option D, Option III und Rang 2 verwenden K1. Bleibt K1 der Hauptsatz, muss nichts neu gerechnet werden; wird K3 Hauptsatz, wären sie mit K3 zu wiederholen.
-5. Einschränkung: Alle Tests sind modellbasiert; die Restkorrelation zwischen Altersgruppen (11.1) kann die Kalibrierung des Wald-Tests beeinflussen.
+- **Nächster Schritt:** Hauptsatz über den DAG festlegen und A1 damit neu rechnen (Skript 22, ca. 1 Minute).
 
 ---
 
@@ -1342,8 +1110,8 @@ Damit niemand dieselben Wege noch einmal geht:
 | 56 getrennte Modelle (m1) als einziges Modell | Altersunterschied (F2) mit den getrennten Fits nicht direkt getestet (Kovarianz fehlt), Schätzer abhängig | gemeinsames Modell aller Altersgruppen | Teil 1, 5 |
 | gemeinsames θ für alle Altersgruppen (mgcv + MRF) | Dispersion 0–5 bis 3,41, 80+ bis 2,59, 40–59 bis 0,26 → KI bei der Kernaussage zu schmal | θ je Altersgruppe (A1) | Teil 5, 10 |
 | mgcv Poisson + Beobachtungs-RE je Altersgruppe + MRF (A2) | nach 11 min keine Welle fertig | abgebrochen | Teil 10 |
-| glmmTMB + exponentielle räumliche Kovarianz (A1s) | Hessematrix nicht positiv definit, Moran's I unverändert | verworfen; Raumeffekt über INLA (III) | Teil 10 |
-| `diag(0 + grp \| ags)` (eigener Kreis-Effekt je Altersgruppe) | nicht identifizierbar (1 Zeile je Kreis × Altersgruppe) | Rang-1-Faktor `rr(…, d = 1)` | Teil 10 |
+| glmmTMB + exponentielle räumliche Kovarianz (A1s) | Hessematrix nicht positiv definit, Moran's I unverändert | verworfen; Raumeffekt nur als Sensitivität (Stufe 4) | Teil 10 |
+| `diag(0 + grp \| ags)` (eigener Kreis-Effekt je Altersgruppe) | nicht identifizierbar (1 Zeile je Kreis × Altersgruppe) | zufälliger Achsenabschnitt je Kreis | Teil 10 |
 | glmmTMB mit Standard-Optimierer | keine Konvergenz | `iter.max = 5000` | Teil 10 |
 | θ(40–59) frei schätzen | → ∞ in W4–W6, keine SE | Randregel θ ≤ 10⁴ | Teil 10 |
 | GAM mit `s(Alter, k = 25)` | Glätter ausgeschöpft | Alter als Faktor | Teil 2 |
@@ -1354,26 +1122,17 @@ Damit niemand dieselben Wege noch einmal geht:
 | Ankunftszeit (Cox) als Hauptanalyse | schwellenabhängig (r = 0,49), PH verletzt | nur Anhang | Teil 8 |
 | Kovariatenselektion nach CV/AIC | beantwortet die falsche Frage, Überadjustierung | DAG (offen) | Teil 7 |
 | feines Altersschema als Hauptschema | keine zusätzliche Information nachweisbar | nur Robustheit | Teil 3 |
-| Option D mit gleichen Ladungen über alle Wellen | SE gegenüber A1 stark verzerrt (0,73 in W1, 2,19 in W5) | Ladungen je Welle | Teil 11 |
-| Option D mit Startwerten aus früherer Anpassung | schlechteres lokales Optimum (−687) | Neuanpassung | Teil 11 |
 | MRF mit vollem Rang | überkorrigiert (W2: Moran's I −0,11) | Rang 100 | Teil 5 |
-| BYM2 gegen restliche Autokorrelation | sinkt kaum: altersspezifisch (Kinder) | bleibt Einschränkung | Teil 12 |
-| INLA mit mehreren Rechenfäden | DIC/WAIC ändern sich zwischen identischen Läufen (W5/BYM2: DIC 37.634 vs. 37.787; Vergleich BYM2 vs. iid in 5 von 8 Wellen mit anderem Vorzeichen) | seriell (`INLA_THREADS=1:1`) + R-Seed je Welle × Modell → weitgehend reproduzierbar (Rest-Abweichungen in W1, W3, W8) | 3.3, Skript 24 |
-| DIC/WAIC als Kriterium für Option III | auch seriell kein klares Bild (DIC und WAIC widersprechen sich teils); für dieses Modell wenig verlässlich | Entscheidung über III mit anderen Gründen | 11.3 |
-| Rang-2-Modell mit nur einem Startwert | lokale Optima (W2: zwei Lösungen, Abstand der Loglikelihood 15, Wald-p 0,004 bzw. 0,039) | 5 Startwerte, Wahl nach Loglikelihood | 11.5, Skript 25 |
 | `13_gam_age.R` im Pipeline-Lauf ohne `BOOT_B` | ersetzte die gespeicherten Bootstrap-Bänder still durch modellbasierte | `BOOT_B` Pflicht, sonst Abbruch | 3.2 |
 | fig05 mit Log-Achse ab 1 | Wochen ohne Fälle fielen still aus der Abbildung | Pseudo-log-Achse | 6.2 |
 | Inzidenz-Kontrolle mit allen Fällen | die RKI-Inzidenz enthält die Fälle ohne Alter nicht → Kontrolle unscharf | Kontrolle mit den Fällen mit Altersangabe; Abbruch, wenn das 1., 50. oder 99. Perzentil des Verhältnisses um > 0,1 % von 1 abweicht (Quantilprüfung) | 4.1 |
-| Pearson-Dispersion „≈ 1“ als Sollwert für A1 | für bedingte Residuen ist 1 nicht der Sollwert (A1 erzeugt 0,3–0,6 bei 40–59, 0,82–0,99 bei den übrigen) | A1-eigene Bootstrap-Referenz | 11.1, Skripte 26 |
-| bedingte Simulation von `glmmTMB` (`set_simcodes("fix")`) | für die Rang-1-Struktur nicht verlässlich | eigene Simulation (DHARMa-Algorithmus nachgebaut; DHARMa nicht installiert) | 11.1, Skripte 26 |
-| DHARMa-Standardstatistik var(y − m) | von den größten Kreisen dominiert → scheinbare Unterdispersion (0,18–1,02) | gewichtete Pearson-Statistik | 11.1, Skripte 26 |
-| Wald-Test aus `fixef()` bei allen 26 Merkmalen | Pendlersaldo = Ein − Auspendler linear abhängig, `glmmTMB` entfernt die Spalte, `fixef()` enthält NA | Test aus dem Kreistyp-Block und seiner Kovarianz | 12.4, Skripte 28 |
-| Abbildungen aus R mit C-Locale | Umlaute und Sonderzeichen zerstört | Auswertungsskript 28 bricht ohne UTF-8-Locale ab | 3.2 |
+| Pearson-Dispersion „≈ 1“ als Sollwert | für bedingte Residuen ist 1 nicht der Sollwert (A1: 40–59 bei 0,25–0,61) | Erklärung in 11.1 | 11.1 |
+| Abbildungen aus R mit C-Locale | Umlaute und Sonderzeichen zerstört | `run_all.R` setzt eine UTF-8-Locale | 3.2 |
+| Kreis-Effekt mit eigener Ladung je Altersgruppe als Hauptmodell (24.–30.11.) | über dem Kursniveau und in der Gruppe schwer zu erklären; Ergebnisse gleich wie mit zufälligem Achsenabschnitt | A1 mit `(1 \| Kreis)`; flexiblere Variante im Archiv | Stufe 6 |
 | **nicht gerechnet:** Lasso, GEE mit austauschbarer Korrelation | `glmnet`/`geepack` nicht installiert | Ersatz: PCA/CV, GEE unabhängig | Phase 3 |
 | **nicht gerechnet:** Untererfassungsmodell (Bayes, Statistik V) | braucht Test-/Hospitalisierungs-/Sterbedaten je Kreis × Alter | Ausblick | Phase 3 |
 | **nicht gerechnet:** Wochen-Zeitreihenmodell | siehe Abschnitt 5.2 | Wellen | – |
 | **nicht gerechnet:** Lage anstelle des Kreistyps; getrennte Modelle + Kreis-Bootstrap für den Alters-Test | Zeit | möglich, ca. ½ Tag | – |
-| **nicht gerechnet:** Simulationsreferenz für Rang 2; Kalibrierung des Haupttests bei Restkorrelation zwischen Altersgruppen | Zeit | offen | 15 |
 
 ---
 
@@ -1385,47 +1144,39 @@ Damit niemand dieselben Wege noch einmal geht:
 | Kreis als Einheit, Gebietsstand 2023 (Berlin = 1 Kreis, Eisenach im Wartburgkreis) | ganze Analyse | ja |
 | **Gemeldete** Inzidenz ≠ Infektionen; Meldewoche ≈ Infektionswoche; Testverhalten in allen Kreistypen vergleichbar | Ergebnis | **nicht prüfbar** mit diesen Daten |
 | bundesweit gleiche Wellengrenzen für alle Kreise und Altersgruppen | Welle als Einheit | Ankunft je Kreistyp ≤ 2 Wochen verschieden; W3 Anfang teils abgeschnitten |
-| kumulative Inzidenz je Welle beschreibt den „Verlauf“ | Zielgröße | Timing separat geprüft (Cox), Verläufe über Wellen in Option D |
+| kumulative Inzidenz je Welle beschreibt den „Verlauf“ | Zielgröße | Timing separat geprüft (Cox); Verläufe über Wellen nur beschreibend |
 | Strukturmerkmale zeitkonstant (Mittel 2020–2023, enthält Pandemiejahre) | Kovariaten | Rangkorrelation 2020 vs. 2023 ≥ 0,967; sauberer wären Werte 2019 |
-| Tourismus 2020 fehlt für 25 Kreise → Mittel zu hoch | Kovariate | ja: ergänzt, Δ ≤ 0,0007 (12.4) |
-| Fälle ohne Alter wie die übrigen Fälle der Kreis-Woche verteilt | Fallzahlen | Sensitivität: Δ ≤ 0,0088 (m1); Rundung in A1 Δ ≤ 0,0008 |
+| Tourismus 2020 fehlt für 25 Kreise → Mittel zu hoch | Kovariate | ja: ergänzt, Δ ≤ 0,0007 (4.3) |
+| Fälle ohne Alter wie die übrigen Fälle der Kreis-Woche verteilt | Fallzahlen | Sensitivität: Δ ≤ 0,0088 (m1) |
 | RKI-Nenner (ab 2022 +1,5 % ggü. GENESIS) | Offset | Sensitivität: Δ ≤ 0,016 |
 | Kreistyp, Lage und Dichte stark kollinear (\|ρ\| ≈ 0,8) | Raummaß | Effekte nicht scharf trennbar |
 | Stadtstaaten und Saarland ohne Kreistyp-Kontrast innerhalb des Landes | Bundesland fest | 10 Kreise, 25 % der Großstadtbevölkerung tragen nichts bei |
-| restliche räumliche Autokorrelation in A1 (Moran's I bis 0,24) | SE | Option III: Schlüsse bis auf W8 gleich |
-| Rang-1-Kreis-Faktor: alle Altersgruppen eines Kreises weichen in dieselbe Richtung ab | Kreis-Effekt | altersspezifische Muster (Kinder) bleiben im Residuum; Residualkorrelation in 126 von 168 Paaren × Wellen außerhalb der A1-Simulationsreferenz (11.1); mit zwei Faktoren (11.5) AIC deutlich besser, Kreistyp-Effekte fast gleich |
-| modellbasierte SE und Wald-Test trotz dieser Restkorrelation korrekt kalibriert | Haupttest | **nicht geprüft** (15) |
-| Kreis-Faktor normalverteilt | Kreis-Effekt | in W1 marginal mehr Streuung zwischen Kreisen als unter A1 (11.1) |
+| restliche räumliche Autokorrelation in A1 (Moran's I bis 0,21) | SE | Vorgängermodell mit MRF: Kreistyp-Effekte fast gleich (r = 0,970) |
+| **ein gemeinsamer Kreis-Effekt:** alle Altersgruppen eines Kreises weichen gleich stark ab | Kreis-Effekt, Haupttest | benachbarte Altersgruppen (v. a. Kinder, Ältere) hängen stärker zusammen; der Test kann dadurch etwas zu liberal sein → W2 und W8 vorsichtig berichten (mit Simulationen geprüft, Archiv) |
+| Kreis-Effekt normalverteilt | Kreis-Effekt | für die festen Effekte wenig wichtig; einzelne Kreise mit extremen Werten (Ausbrüche, wahrscheinliche Meldelücken) |
 | Randregel θ(40–59) ≤ 10⁴ | W4–W6 | Effekte ±0,001 |
 | Sterne an einzelnen Koeffizienten unkorrigiert (168 Koeffizienten) | Darstellung | globale Tests mit Holm |
 | 80+ ist eine Sammelgruppe | GAM | im GAM nicht enthalten |
-| Kovariatensatz vorläufig | alles | in A1 geprüft (12.4): **Niveau empfindlich**, Altersmuster und Haupttest in W2–W6 mit den Confounder-Sätzen K1–K3 robust; mit allen 26 Merkmalen r = 0,63 (m1: 0,68) |
+| Kovariatensatz vorläufig | alles | in m1: mehr Kovariaten ändern die Effekte stark (alle 26 Merkmale r = 0,68); Hauptsatz über einen DAG offen (12) |
 
 ---
 
 ## 15. Offene Fragen
 
 **In der Gruppe (vor der Zwischenpräsentation)**
-0. **Modellentscheidung**, in drei getrennten Schritten ([0.5](#05-was-die-gruppe-entscheiden-muss)):
-   - Hauptanalyse innerhalb einer Welle: A1 oder Rang 2?
-   - Verläufe über die Wellen: formal mit Option D oder nur beschreibend?
-   - Raumeffekt: Option III im Anhang oder im Hauptteil?
-   
-   Danach den Kovariatensatz festlegen (Punkt 4). Für A1 ist der Vergleich mit sieben Sätzen gerechnet ([12.4](#124-a1-mit-sieben-kovariatensätzen)). Wird K3 Hauptsatz, sind D, III und Rang 2 mit K3 zu wiederholen; wird Rang 2 Hauptmodell, der Kovariatenvergleich mit Rang 2.
-1. **W2, W7 und W8:** Vorschlag: als „spezifikationsabhängig“ berichten, nicht als signifikant. W8: A1 0,040, INLA ohne Raumeffekt 0,075, mit BYM2 0,13, Rang 2 0,024; mit 6 Hauptkomponenten oder allen Merkmalen nicht signifikant. W2: signifikant außer mit Rang 2 (0,12, lokale Optima) und mit allen 26 Merkmalen. W7: nur mit K0 und K3 signifikant.
-2. **Kalibrierung des Haupttests:** Benachbarte Altersgruppen eines Kreises korrelieren stärker, als A1 erzeugt ([11.1](#111-passt-a1-zu-den-daten)). Verzerrt das die SE und den Wald-Test Kreistyp × Alter? Vorschlag: Daten aus einem Rang-2-Modell ohne Unterschied zwischen den Altersgruppen simulieren, mit A1 testen und den tatsächlichen Fehler 1. Art bestimmen; ergänzend robuste SE (Cluster Kreis). Dazu: Reproduziert Rang 2 die Residualkorrelationen mit einer eigenen Simulationsreferenz? (Die Frage nach der Dispersion von 40–59 ist erledigt: unter A1 erwartbar.)
-3. **Robustheit:** Wie formulieren wir Altersschema und Raumeffekt, ohne „stabil“ zu überziehen?
-4. **Kovariaten-DAG:** Welche Merkmale beeinflussen Urbanisierung **und** Inzidenz (Confounder), welche liegen dazwischen (Mediatoren, z. B. Pendler, Kita)? Nach 12.4 entscheidet das vor allem über das Niveau der Effekte, kaum über das Altersmuster.
-5. **Deutung der Muster** (0–5 niedriger in ländlichen Kreisen ab W5; 80+ höher in W2/W3; Erwachsene höher in W2–W4) und was davon mit unseren Daten überhaupt prüfbar ist.
-6. Wie passen diese Ergebnisse zu den anderen Teilprojekten im Repo (Kreistyp × Alter × Zeit, Location Type, Variablenanalyse, Wochenmodelle)?
-7. **Auffällige Kreise** (Tirschenreuth in W1; Vechta, Borken, Duisburg in W5; Olpe, Eichsfeld in W6): Ausbrüche, Meldeartefakte, viele Fälle ohne Altersangabe (Vechta W5: 16 %)? Lohnt eine Sensitivitätsanalyse ohne sie ([11.1](#111-passt-a1-zu-den-daten))?
+0. **Modellentscheidung** ([0.5](#05-was-die-gruppe-entscheiden-muss)): A1 bestätigen; Verläufe beschreibend; Raumeffekt als Sensitivität im Anhang. Danach den Kovariatensatz festlegen (Punkt 3) und A1 damit neu rechnen.
+1. **W2 und W8:** Vorschlag: als Hinweis berichten, nicht als gesicherten Befund (knapp bzw. in weiterführenden Prüfungen nicht stabil).
+2. **Robustheit:** Wie formulieren wir Altersschema und Raumeffekt, ohne „stabil“ zu überziehen?
+3. **Kovariaten-DAG:** Welche Merkmale beeinflussen Urbanisierung **und** Inzidenz (Confounder), welche liegen dazwischen (Mediatoren, z. B. Pendler, Kita)?
+4. **Deutung der Muster** (0–5 niedriger in ländlichen Kreisen ab W5; 80+ höher in W2/W3; Erwachsene höher in W2–W4) und was davon mit unseren Daten überhaupt prüfbar ist.
+5. Wie passen diese Ergebnisse zu den anderen Teilprojekten im Repo (Kreistyp × Alter × Zeit, Location Type, Variablenanalyse, Wochenmodelle)?
+6. **Datenqualität:** Bitburg-Prüm (W3) und Duisburg (ab Mitte Februar 2022) zeigen Brüche, die nach Meldeproblemen aussehen (Archiv). In der Datenbeschreibung nennen?
 
 **An Finn**
-1. **Kovariaten:** Confounder über einen DAG statt über CV/AIC? Pendler/Kita als Mediatoren ausschließen? Einzelmerkmale (K1/K2) oder Hauptkomponenten (K3) als Hauptsatz (12.4)? Werte von 2019 nachladen?
+1. **Kovariaten:** Confounder über einen DAG statt über CV/AIC? Pendler/Kita als Mediatoren ausschließen? Einzelmerkmale oder Hauptkomponenten als Hauptsatz? Werte von 2019 nachladen?
 2. **Urbanisierungsmaß:** Kreistyp (interpretierbar) oder Dichte (lineare Dichte passt in 5 von 8 Wellen besser, eine flexible Dichte-Fläche in allen)?
-3. **Bundesland und Raum:** Bundesland fest oder zufällig (in D: 54 → 33 Signifikanzen)? Lohnt sich III, wenn sich nur W8 ändert und DIC/WAIC kein klares Bild geben? Braucht es einen zweiten Kreis-Faktor (Rang 2: AIC deutlich besser, Effekte fast gleich, aber lokale Optima; Residualkorrelation nach A1 außerhalb der Simulationsreferenz)? Wie kalibriert man den Haupttest am besten (Simulation oder robuste SE)?
-4. **Multiples Testen:** globaler Test je Welle + Holm, ein Test über alle Wellen (D), oder nur Muster statt Einzelsterne?
-5. **Wellen:** getrennte Modelle je Welle (A1) oder ein Modell über alle Wellen (D)?
+3. **Raum:** Reicht das Vorgängermodell mit MRF als Sensitivität? Bundesland fest (wie bisher)?
+4. **Multiples Testen:** globaler Test je Welle + Holm, oder nur Muster statt Einzelsterne?
 
 **Daten, die noch fehlen:** Einkommen (GENESIS 73111), Bodennutzung (33111) und Zensus-Raster als feinere Urbanisierungsmaße, IAB-Maßnahmentabelle (optional), Strukturwerte 2019.
 
@@ -1443,28 +1194,22 @@ Damit niemand dieselben Wege noch einmal geht:
 | **fester Effekt** | Parameter, der für jede Stufe einzeln geschätzt wird (z. B. 16 Bundesländer) |
 | **Zufallseffekt** | Abweichung je Einheit (Kreis), als Zufallsvariable modelliert; geschätzt wird ihre Streuung |
 | **GLMM** | generalisiertes lineares gemischtes Modell = GLM + Zufallseffekte |
+| **zufälliger Achsenabschnitt (Random Intercept)** | Kreis-Effekt b_k ~ N(0, σ²): ein Kreis liegt in allen Altersgruppen gleich stark über oder unter dem Erwarteten |
+| **bedingte Residuen** | Residuen gegeben den geschätzten Kreis-Effekt |
 | **GAM** | generalisiertes additives Modell; Effekte als glatte Funktionen (hier des Alters) |
-| **Ladung, reduzierter Rang** | ein gemeinsamer Kreis-Faktor u_k, der in jeder Altersgruppe mit eigenem Gewicht λ_a wirkt |
 | **Konfundierung / Confounder** | Variable, die mit Kreistyp und Inzidenz zusammenhängt und den Vergleich verzerrt |
 | **Mediator, Überadjustierung** | Variable auf dem Weg vom Kreistyp zur Inzidenz; ihre Adjustierung entfernt einen Teil des gesuchten Effekts |
 | **Wald-Test** | Test mehrerer Kontraste gleichzeitig aus Schätzern und deren Kovarianzmatrix (χ²) |
 | **LR-Test** | Vergleich zweier verschachtelter Modelle über die Log-Likelihood |
 | **AIC / cAIC** | Modellvergleich: Anpassung minus Strafe für Parameterzahl; kleiner = besser (cAIC: konditional, für Modelle mit Zufallseffekten) |
-| **DIC / WAIC** | bayesianische Gegenstücke zum AIC (Option III) |
-| **Kreis-Faktor, Rang 1 / Rang 2** | gemeinsame Abweichung eines Kreises über die Altersgruppen; Rang 1 (A1): ein Faktor mit Ladung je Altersgruppe, Rang 2: zwei Faktoren (11.5) |
-| **Lokales Optimum** | Lösung, an der der Optimierer stehen bleibt, obwohl es eine mit höherer Likelihood gibt; dagegen helfen mehrere Startwerte |
 | **Holm-Korrektur** | schrittweise Korrektur für mehrere Tests; weniger konservativ als Bonferroni |
 | **Moran's I** | Maß für räumliche Autokorrelation; 0 = keine, > 0 = Nachbarn ähnlich |
-| **MRF / BYM2** | räumliche Zufallseffekte über die Nachbarschaft der Kreise; BYM2 = räumlicher + unstrukturierter Anteil, φ = räumlicher Anteil |
+| **MRF** | räumlicher Zufallseffekt über die Nachbarschaft der Kreise (Markov Random Field) |
 | **GEE** | Schätzung ohne Zufallseffekte, Standardfehler robust gegen Abhängigkeit innerhalb der Kreise |
 | **Kreis-Bootstrap** | Kreise (innerhalb der Bundesländer) mit Zurücklegen neu ziehen und das Modell neu schätzen → realistische Unsicherheit |
-| **Parametrischer Bootstrap (mit Neuanpassung)** | Daten aus dem angepassten Modell simulieren und das Modell jedes Mal neu schätzen → Verteilung einer Kennzahl, die das Modell selbst erzeugt (Referenz) |
-| **Simulationsbasierte Residuen (DHARMa-Prinzip)** | Lage jeder Beobachtung in der Verteilung vieler simulierter Werte (0–1); bei passendem Modell gleichverteilt |
-| **bedingt / unbedingt** | bedingt: Kreis-Faktor auf seinen Schätzwert festgehalten; unbedingt: Kreis-Faktor neu gezogen (prüft das ganze Modell) |
-| **Niveau / Altersmuster** (12.4) | Niveau: Mittel der sieben altersspezifischen Kreistyp-Effekte einer Welle; Altersmuster: Abweichung jeder Altersgruppe davon (das, was der Haupttest prüft) |
 | **Hazard Ratio (HR)** | im Cox-Modell: Verhältnis der „Ankunftsraten“; < 1 = später erreicht |
 | **Silhouette, ARI** | Güte einer Clusterung (Silhouette) bzw. Übereinstimmung zweier Einteilungen (adjustierter Rand-Index) |
-| **Laplace-Näherung** | Näherung, mit der `glmmTMB` (und INLA) über die Zufallseffekte integriert |
+| **Laplace-Näherung** | Näherung, mit der `glmmTMB` über die Zufallseffekte integriert |
 
 ---
 
@@ -1499,30 +1244,21 @@ Damit niemand dieselben Wege noch einmal geht:
 | `fig24_ankunft_kaplan_meier.png` | Ankunftszeit nach Kreistyp | 5.3 |
 | `fig25_ankunft_cox_alter.png` | Ankunftszeit je Altersgruppe (Cox) | 5.3 |
 | `fig26_karte_cluster.png` | Clustertypologie | 7.5 |
-| **`fig27_hauptmodell_kreistyp_alter.png`** | **Modellvorschlag A1** | 10 |
-| `fig28_gesamtmodell_verlauf_kreistyp.png` | Option D | 11.4 |
-| `fig29_inla_bym2_kreistyp_alter.png` | Option III | 11.3 |
-| `fig30_a1_bootstrap_dispersion_40_59.png` | Pearson-Dispersion 40–59 gegen die Bootstrap-Referenz | 11.1 |
-| `fig31_a1_bootstrap_dispersion_alle.png` | dasselbe für alle Altersgruppen | 11.1 |
-| `fig32_a1_simres_qq.png`, `fig33_a1_simres_vorhersage_alter.png` | simulationsbasierte Residuen (Q-Q, gegen Vorhersage, je Altersgruppe) | 11.1 |
-| `fig34_a1_kreisfaktor_einfluss.png` | Einfluss der Altersgruppen auf den Kreis-Faktor | 11.1 |
+| **`fig27_hauptmodell_kreistyp_alter.png`** | **Modellvorschlag A1** | 0.3, 10 |
 | `fig35_poisson_nb2_m1_dispersion.png` | Pearson-Dispersion Poisson vs. NB2, 56 m1-Zellen | 9, Schritt 2 |
-| `fig36_a1_kovsets_vergleich_k1.png` | Kreistyp-Effekte je Kovariatensatz gegen K1 | 12.4 |
-| `fig37_a1_kovsets_haupttest.png` | Haupttest je Kovariatensatz und Welle | 12.4 |
-| `fig38_a1_kovsets_t4_alter.png` | dünn besiedelt gegen Großstadt mit K0, K1, K3, K5 | 12.4 |
 | `pop_check_rel_diff.png` | RKI- vs. GENESIS-Bevölkerung | 4.2 |
 | `*_fine.png` | dieselben Abbildungen im feinen Altersschema | 4.4 |
+
+Abbildungen und Tabellen der Analysen über dem Kursniveau (frühere fig27–fig43, `a1faktor_*`, `crosswave_*`, `inla_*`, `rank2_*`, `a1diag_*`, `a1kov_*`, `a1kal_*`, `r2ref_*`, `a1aus_*`): `results/modellauswahl/archiv/`; Skripte 22 (frühere Fassung), 23–26 und 28–31: [`Scripts/modellauswahl/archiv/`](../../Scripts/modellauswahl/archiv/README.md).
 
 ### Tabellen ([`results/modellauswahl/tables/`](../../results/modellauswahl/tables/))
 
 | Datei | Inhalt |
 |---|---|
 | `main_kt_coef.csv` | **A1:** Kreistyp-Effekte je Welle × Altersgruppe (log-IRR, SE, IRR, KI), daneben MRF- (`est_mrf`, `se_mrf`) und GEE-Schätzer (`est_gee`, `se_gee`) |
-| `main_tests.csv` | **A1:** Wald-Tests, Holm/Bonferroni, LR-Test θ, Moran's I |
-| `main_dispersion.csv` | **A1:** θ, Pearson-Dispersion, SD des Kreis-Faktors je Altersgruppe |
-| `crosswave_kt_coef.csv`, `crosswave_tests.csv`, `crosswave_varcomp.csv` | Option D |
-| `inla_kt_coef.csv`, `inla_tests.csv`, `inla_hyper.csv` | Option III (seriell gerechnet, Spalte `threads`; Stand des Arbeitsordners vom 26.11.2026, siehe 3.3) |
-| `rank2_tests.csv`, `rank2_starts.csv`, `rank2_kt_coef.csv`, `rank2_alt_jung.csv`, `rank2_resid_cor.csv` | Rang 2: Tests und AIC gegenüber A1, alle Startwerte, Koeffizienten, Verhältnis 80+/0–5, Residualkorrelationen |
+| `main_tests.csv` | **A1:** LR-Test Kreistyp × Alter (`chi2_LR`, `p_LR`, `p_holm_LR`), Wald-Tests (gesamt und je Typ), Holm/Bonferroni, LR-Test θ, Moran's I, AIC |
+| `main_alt_jung.csv` | **A1:** Kontrast 80+ gegen 0–5 je Kreistyp und Welle |
+| `main_dispersion.csv` | **A1:** θ, Pearson-Dispersion je Altersgruppe, SD des Kreis-Effekts |
 | `joint_kt_coef.csv`, `joint_tests.csv` | Vorgängermodell (gemeinsames θ + MRF), ohne MRF, Bundesland zufällig, GEE |
 | `model_nb_coef{,_fine}.csv`, `model_nb_fit{,_fine}.csv`, `model_nb_diag{,_fine}.csv` | getrennte Modelle m0–m3, m1_gen |
 | `gam_age_curves.csv`, `gam_age_tests.csv` | GAM-Kurven und Tests (inkl. Bootstrap-Spalten) |
@@ -1537,9 +1273,7 @@ Damit niemand dieselben Wege noch einmal geht:
 | `spatial_moran.csv`, `spatial_model_coef.csv` | Moran's I, m1 vs. m1 + MRF |
 | `pca_loadings.csv`, `pca_variance.csv`, `cv_covariate_sets.csv`, `cv_kt_sensitivity.csv` | Kovariaten |
 | `arrival_km.csv`, `arrival_cox.csv`, `arrival_cox_age.csv`, `arrival_summary.csv` | Ankunftszeit |
-| `a1diag_*.csv` (17 Tabellen, u. a. `boot_dispersion`, `boot_residkorrelation`, `boot_kennzahlen`, `simres_tests`, `info_verteilung`, `kreisfaktor_loao`, `gerundet`) | Residualdiagnostik von A1; Liste im [Einzelbericht](A1_Simulationsbasierte_Residualdiagnostik.md), Abschnitt 10.2 |
 | `poisson_nb2_m1_comparison.csv`, `poisson_nb2_m1_dispersion_summary.csv`, `poisson_nb2_m1_kreistyp_se.csv` | Poisson vs. NB2 in m1 |
-| `a1kov_*.csv` (12 Tabellen: `konvergenz`, `kt_coef`, `vergleich`, `vergleich_welle`, `vergleich_typ`, `zerlegung`, `tests`, `tests_holm`, `m1_vergleich`, `kreisfaktor`, `kov_coef`, `aic`) | A1 mit sieben Kovariatensätzen |
 | `cluster_silhouette.csv`, `cluster_profile.csv`, `cluster_vs_bbsr.csv`, `cluster_model_aic.csv` | Clustertypologie |
 
 ### Bereinigte Daten ([`data_processed/modellauswahl/`](../../data_processed/modellauswahl/))
@@ -1557,9 +1291,7 @@ Damit niemand dieselben Wege noch einmal geht:
 | `pop_genesis_adj.rds` | GENESIS-skalierter Sensitivitäts-Nenner |
 | `kreis_geo.rds`, `kreis_nb.rds` | Kreisgeometrie und Nachbarschaft |
 | `kreis_cluster.rds` | Clusterzuordnung |
-| `model_nb{,_fine}.rds`, `joint_models.rds`, `main_models.rds`, `crosswave_model.rds`, `inla_models.rds`, `rank2_models.rds`, `gam_age_curves.rds` (mit Protokoll der Bootstrap-Wiederholungen) | gespeicherte Modelle/Ergebnisse |
-| `a1diag/` (`a1_fits.rds`, `simres_residuals.rds`, `loao.rds`, `boot/`, `boot_pilot/`) | Residualdiagnostik von A1; `a1_fits.rds` und `simres_residuals.rds` enthalten Fallzahlen je Kreis × Altersgruppe × Welle (ob sie ins Repo gehören, entscheidet die Gruppe) |
-| `kovsets/` (`kovariaten.rds`, `fit_<Satz>_<Welle>.rds`, 544 KB) | A1 mit sieben Kovariatensätzen: Kovariaten und kompakte Ergebnisse, ohne Fallzahlen |
+| `model_nb{,_fine}.rds`, `joint_models.rds`, `main_models.rds`, `gam_age_curves.rds` (mit Protokoll der Bootstrap-Wiederholungen) | gespeicherte Modelle/Ergebnisse |
 
 ### Skripte
 
@@ -1587,22 +1319,11 @@ Ausführungsreihenfolge in [`run_all.R`](../../Scripts/modellauswahl/run_all.R) 
 | `19_covariates_pca_cv.R` | PCA und Kreuzvalidierung der Kovariaten | `pca_*.csv`, `cv_*.csv` |
 | `20_wave_arrival.R` | Ankunftszeit (Kaplan-Meier, Cox) | `arrival_*.csv` |
 | `21_cluster_typology.R` | Clustertypologie | `cluster_*.csv`, `kreis_cluster.rds` |
-| **`22_main_model_tmb.R`** | **Modellvorschlag A1** (glmmTMB, ca. 3–4 min) | `main_*.csv`, `main_models.rds` |
-| `23_cross_wave_tmb.R` | Option D (glmmTMB, ca. 20–35 min) | `crosswave_*.csv` |
-| `24_spatial_theta_inla.R` | Option III (INLA, seriell über `INLA_THREADS=1:1`) | `inla_*.csv` |
-| `25_rank2_tmb.R` | Kandidat Rang 2 (glmmTMB, 5 Startwerte, ca. 25 min) | `rank2_*.csv`, `rank2_models.rds` |
-| `11_figures.R` | alle Abbildungen (zuletzt) | `fig01`–`fig29` |
+| **`22_main_model_tmb.R`** | **Modellvorschlag A1** (glmmTMB, LR-Test, ca. 1 min mit 8 Kernen) | `main_*.csv`, `main_models.rds` |
+| `11_figures.R` | alle Abbildungen (zuletzt) | `fig01`–`fig27` |
 
-Einzeln auszuführen (nicht in `run_all.R`; Befehle in den Einzelberichten):
+Einzeln auszuführen (nicht in `run_all.R`):
 
 | Skript | Was es tut | Ausgabe |
 |---|---|---|
-| `26_a1_diag_00_funs.R` | gemeinsame Funktionen der Residualdiagnostik (wird geladen) | – |
-| `26_a1_diag_01_reproduce.R` | Reproduktion von A1 und der Dispersion, Konvergenz, θ-Profil, Rundung | `a1diag_reproduktion.csv` u. a., `a1diag/a1_fits.rds` |
-| `26_a1_diag_02_sim_residuals.R` | simulationsbasierte Residuen, bedingt und unbedingt | `a1diag_simres_tests.csv`, `a1diag_simres_rundung.csv`, `a1diag/simres_residuals.rds` |
-| `26_a1_diag_03_bootstrap.R` | parametrischer Bootstrap mit Neuanpassung (8 × 500, ca. 3,5 h, fortsetzbar) | `a1diag/boot/` |
-| `26_a1_diag_04_kreisfaktor.R` | Informationsanteil, A1 ohne je eine Altersgruppe (56 Neuanpassungen) | `a1diag_info_verteilung.csv`, `a1diag_kreisfaktor_loao.csv`, `a1diag/loao.rds` |
-| `26_a1_diag_05_figures.R` | Bootstrap-Zusammenfassung, Tabellen, Abbildungen | `a1diag_boot_*.csv`, `a1diag_simres_ausreisser.csv`, `fig30`–`fig34` |
 | `27_poisson_nb2_m1.R` | Poisson vs. NB2 in allen 56 m1-Zellen | `poisson_nb2_m1_*.csv`, `fig35` |
-| `28_a1_kovsets_01_fit.R` | A1 mit sieben Kovariatensätzen (fortsetzbar, ca. 3,5 min mit 9 Kernen) | `kovsets/` |
-| `28_a1_kovsets_02_auswertung.R` | Vergleiche, Zerlegung, Wald-Tests (nur mit UTF-8-Locale) | `a1kov_*.csv`, `fig36`–`fig38` |

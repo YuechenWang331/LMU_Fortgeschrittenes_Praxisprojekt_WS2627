@@ -187,7 +187,7 @@ effects <- rbindlist(effects)
 diag <- rbindlist(diagnostics)
 
 # Confirm that standardization recovers the original A1 log-IRR interaction test.
-archived <- fread(file.path(DIR_TAB, "main_tests.csv"))[test == "alle Typen", .(wave, original = chi2)]
+archived <- fread(file.path(DIR_TAB_ARCHIV, "a1faktor_tests.csv"))[test == "alle Typen", .(wave, original = chi2)]
 checked <- merge(archived, tests[model == "A1" & effect_scale == "log IRR"], by = "wave")
 stopifnot(nrow(checked) == length(WAVES), max(abs(checked$original - checked$chi_square)) < 0.2)
 ref <- effects[model == "A1"]

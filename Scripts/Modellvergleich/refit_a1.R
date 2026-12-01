@@ -1,6 +1,6 @@
 # A1 archives summaries, so reconstruct fitted objects with its original fitting code.
 source("Scripts/Modellvergleich/comparison_setup.R")
-archived <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))
+archived <- fread(file.path(DIR_TAB_ARCHIV, "a1faktor_kt_coef.csv"))
 
 results <- parallel::mclapply(WAVES, function(w) {
   d <- wave_sample(w)

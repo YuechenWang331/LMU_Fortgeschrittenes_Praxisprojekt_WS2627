@@ -1,8 +1,10 @@
 # A1: Simulationsbasierte Residualdiagnostik (Task 01)
 
+> **Archiv (01.12.2026):** Diese Analyse liegt über dem Kursniveau und gehört nicht mehr zum Hauptteil. „A1“ bezeichnet hier das frühere Hauptmodell mit Kreis-Faktor (Ladung je Altersgruppe), heute **A1_Faktor**. Das aktuelle A1 hat einen zufälligen Achsenabschnitt je Kreis ([Gesamtbericht](../Modellauswahl_Gesamtbericht.md)). Pfade in diesem Dokument zeigen auf die Archivordner.
+
 **Stand 30.11.2026** · Teilprojekt „Modellauswahl“ · **Fassung mit eingearbeiteten Rückmeldungen aus der unabhängigen Prüfung.** A1 bleibt ein Modellvorschlag. Die Projektgruppe trifft die Modellentscheidung. Alle alters- und wellenspezifischen Tests in diesem Dokument sind **explorativ**.
 
-> Bezug: [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht.md), Abschnitte 9 (A1), 11.1 (Modellgüte), 14 (Annahmen), 15 (offene Fragen, Punkt 2). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
+> Bezug: [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md), Abschnitte 9 (A1), 11.1 (Modellgüte), 14 (Annahmen), 15 (offene Fragen, Punkt 2). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
 
 ## Kurzfassung
 
@@ -21,7 +23,7 @@ Die niedrige bedingte Pearson-Dispersion bei 40–59 ist unter A1 erwartbar. Die
 
 ## 1. Motivation und Fragestellung
 
-Im Modellvorschlag A1 liegt die Pearson-Dispersion der Altersgruppe 40–59 in allen acht Wellen deutlich unter 1 (0,31–0,56; [`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv)), in allen anderen Altersgruppen bei 0,85–1,08. Die bisherige Erklärung im Gesamtbericht (11.1) lautet: Der gemeinsame Kreis-Faktor u_k wird vor allem aus den großen Fallzahlen der 40- bis 59-Jährigen geschätzt; deshalb sind deren Residuen *gegeben u_k* klein. Diese Erklärung war bisher nicht geprüft.
+Im Modellvorschlag A1 liegt die Pearson-Dispersion der Altersgruppe 40–59 in allen acht Wellen deutlich unter 1 (0,31–0,56; [`main_dispersion.csv`](../../../results/modellauswahl/archiv/tables/a1faktor_dispersion.csv)), in allen anderen Altersgruppen bei 0,85–1,08. Die bisherige Erklärung im Gesamtbericht (11.1) lautet: Der gemeinsame Kreis-Faktor u_k wird vor allem aus den großen Fallzahlen der 40- bis 59-Jährigen geschätzt; deshalb sind deren Residuen *gegeben u_k* klein. Diese Erklärung war bisher nicht geprüft.
 
 **Zentrale Frage:** Ist die beobachtete niedrige Pearson-Dispersion unter dem angepassten A1 plausibel, oder gibt es Hinweise auf eine verbleibende Fehlspezifikation?
 
@@ -39,13 +41,13 @@ mit altersspezifischen festen Effekten (Kreistyp, Bundesland, drei Kovariaten), 
 
 ## 2. Reproduktion der bisherigen Diagnostik
 
-Skript [`26_a1_diag_01_reproduce.R`](../../Scripts/modellauswahl/26_a1_diag_01_reproduce.R); Tabellen [`a1diag_reproduktion.csv`](../../results/modellauswahl/tables/a1diag_reproduktion.csv), [`a1diag_konvergenz.csv`](../../results/modellauswahl/tables/a1diag_konvergenz.csv), [`a1diag_theta_profil.csv`](../../results/modellauswahl/tables/a1diag_theta_profil.csv), [`a1diag_gerundet.csv`](../../results/modellauswahl/tables/a1diag_gerundet.csv).
+Skript [`26_a1_diag_01_reproduce.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_01_reproduce.R); Tabellen [`a1diag_reproduktion.csv`](../../../results/modellauswahl/archiv/tables/a1diag_reproduktion.csv), [`a1diag_konvergenz.csv`](../../../results/modellauswahl/archiv/tables/a1diag_konvergenz.csv), [`a1diag_theta_profil.csv`](../../../results/modellauswahl/archiv/tables/a1diag_theta_profil.csv), [`a1diag_gerundet.csv`](../../../results/modellauswahl/archiv/tables/a1diag_gerundet.csv).
 
 ### 2.1 Datenbasis und Modell
 
 - **Gleiche Daten:** `covid_wave_kreis.rds` (W1–W8, 400 Kreise × 7 Altersgruppen = 2.800 Zeilen je Welle), Kovariaten aus `model_covariates()` (`00_setup.R`), Aufbereitung des Datensatzes zeilengleich wie in `22_main_model_tmb.R`.
-- **Gleiche Spezifikation:** Formel, `family = nbinom2`, `dispformula = ~ 0 + grp`, Optimierer (`iter.max = 5000`, `eval.max = 10000`) und Randregel θ ≤ 10⁴ sind wörtlich aus Skript 22 übernommen (`fit_tmb()`, `fit_main()` in [`26_a1_diag_00_funs.R`](../../Scripts/modellauswahl/26_a1_diag_00_funs.R)).
-- **Vorhandene Modellobjekte:** `main_models.rds` enthält nur die Ergebnistabellen (Koeffizienten, Tests, Dispersion), **keine** `glmmTMB`-Objekte. A1 wurde deshalb je Welle neu angepasst (ca. 15–30 s je Welle). Für die weiteren Schritte wird eine kompakte Fassung gespeichert (`data_processed/modellauswahl/a1diag/a1_fits.rds`: linearer Prädiktor mit und ohne Kreis-Faktor, Ladungen, θ, bedingte Modi u_k, feste Effekte, Konvergenzangaben).
+- **Gleiche Spezifikation:** Formel, `family = nbinom2`, `dispformula = ~ 0 + grp`, Optimierer (`iter.max = 5000`, `eval.max = 10000`) und Randregel θ ≤ 10⁴ sind wörtlich aus Skript 22 übernommen (`fit_tmb()`, `fit_main()` in [`26_a1_diag_00_funs.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R)).
+- **Vorhandene Modellobjekte:** `main_models.rds` enthält nur die Ergebnistabellen (Koeffizienten, Tests, Dispersion), **keine** `glmmTMB`-Objekte. A1 wurde deshalb je Welle neu angepasst (ca. 15–30 s je Welle). Für die weiteren Schritte wird eine kompakte Fassung gespeichert (`data_processed/modellauswahl/archiv/a1diag/a1_fits.rds`: linearer Prädiktor mit und ohne Kreis-Faktor, Ladungen, θ, bedingte Modi u_k, feste Effekte, Konvergenzangaben).
 
 **Ergebnis: exakte Reproduktion.** Pearson-Dispersion, θ und Kreis-SD aller 56 Zellen weichen höchstens um 3,8·10⁻¹⁵ von `main_dispersion.csv` ab, die 168 Kreistyp-Koeffizienten und Standardfehler um höchstens 4,9·10⁻¹⁶ von `main_kt_coef.csv`; die Zahl der |r| > 3 ist identisch. Es gab keine Abweichungen, deren Ursache zu klären war.
 
@@ -63,7 +65,7 @@ Skript [`26_a1_diag_01_reproduce.R`](../../Scripts/modellauswahl/26_a1_diag_01_r
 | Nenner | **Zahl der Kreise (400) je Altersgruppe**, d. h. `mean(r²)`; **kein Abzug von Freiheitsgraden** (je Altersgruppe 22 feste Effekte: Achsenabschnitt, 3 Kreistyp, 15 Bundesland, 3 Kovariaten; dazu θ_a, λ_a und die 400 u_k, die sich alle Gruppen teilen) |
 | Modellebene | in Skript 22 nicht berechnet |
 
-Mit dem klassischen Nenner n − p (400 − 22) wären alle Werte um den Faktor 400/378 = 1,058 größer; für 40–59 ergäbe das 0,33–0,59 (Spalte `disp_c_df` in [`a1diag_dispersion_beob.csv`](../../results/modellauswahl/tables/a1diag_dispersion_beob.csv)). Der Unterschied ändert also nichts am Befund. Für alle Vergleiche in diesem Bericht wird **dieselbe Definition wie in Skript 22** verwendet (beobachtet und simuliert).
+Mit dem klassischen Nenner n − p (400 − 22) wären alle Werte um den Faktor 400/378 = 1,058 größer; für 40–59 ergäbe das 0,33–0,59 (Spalte `disp_c_df` in [`a1diag_dispersion_beob.csv`](../../../results/modellauswahl/archiv/tables/a1diag_dispersion_beob.csv)). Der Unterschied ändert also nichts am Befund. Für alle Vergleiche in diesem Bericht wird **dieselbe Definition wie in Skript 22** verwendet (beobachtet und simuliert).
 
 **Wichtig für die Interpretation:** Bei bedingten Residuen ist ein Wert < 1 auch bei richtigem Modell zu erwarten, weil der aus denselben Daten geschätzte Kreis-Faktor einen Teil jeder Abweichung „erklärt“. Wie groß dieser Anteil je Altersgruppe ist, hängt davon ab, wie viel Information die Gruppe über u_k liefert (Abschnitt 8). Ob 0,31–0,56 dazu passt, lässt sich deshalb nicht am Referenzwert 1 ablesen, sondern nur an einer Referenzverteilung unter A1 (Abschnitt 4).
 
@@ -87,7 +89,7 @@ Mit dem klassischen Nenner n − p (400 − 22) wären alle Werte um den Faktor 
   - W5: Die freie Anpassung ergibt θ̂ ≈ 11.350 bei positiv definiter Hessematrix. Die Randregel greift wegen θ̂ > 10⁴.
   - W6: θ̂ = 4,0·10⁴, Loglikelihood ab 10⁴ fast flach.
 
-**Profil der Loglikelihood in θ(40–59)** (übrige θ frei; [`a1diag_theta_profil.csv`](../../results/modellauswahl/tables/a1diag_theta_profil.csv)):
+**Profil der Loglikelihood in θ(40–59)** (übrige θ frei; [`a1diag_theta_profil.csv`](../../../results/modellauswahl/archiv/tables/a1diag_theta_profil.csv)):
 
 | θ(40–59) | 10³ | 3·10³ | **10⁴** | 10⁵ | 10⁶ |
 |---|---:|---:|---:|---:|---:|
@@ -104,7 +106,7 @@ In W5 beträgt die bedingte Pearson-Dispersion für 40–59 im Endmodell mit θ 
 
 Nach der proportionalen Verteilung von Fällen ohne Altersangabe sind rund 30 % der beobachteten Fallzahlen nicht ganzzahlig. Die mittlere Abweichung zur nächsten ganzen Zahl beträgt 0,04–0,09 Fälle je Zeile. Die simulierten NB2-Fallzahlen sind ganzzahlig.
 
-- **Neuanpassung nach einfacher Rundung:** Die maximale absolute Änderung der bedingten Pearson-Dispersion über alle 56 Zellen beträgt rund **0,00082**. Die Kreistyp-Koeffizienten ändern sich um höchstens rund 0,0008. Die Randregel greift in denselben Wellen. [Rundungssensitivität](../../results/modellauswahl/tables/a1diag_gerundet.csv)
+- **Neuanpassung nach einfacher Rundung:** Die maximale absolute Änderung der bedingten Pearson-Dispersion über alle 56 Zellen beträgt rund **0,00082**. Die Kreistyp-Koeffizienten ändern sich um höchstens rund 0,0008. Die Randregel greift in denselben Wellen. [Rundungssensitivität](../../../results/modellauswahl/archiv/tables/a1diag_gerundet.csv)
 - **Skalierte Residuen (PIT):** Hauptvariante mit `round(y)` und Sensitivitätsvergleich mit `floor(y)` und `ceiling(y)` (Abschnitt 3.3).
 
 Die Ergebnisse beziehen sich auf die einfache Rundung der bereits aufbereiteten Fallzahlen. Der Einfluss der proportionalen Fallverteilung auf die Abhängigkeit zwischen Altersgruppen bleibt zu prüfen.
@@ -113,7 +115,7 @@ Die Ergebnisse beziehen sich auf die einfache Rundung der bereits aufbereiteten 
 
 ## 3. Methodik der Simulation (simulationsbasierte Residuen)
 
-Skript [`26_a1_diag_02_sim_residuals.R`](../../Scripts/modellauswahl/26_a1_diag_02_sim_residuals.R); Tabellen [`a1diag_simres_tests.csv`](../../results/modellauswahl/tables/a1diag_simres_tests.csv), [`a1diag_simres_rundung.csv`](../../results/modellauswahl/tables/a1diag_simres_rundung.csv), [`a1diag_simres_ausreisser.csv`](../../results/modellauswahl/tables/a1diag_simres_ausreisser.csv), [`a1diag_simcheck.csv`](../../results/modellauswahl/tables/a1diag_simcheck.csv).
+Skript [`26_a1_diag_02_sim_residuals.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_02_sim_residuals.R); Tabellen [`a1diag_simres_tests.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simres_tests.csv), [`a1diag_simres_rundung.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simres_rundung.csv), [`a1diag_simres_ausreisser.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simres_ausreisser.csv), [`a1diag_simcheck.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simcheck.csv).
 
 ### 3.1 Was die installierten Pakete können
 
@@ -151,7 +153,7 @@ Beide Simulationsvarianten verwenden die geschätzten Parameter als wahr und pas
 
 ## 4. Methodik des parametrischen Bootstraps
 
-Skript [`26_a1_diag_03_bootstrap.R`](../../Scripts/modellauswahl/26_a1_diag_03_bootstrap.R) (Rechnung), Zusammenfassung in [`26_a1_diag_05_figures.R`](../../Scripts/modellauswahl/26_a1_diag_05_figures.R); Tabellen [`a1diag_boot_dispersion.csv`](../../results/modellauswahl/tables/a1diag_boot_dispersion.csv), [`a1diag_boot_kennzahlen.csv`](../../results/modellauswahl/tables/a1diag_boot_kennzahlen.csv), [`a1diag_boot_fits.csv`](../../results/modellauswahl/tables/a1diag_boot_fits.csv), [`a1diag_boot_modellebene.csv`](../../results/modellauswahl/tables/a1diag_boot_modellebene.csv), [`a1diag_boot_residkorrelation.csv`](../../results/modellauswahl/tables/a1diag_boot_residkorrelation.csv).
+Skript [`26_a1_diag_03_bootstrap.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_03_bootstrap.R) (Rechnung), Zusammenfassung in [`26_a1_diag_05_figures.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_05_figures.R); Tabellen [`a1diag_boot_dispersion.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_dispersion.csv), [`a1diag_boot_kennzahlen.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_kennzahlen.csv), [`a1diag_boot_fits.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_fits.csv), [`a1diag_boot_modellebene.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_modellebene.csv), [`a1diag_boot_residkorrelation.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv).
 
 **Ablauf je Welle und Replikation r:**
 1. Seed 20261130 + 100000·(Nummer der Welle) + r. Der Seed hängt nur von Welle und r ab, nicht vom Rechenkern → jede Replikation ist einzeln reproduzierbar.
@@ -178,7 +180,7 @@ Alle Bootstrap-Zahlen: 500 erfolgreiche Neuanpassungen je Welle (4.000 von 4.000
 
 ### 5.1 Pearson-Dispersion 40–59: Bootstrap-Referenz (Abbildung 1)
 
-![Pearson-Dispersion 40–59: beobachtet vs. Bootstrap-Referenz unter A1](../../results/modellauswahl/figures/fig30_a1_bootstrap_dispersion_40_59.png)
+![Pearson-Dispersion 40–59: beobachtet vs. Bootstrap-Referenz unter A1](../../../results/modellauswahl/archiv/figures/fig30_a1_bootstrap_dispersion_40_59.png)
 
 **Was die Abbildung zeigt:** je Welle die Verteilung der Pearson-Dispersion von 40–59 in 500 Datensätzen, die aus dem angepassten A1 simuliert und mit A1 neu angepasst wurden (Box 25–75 %, Linie 2,5–97,5 %), und den beobachteten Wert (rot). Gestrichelt der Referenzwert 1; \* = Wellen mit θ(40–59) = 10⁴.
 
@@ -199,14 +201,14 @@ Alle Bootstrap-Zahlen: 500 erfolgreiche Neuanpassungen je Welle (4.000 von 4.000
 
 ### 5.2 Pearson-Dispersion aller Altersgruppen (Abbildung 2)
 
-![Pearson-Dispersion je Altersgruppe und Welle: beobachtet vs. Bootstrap-Referenz](../../results/modellauswahl/figures/fig31_a1_bootstrap_dispersion_alle.png)
+![Pearson-Dispersion je Altersgruppe und Welle: beobachtet vs. Bootstrap-Referenz](../../../results/modellauswahl/archiv/figures/fig31_a1_bootstrap_dispersion_alle.png)
 
-**Was die Abbildung zeigt:** dasselbe für alle sieben Altersgruppen; rote Dreiecke = beobachteter Wert außerhalb des 95-%-Referenzbereichs. Alle Werte in [`a1diag_boot_dispersion.csv`](../../results/modellauswahl/tables/a1diag_boot_dispersion.csv).
+**Was die Abbildung zeigt:** dasselbe für alle sieben Altersgruppen; rote Dreiecke = beobachteter Wert außerhalb des 95-%-Referenzbereichs. Alle Werte in [`a1diag_boot_dispersion.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_dispersion.csv).
 
 - **Unerwarteter Befund:** In den **übrigen sechs Altersgruppen liegt die beobachtete Pearson-Dispersion in 30 von 48 Zellen über dem 97,5-%-Quantil**, in keiner darunter (0–5: 4 von 8, 6–17: 7, 18–39: 3, 60–69: 4, 70–79: 7, 80+: 5). Die Abstände sind klein (meist 0,03–0,10), aber einseitig: Die Bootstrap-Mediane liegen bei 0,82–0,99, die beobachteten Werte bei 0,85–1,08.
-- **Modellebene** (alle 2.800 Zeilen): Die beobachtete bedingte Pearson-Dispersion (0,87–0,92) liegt **in allen acht Wellen über allen 500 Replikationen** (Median 0,85–0,86; [`a1diag_boot_modellebene.csv`](../../results/modellauswahl/tables/a1diag_boot_modellebene.csv)).
+- **Modellebene** (alle 2.800 Zeilen): Die beobachtete bedingte Pearson-Dispersion (0,87–0,92) liegt **in allen acht Wellen über allen 500 Replikationen** (Median 0,85–0,86; [`a1diag_boot_modellebene.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_modellebene.csv)).
 - **Lesart des bisherigen Werts „≈ 1“:** Für bedingte Residuen ist 1 nicht der Sollwert. Werte um 1 bei 0–5 oder 80+ bedeuten unter A1 schon **etwas mehr Streuung, als das Modell erwartet**.
-- **Wo der Überschuss sitzt** ([`a1diag_boot_kennzahlen.csv`](../../results/modellauswahl/tables/a1diag_boot_kennzahlen.csv)):
+- **Wo der Überschuss sitzt** ([`a1diag_boot_kennzahlen.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_kennzahlen.csv)):
 
   | Kennzahl (je Altersgruppe) | über 97,5 % | unter 2,5 % | von 56 |
   |---|---:|---:|---:|
@@ -220,17 +222,17 @@ Alle Bootstrap-Zahlen: 500 erfolgreiche Neuanpassungen je Welle (4.000 von 4.000
 
 ### 5.3 Simulationsbasierte Residuen (Abbildung 3)
 
-![Q-Q-Plots der simulationsbasierten Residuen](../../results/modellauswahl/figures/fig32_a1_simres_qq.png)
+![Q-Q-Plots der simulationsbasierten Residuen](../../../results/modellauswahl/archiv/figures/fig32_a1_simres_qq.png)
 
-![Residuen gegen Vorhersage und je Altersgruppe](../../results/modellauswahl/figures/fig33_a1_simres_vorhersage_alter.png)
+![Residuen gegen Vorhersage und je Altersgruppe](../../../results/modellauswahl/archiv/figures/fig33_a1_simres_vorhersage_alter.png)
 
-**Was die Abbildungen zeigen:** fig32 je Welle (W1, W4, W5, W6, W8) den Q-Q-Plot der skalierten Residuen gegen U(0, 1), oben unbedingt, unten bedingt, eine Linie je Altersgruppe (40–59 rot). fig33 a) die Residuen gegen den Rang der Vorhersage mit Quartilen in Zehntelklassen, b) Boxplots je Altersgruppe. Bei richtigem Modell liegen die Linien auf der Diagonale bzw. die Quartile bei 0,25/0,5/0,75. Alle acht Wellen stehen in [`a1diag_simres_tests.csv`](../../results/modellauswahl/tables/a1diag_simres_tests.csv).
+**Was die Abbildungen zeigen:** fig32 je Welle (W1, W4, W5, W6, W8) den Q-Q-Plot der skalierten Residuen gegen U(0, 1), oben unbedingt, unten bedingt, eine Linie je Altersgruppe (40–59 rot). fig33 a) die Residuen gegen den Rang der Vorhersage mit Quartilen in Zehntelklassen, b) Boxplots je Altersgruppe. Bei richtigem Modell liegen die Linien auf der Diagonale bzw. die Quartile bei 0,25/0,5/0,75. Alle acht Wellen stehen in [`a1diag_simres_tests.csv`](../../../results/modellauswahl/archiv/tables/a1diag_simres_tests.csv).
 
 **Unbedingte Simulation (prüft das ganze Modell):**
 - **Uniformität je Altersgruppe:** In 1 von 56 Zellen KS-p < 0,05 (70–79 in W7, p = 0,041) – nicht mehr als zufällig zu erwarten. Die Q-Q-Linien liegen auf der Diagonale, **auch für 40–59**.
 - **Dispersion:** Verhältnis beobachtet/simuliert je Welle 0,98–1,08 außer **W1 (1,22; p = 0,044)**. In W1 liegen 40–59 (1,36; p = 0,010), 60–69 (1,33; p = 0,020) und 70–79 (1,46; p = 0,012) über der Simulation, in den übrigen 53 Zellen nicht (p ≥ 0,05). **Marginal ist 40–59 nicht unterdispers** (Verhältnis 0,97–1,36).
 - **Residuen gegen Vorhersage:** keine systematischen Muster; die Quartile schwanken um 0,25/0,5/0,75 (fig33 a).
-- **Beobachtungen außerhalb der simulierten Spanne:** In W2 und W6 waren es **je 15 Zeilen**, in W5 **27 Zeilen** und in W1, W3, W4, W7 und W8 jeweils 7–9. Die Zählung ist deskriptiv (Abschnitt 3.3). In W5 waren 13 Kreise betroffen, darunter Vechta, Borken und Solingen mit hohen sowie Duisburg und Mecklenburgische Seenplatte mit niedrigen Werten. In W6 verteilten sich die Auffälligkeiten auf 6 Kreise, darunter Olpe mit niedrigen und Eichsfeld mit hohen Werten. In W1 war Tirschenreuth in fünf Altersgruppen auffällig. Ob Meldeartefakte zu den Häufungen beitragen, bleibt offen. In Vechta waren in W5 16 % der Fälle ohne Altersangabe (Gesamtbericht 4.1). [Liste der auffälligen Beobachtungen](../../results/modellauswahl/tables/a1diag_simres_ausreisser.csv)
+- **Beobachtungen außerhalb der simulierten Spanne:** In W2 und W6 waren es **je 15 Zeilen**, in W5 **27 Zeilen** und in W1, W3, W4, W7 und W8 jeweils 7–9. Die Zählung ist deskriptiv (Abschnitt 3.3). In W5 waren 13 Kreise betroffen, darunter Vechta, Borken und Solingen mit hohen sowie Duisburg und Mecklenburgische Seenplatte mit niedrigen Werten. In W6 verteilten sich die Auffälligkeiten auf 6 Kreise, darunter Olpe mit niedrigen und Eichsfeld mit hohen Werten. In W1 war Tirschenreuth in fünf Altersgruppen auffällig. Ob Meldeartefakte zu den Häufungen beitragen, bleibt offen. In Vechta waren in W5 16 % der Fälle ohne Altersangabe (Gesamtbericht 4.1). [Liste der auffälligen Beobachtungen](../../../results/modellauswahl/archiv/tables/a1diag_simres_ausreisser.csv)
 - **Nullen:** nur in W1 relevant: 93 beobachtete Nullen gegen 87,7 simulierte (p = 0,57), bei 0–5 71 gegen 70,1 (p = 0,98) → **kein Hinweis auf Zero-Inflation**.
 
 **Bedingte Simulation (u_k fest):**
@@ -241,9 +243,9 @@ Alle Bootstrap-Zahlen: 500 erfolgreiche Neuanpassungen je Welle (4.000 von 4.000
 
 ### 5.4 Einfluss der Altersgruppen auf den Kreis-Faktor (Abbildung 4)
 
-Skript [`26_a1_diag_04_kreisfaktor.R`](../../Scripts/modellauswahl/26_a1_diag_04_kreisfaktor.R); Tabellen [`a1diag_info_verteilung.csv`](../../results/modellauswahl/tables/a1diag_info_verteilung.csv), [`a1diag_kreisfaktor_loao.csv`](../../results/modellauswahl/tables/a1diag_kreisfaktor_loao.csv).
+Skript [`26_a1_diag_04_kreisfaktor.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_04_kreisfaktor.R); Tabellen [`a1diag_info_verteilung.csv`](../../../results/modellauswahl/archiv/tables/a1diag_info_verteilung.csv), [`a1diag_kreisfaktor_loao.csv`](../../../results/modellauswahl/archiv/tables/a1diag_kreisfaktor_loao.csv).
 
-![Einfluss der Altersgruppen auf den Kreis-Faktor](../../results/modellauswahl/figures/fig34_a1_kreisfaktor_einfluss.png)
+![Einfluss der Altersgruppen auf den Kreis-Faktor](../../../results/modellauswahl/archiv/figures/fig34_a1_kreisfaktor_einfluss.png)
 
 **Was die Abbildung zeigt:** a) den Anteil jeder Altersgruppe an der Information über u_k (Laplace-Näherung, Mittel über Kreise; gestrichelt der Anteil an allen Fällen der Welle für 18–39 und 40–59); b) beobachtete Pearson-Dispersion gegen den Bootstrap-Median für alle 56 Zellen; c) wie stark sich der geschätzte Kreis-Faktor ändert, wenn A1 ohne die jeweilige Altersgruppe neu angepasst wird.
 
@@ -262,7 +264,7 @@ Skript [`26_a1_diag_04_kreisfaktor.R`](../../Scripts/modellauswahl/26_a1_diag_04
 - **Aber:** Auch ohne 40–59 bleibt der Faktor im Wesentlichen derselbe (Korrelation ≥ 0,954), und der ohne 40–59 geschätzte Faktor sagt die marginalen Abweichungen der 40- bis 59-Jährigen sehr gut vorher (Korrelation 0,86 in W1, 0,93–0,98 in W2–W8). 40–59 **dominiert die Schätzung** von u_k, **definiert** den Faktor aber nicht allein: Die Abweichungen dieser Gruppe sind fast vollständig das, was alle Erwachsenengruppen eines Kreises gemeinsam haben.
 - Die Kreistyp-Koeffizienten der übrigen Gruppen ändern sich ohne eine Altersgruppe um höchstens 0,044 (W1, ohne 40–59), in W2–W8 um höchstens 0,006.
 
-**Mit Bootstrap-Referenz** ([`a1diag_boot_kennzahlen.csv`](../../results/modellauswahl/tables/a1diag_boot_kennzahlen.csv), [`a1diag_boot_residkorrelation.csv`](../../results/modellauswahl/tables/a1diag_boot_residkorrelation.csv)):
+**Mit Bootstrap-Referenz** ([`a1diag_boot_kennzahlen.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_kennzahlen.csv), [`a1diag_boot_residkorrelation.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv)):
 - **Informationsanteil und Hebelwirkung** liegen in allen 56 Zellen im Referenzbereich: Die Dominanz von 40–59 ist genau so, wie A1 sie bei diesen Parametern erzeugt.
 - **Korrelation zwischen u_k und den bedingten Residuen** von 40–59: 0,10–0,21, in 7 von 8 Wellen im Referenzbereich (W8 darüber: 0,21 gegen Median 0,16).
 - **Leave-group-out-Dispersion** (u_k ohne die Gruppe geschätzt, Parameter fest; „wie gut sagen die anderen Gruppen diese Gruppe vorher?“): 40–59 1,89–3,03, in 7 von 8 Wellen im Referenzbereich (W5 darüber). Bei den übrigen Gruppen liegt sie in 25 von 48 Zellen darüber: Die anderen Altersgruppen eines Kreises sagen eine Gruppe schlechter vorher, als A1 erwartet.
@@ -277,7 +279,7 @@ Skript [`26_a1_diag_04_kreisfaktor.R`](../../Scripts/modellauswahl/26_a1_diag_04
 
 ## 6. Konvergenz und numerische Einschränkungen
 
-Tabelle [`a1diag_boot_fits.csv`](../../results/modellauswahl/tables/a1diag_boot_fits.csv) (eine Zeile je Replikation).
+Tabelle [`a1diag_boot_fits.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_fits.csv) (eine Zeile je Replikation).
 
 | Welle | Replikationen | erfolgreich | fehlgeschlagen | Randregel θ(40–59) ausgelöst | Randregel andere Gruppen | Median Rechenzeit je Anpassung |
 |---|---:|---:|---:|---:|---:|---:|
@@ -381,22 +383,22 @@ Alle Skripte aus dem Wurzelordner des Gruppen-Repos; sie sind **nicht** in `run_
 
 | Skript | Inhalt | Laufzeit (macOS, aarch64, 10 Kerne) |
 |---|---|---|
-| [`26_a1_diag_00_funs.R`](../../Scripts/modellauswahl/26_a1_diag_00_funs.R) | gemeinsame Funktionen: Daten und A1 wie Skript 22, kompakte Modelldarstellung, Kennzahlen, Simulation | – (wird geladen) |
-| [`26_a1_diag_01_reproduce.R`](../../Scripts/modellauswahl/26_a1_diag_01_reproduce.R) | Reproduktion, Definition der Dispersion, Konvergenz, θ-Profil, Rundung, Simulationsabgleich | ca. 2–3 min |
-| [`26_a1_diag_02_sim_residuals.R`](../../Scripts/modellauswahl/26_a1_diag_02_sim_residuals.R) | simulationsbasierte Residuen (DHARMa-Algorithmus), bedingt und unbedingt | ca. 10 s |
-| [`26_a1_diag_03_bootstrap.R`](../../Scripts/modellauswahl/26_a1_diag_03_bootstrap.R) | parametrischer Bootstrap mit Neuanpassung, fortsetzbar | ca. 3,5 h für 8 × 500 |
-| [`26_a1_diag_04_kreisfaktor.R`](../../Scripts/modellauswahl/26_a1_diag_04_kreisfaktor.R) | leave-one-age-group-out (56 Neuanpassungen) | ca. 2 min |
-| [`26_a1_diag_05_figures.R`](../../Scripts/modellauswahl/26_a1_diag_05_figures.R) | Bootstrap-Zusammenfassung, Tabellen, fig30–fig34 | ca. 30 s |
+| [`26_a1_diag_00_funs.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R) | gemeinsame Funktionen: Daten und A1 wie Skript 22, kompakte Modelldarstellung, Kennzahlen, Simulation | – (wird geladen) |
+| [`26_a1_diag_01_reproduce.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_01_reproduce.R) | Reproduktion, Definition der Dispersion, Konvergenz, θ-Profil, Rundung, Simulationsabgleich | ca. 2–3 min |
+| [`26_a1_diag_02_sim_residuals.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_02_sim_residuals.R) | simulationsbasierte Residuen (DHARMa-Algorithmus), bedingt und unbedingt | ca. 10 s |
+| [`26_a1_diag_03_bootstrap.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_03_bootstrap.R) | parametrischer Bootstrap mit Neuanpassung, fortsetzbar | ca. 3,5 h für 8 × 500 |
+| [`26_a1_diag_04_kreisfaktor.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_04_kreisfaktor.R) | leave-one-age-group-out (56 Neuanpassungen) | ca. 2 min |
+| [`26_a1_diag_05_figures.R`](../../../Scripts/modellauswahl/archiv/26_a1_diag_05_figures.R) | Bootstrap-Zusammenfassung, Tabellen, fig30–fig34 | ca. 30 s |
 
 ```bash
-Rscript Scripts/modellauswahl/26_a1_diag_01_reproduce.R
-A1D_NSIM=1000 Rscript Scripts/modellauswahl/26_a1_diag_02_sim_residuals.R
-A1D_BOOT_B=500 A1D_CORES=9 A1D_CHUNK=45 Rscript Scripts/modellauswahl/26_a1_diag_03_bootstrap.R
-Rscript Scripts/modellauswahl/26_a1_diag_04_kreisfaktor.R
-Rscript Scripts/modellauswahl/26_a1_diag_05_figures.R
+Rscript Scripts/modellauswahl/archiv/26_a1_diag_01_reproduce.R
+A1D_NSIM=1000 Rscript Scripts/modellauswahl/archiv/26_a1_diag_02_sim_residuals.R
+A1D_BOOT_B=500 A1D_CORES=9 A1D_CHUNK=45 Rscript Scripts/modellauswahl/archiv/26_a1_diag_03_bootstrap.R
+Rscript Scripts/modellauswahl/archiv/26_a1_diag_04_kreisfaktor.R
+Rscript Scripts/modellauswahl/archiv/26_a1_diag_05_figures.R
 ```
 
-Einstellungen über Umgebungsvariablen: `A1D_CORES` (Standard 8), `A1D_NSIM` (Standard 1000), `A1D_BOOT_B` (Standard 200; hier 500), `A1D_WAVES` (Teilmenge der Wellen), `A1D_CHUNK` (Replikationen je Speicherpunkt). Der Bootstrap speichert nach jedem Block (`data_processed/modellauswahl/a1diag/boot/boot_W*.rds`); ein erneuter Aufruf mit größerem `A1D_BOOT_B` rechnet nur die fehlenden Replikationen mit den passenden Seeds.
+Einstellungen über Umgebungsvariablen: `A1D_CORES` (Standard 8), `A1D_NSIM` (Standard 1000), `A1D_BOOT_B` (Standard 200; hier 500), `A1D_WAVES` (Teilmenge der Wellen), `A1D_CHUNK` (Replikationen je Speicherpunkt). Der Bootstrap speichert nach jedem Block (`data_processed/modellauswahl/archiv/a1diag/boot/boot_W*.rds`); ein erneuter Aufruf mit größerem `A1D_BOOT_B` rechnet nur die fehlenden Replikationen mit den passenden Seeds.
 
 **Seeds:** Bootstrap 20261130 + 100000·Welle + r; simulationsbasierte Residuen 30000/40000 + 100·Welle + Variante; Simulationsabgleich 1000–4000 + Welle. Alle Ergebnisse hängen nicht von der Zahl der Rechenkerne ab.
 
@@ -404,7 +406,7 @@ Einstellungen über Umgebungsvariablen: `A1D_CORES` (Standard 8), `A1D_NSIM` (St
 
 - **Abbildungen** (`results/modellauswahl/figures/`): `fig30_a1_bootstrap_dispersion_40_59.png`, `fig31_a1_bootstrap_dispersion_alle.png`, `fig32_a1_simres_qq.png`, `fig33_a1_simres_vorhersage_alter.png`, `fig34_a1_kreisfaktor_einfluss.png`.
 - **Tabellen** (`results/modellauswahl/tables/`, Präfix `a1diag_`): `reproduktion`, `konvergenz`, `theta_profil`, `gerundet`, `simcheck`, `dispersion_beob`, `simres_tests`, `simres_rundung`, `simres_ausreisser`, `boot_fits`, `boot_dispersion`, `boot_kennzahlen`, `boot_modellebene`, `boot_residkorrelation`, `boot_pilot_vergleich`, `kreisfaktor_loao`, `info_verteilung`.
-- **Kompakte Objekte** (`data_processed/modellauswahl/a1diag/`): `a1_fits.rds`, `simres_residuals.rds`, `loao.rds`, `boot/boot_W1.rds` … `boot_W8.rds`, `boot_pilot/` (Pilotlauf, nur zum Reproduzierbarkeitsvergleich). `a1_fits.rds` und `simres_residuals.rds` enthalten die Fallzahlen je Kreis × Altersgruppe × Welle (wie das per `.gitignore` ausgeschlossene `covid_wave_kreis.rds`); ob sie ins Repo sollen, entscheidet die Gruppe.
+- **Kompakte Objekte** (`data_processed/modellauswahl/archiv/a1diag/`): `a1_fits.rds`, `simres_residuals.rds`, `loao.rds`, `boot/boot_W1.rds` … `boot_W8.rds`, `boot_pilot/` (Pilotlauf, nur zum Reproduzierbarkeitsvergleich). `a1_fits.rds` und `simres_residuals.rds` enthalten die Fallzahlen je Kreis × Altersgruppe × Welle (wie das per `.gitignore` ausgeschlossene `covid_wave_kreis.rds`); ob sie ins Repo sollen, entscheidet die Gruppe.
 
 ### 10.3 Paketversionen
 
@@ -421,8 +423,8 @@ R 4.5.1 (aarch64-apple-darwin20) · glmmTMB 1.1.15.2 (Hinweis beim Laden: „unt
 
 ## 11. Modellgüte und Modelldiagnostik in Folie 07
 
-Die Heatmap zeigt die beobachtete bedingte Pearson-Dispersion mit einer deskriptiven Farbskala um 1. Die Beurteilung der Dispersion erfolgt anhand der wellenspezifischen Bootstrap-Referenzintervalle von A1. [Folienquelle](../../results/Zwischenpräsentation/Modellierung/07_Modelldiagnostik.qmd)
+Die Heatmap zeigt die beobachtete bedingte Pearson-Dispersion mit einer deskriptiven Farbskala um 1. Die Beurteilung der Dispersion erfolgt anhand der wellenspezifischen Bootstrap-Referenzintervalle von A1. [Folienquelle](../../../results/Zwischenpräsentation/Modellierung/07_Modelldiagnostik.qmd)
 
-- **Dispersion bei 40–59.** Die Werte von 0,31 bis 0,56 liegen in allen acht Wellen im jeweiligen 95-%-Bootstrap-Referenzintervall. Der hohe Informationsanteil dieser Altersgruppe am Kreis-Faktor erklärt die niedrigen bedingten Werte unter A1. [Bootstrap-Referenz in Abbildung 1](../../results/modellauswahl/figures/fig30_a1_bootstrap_dispersion_40_59.png)
-- **Residualkorrelation innerhalb eines Kreises.** In W2 korrelieren die bedingten Pearson-Residuen der Gruppen 0–5 und 6–17 mit 0,71. Das 95-%-Simulationsreferenzintervall von A1 reicht ungefähr von −0,12 bis 0,09. Moran's I beschreibt räumliche Restautokorrelation zwischen Kreisen. [Residualkorrelationen](../../results/modellauswahl/tables/a1diag_boot_residkorrelation.csv)
+- **Dispersion bei 40–59.** Die Werte von 0,31 bis 0,56 liegen in allen acht Wellen im jeweiligen 95-%-Bootstrap-Referenzintervall. Der hohe Informationsanteil dieser Altersgruppe am Kreis-Faktor erklärt die niedrigen bedingten Werte unter A1. [Bootstrap-Referenz in Abbildung 1](../../../results/modellauswahl/archiv/figures/fig30_a1_bootstrap_dispersion_40_59.png)
+- **Residualkorrelation innerhalb eines Kreises.** In W2 korrelieren die bedingten Pearson-Residuen der Gruppen 0–5 und 6–17 mit 0,71. Das 95-%-Simulationsreferenzintervall von A1 reicht ungefähr von −0,12 bis 0,09. Moran's I beschreibt räumliche Restautokorrelation zwischen Kreisen. [Residualkorrelationen](../../../results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv)
 - **Diskussionsfrage.** Beeinflusst diese Residualkorrelation den Wald-Test Kreistyp × Alter? Für Rang 2 ist zu prüfen, ob es die Korrelationen anhand seiner eigenen Simulationsreferenz besser reproduziert.

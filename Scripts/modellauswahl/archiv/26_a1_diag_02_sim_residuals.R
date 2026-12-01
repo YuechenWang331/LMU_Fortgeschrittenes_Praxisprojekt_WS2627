@@ -27,7 +27,7 @@
 # Ausgabe: results/modellauswahl/tables/a1diag_simres_tests.csv, a1diag_simres_rundung.csv;
 #          data_processed/modellauswahl/a1diag/simres_residuals.rds (Residuen je Zeile fuer die Abbildungen)
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")
 library(parallel)
 NSIM <- as.integer(Sys.getenv("A1D_NSIM", "1000"))
 CORES <- as.integer(Sys.getenv("A1D_CORES", "8"))

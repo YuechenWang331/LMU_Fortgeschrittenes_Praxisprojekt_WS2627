@@ -24,7 +24,7 @@
 # Laufzeit: ca. 15 Minuten seriell (INLA_THREADS = 1:1; 8 Wellen x 2 Modelle, BYM2 je 1-2 Minuten).
 # Braucht: INLA (nicht auf CRAN):
 #   install.packages("INLA", repos = c(getOption("repos"), INLA = "https://inla.r-inla-download.org/R/stable"))
-#   data_processed/modellauswahl/kreis_nb.rds (16_spatial.R), results/modellauswahl/tables/main_kt_coef.csv (22) fuer den Vergleich.
+#   data_processed/modellauswahl/kreis_nb.rds (16_spatial.R), results/modellauswahl/tables/a1faktor_kt_coef.csv (22) fuer den Vergleich.
 # Ausgabe: results/modellauswahl/tables/inla_kt_coef.csv, inla_tests.csv, inla_hyper.csv; data_processed/modellauswahl/inla_models.rds
 
 source("Scripts/modellauswahl/00_setup.R")
@@ -142,7 +142,7 @@ tests[, dDIC_vs_iid := DIC - DIC[spec == "iid"], by = .(wave, test)]
 tests[, dWAIC_vs_iid := WAIC - WAIC[spec == "iid"], by = .(wave, test)]
 
 # Vergleich mit A1 (22_main_model_tmb.R)
-a1 <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))[, .(wave, grp, term, est_a1 = est, se_a1 = se)]
+a1 <- fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))[, .(wave, grp, term, est_a1 = est, se_a1 = se)]
 coefs <- merge(coefs, a1, by = c("wave", "grp", "term"), all.x = TRUE)
 setcolorder(coefs, c("wave", "spec", "grp", "term", "est", "se", "irr", "lo", "hi"))
 setorder(coefs, spec, wave, term, grp)
@@ -169,5 +169,5 @@ cat("\nIRR Typ 4 vs. Grossstadt je Altersgruppe, BYM2 (* = 95 %-Kredibilitaetsin
 x <- coefs[spec == "bym2" & term == "T4"][, lab := sprintf("%.2f%s", irr, fifelse(lo > 1 | hi < 1, "*", ""))]
 print(dcast(x, grp ~ wave, value.var = "lab")[match(GR_COARSE, grp)])
 cat("signifikante Kreistyp-Koeffizienten (von 168, unkorrigiert): A1",
-    fread(file.path(DIR_TAB, "main_kt_coef.csv"))[, sum(lo > 1 | hi < 1)], "| INLA iid", coefs[spec == "iid", sum(lo > 1 | hi < 1)],
+    fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))[, sum(lo > 1 | hi < 1)], "| INLA iid", coefs[spec == "iid", sum(lo > 1 | hi < 1)],
     "| INLA BYM2", coefs[spec == "bym2", sum(lo > 1 | hi < 1)], "\n")

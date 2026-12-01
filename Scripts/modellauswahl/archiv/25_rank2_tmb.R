@@ -22,7 +22,7 @@
 #   des jeweiligen Modells (externe Pruefung fuer A1, W2, 0-5 mit 6-17: 0,711 gegen 95 %-Bereich -0,11 bis 0,08).
 # Laufzeit: ca. 25 Minuten (8 Wellen x (1 + R2_STARTS) Anpassungen, teils mit Randregel-Neuanpassung).
 # Umgebungsvariable: R2_STARTS=5 (Standard; 1 = nur glmmTMB-Standardstart)
-# Braucht: glmmTMB; results/modellauswahl/tables/main_kt_coef.csv (22) als Kontrolle, dass A1 hier identisch reproduziert wird.
+# Braucht: glmmTMB; results/modellauswahl/tables/a1faktor_kt_coef.csv (22) als Kontrolle, dass A1 hier identisch reproduziert wird.
 # Ausgabe: results/modellauswahl/tables/rank2_tests.csv, rank2_starts.csv, rank2_kt_coef.csv, rank2_alt_jung.csv,
 #          rank2_resid_cor.csv; data_processed/modellauswahl/rank2_models.rds (dieselben Tabellen)
 
@@ -98,7 +98,7 @@ resid_cor <- function(m, d) {
   data.table(grp1 = GR_COARSE[ij[, 2]], grp2 = GR_COARSE[ij[, 1]], r = cm[ij])
 }
 
-a1_pub <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))
+a1_pub <- fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))
 tests <- list(); starts <- list(); coefs <- list(); aj <- list(); rc <- list()
 for (w in WAVES) {
   t0 <- Sys.time()
@@ -109,7 +109,7 @@ for (w in WAVES) {
   if (!ok_fit(a1)) stop(w, ": A1 nicht konvergiert")
   k1 <- kt_coefs(a1)
   dev <- max(abs(k1$est - a1_pub[wave == w][match(paste(k1$grp, k1$term), paste(grp, term)), est]))
-  if (dev > 1e-4) warning(w, ": A1 weicht von main_kt_coef.csv ab (max |Diff| ", signif(dev, 2), ")")
+  if (dev > 1e-4) warning(w, ": A1 weicht von a1faktor_kt_coef.csv ab (max |Diff| ", signif(dev, 2), ")")
 
   th0 <- c(list(NULL), lapply(SEEDS, function(s) { set.seed(s); x <- rnorm(2 * G - 1, sd = .18); x[1] <- .25; x }))
   cand <- lapply(th0, function(th) tryCatch(fit_rule(2, d, th), error = function(e) NULL))

@@ -1,6 +1,6 @@
 # Task 02 (30.11.2026): A1 mit verschiedenen Kovariatensaetzen – Auswertung, Tabellen und Abbildungen.
 # Braucht: data_processed/modellauswahl/kovsets/fit_*.rds aus 28_a1_kovsets_01_fit.R
-#          results/modellauswahl/tables/main_kt_coef.csv, main_tests.csv (22) fuer die Reproduktion
+#          results/modellauswahl/tables/a1faktor_kt_coef.csv, a1faktor_tests.csv (22) fuer die Reproduktion
 #          results/modellauswahl/tables/cv_kt_sensitivity.csv (19) fuer den Vergleich mit m1
 # Ausgabe (results/modellauswahl/tables/, Praefix a1kov_): konvergenz, kt_coef, vergleich, vergleich_welle, tests,
 #   tests_holm, m1_vergleich, kreisfaktor, kov_coef, aic; Abbildungen fig36-fig38 (results/modellauswahl/figures/).
@@ -48,9 +48,9 @@ setcolorder(kt, c("set", "wave", "grp", "term"))
 fwrite(kt, TAB("kt_coef.csv"))
 
 # Reproduktion: K1 = A1 aus 22
-mc <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))
+mc <- fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))
 rp <- merge(kt[set == "K1"], mc[, .(wave, grp, term, est0 = est, se0 = se)], by = c("wave", "grp", "term"))
-mt <- fread(file.path(DIR_TAB, "main_tests.csv"))
+mt <- fread(file.path(DIR_TAB, "a1faktor_tests.csv"))
 cat(sprintf("\nReproduktion K1 = A1 (22): %d Koeffizienten, max |d est| = %.1e, max |d se| = %.1e\n",
             nrow(rp), max(abs(rp$est - rp$est0)), max(abs(rp$se - rp$se0))))
 stopifnot(nrow(rp) == 168, max(abs(rp$est - rp$est0)) < 1e-6, max(abs(rp$se - rp$se0)) < 1e-6)
@@ -192,7 +192,7 @@ p37 <- ggplot(d37, aes(wave, set_lab, fill = klasse)) +
   labs(x = NULL, y = NULL,
        title = "Haupttest Kreistyp × Alter je Kovariatensatz",
        subtitle = "Wald-Test „Kreistyp-Effekt in allen Altersgruppen gleich“ (18 Kontraste je Welle), Holm über die 8 Wellen je Satz",
-       caption = "Explorativ. K1 = bisheriges A1 (Werte identisch mit main_tests.csv).") +
+       caption = "Explorativ. K1 = bisheriges A1 (Werte identisch mit a1faktor_tests.csv).") +
   theme_proj(10) + theme(panel.grid = element_blank(), axis.text.y = element_text(hjust = 0))
 save_fig(p37, "fig37_a1_kovsets_haupttest.png", 11, 4.6)
 

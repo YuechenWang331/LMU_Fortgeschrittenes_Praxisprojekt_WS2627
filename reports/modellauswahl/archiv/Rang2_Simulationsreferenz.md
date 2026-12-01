@@ -1,8 +1,10 @@
 # Rang 2 mit eigener Simulationsreferenz
 
+> **Archiv (01.12.2026):** Diese Analyse liegt über dem Kursniveau und gehört nicht mehr zum Hauptteil. „A1“ bezeichnet hier das frühere Hauptmodell mit Kreis-Faktor (Ladung je Altersgruppe), heute **A1_Faktor**. Das aktuelle A1 hat einen zufälligen Achsenabschnitt je Kreis ([Gesamtbericht](../Modellauswahl_Gesamtbericht.md)). Pfade in diesem Dokument zeigen auf die Archivordner.
+
 **Stand 01.12.2026** · Teilprojekt „Modellauswahl“ · Rang 2 ist ein Kandidat neben A1; die Modellentscheidung trifft die Projektgruppe. Alle alters- und wellenspezifischen Tests in diesem Dokument sind **explorativ**.
 
-> **Bezug:** [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 9.2 Punkt 1; [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht.md), Abschnitte 11.5 (Rang 2) und 15. Ergänzt [`A1_Kalibrierung_Haupttest.md`](A1_Kalibrierung_Haupttest.md). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
+> **Bezug:** [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 9.2 Punkt 1; [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md), Abschnitte 11.5 (Rang 2) und 15. Ergänzt [`A1_Kalibrierung_Haupttest.md`](A1_Kalibrierung_Haupttest.md). Der Gesamtbericht wurde in diesem Task **nicht** geändert.
 
 ## Kurzfassung
 
@@ -21,7 +23,7 @@
 
 ## 1. Fragestellung
 
-Nach A1 liegen 126 von 168 Residualkorrelationen (21 Paare von Altersgruppen × 8 Wellen) außerhalb dessen, was A1 selbst erzeugt (Task 01). Rang 2 (A1 mit zwei statt einem Kreis-Faktor, [`25_rank2_tmb.R`](../../Scripts/modellauswahl/25_rank2_tmb.R)) senkt die rohen Residualkorrelationen deutlich, zum Teil bis ins Negative. Das allein zeigt noch keine bessere Anpassung: Bedingte Residuen sind auch bei richtigem Modell nicht unkorreliert, und mit mehr Zufallseffekten werden sie stärker negativ korreliert (Schrumpfung). Rang 2 braucht deshalb eine eigene Referenz aus Simulation und Neuanpassung, so wie A1 in Task 01.
+Nach A1 liegen 126 von 168 Residualkorrelationen (21 Paare von Altersgruppen × 8 Wellen) außerhalb dessen, was A1 selbst erzeugt (Task 01). Rang 2 (A1 mit zwei statt einem Kreis-Faktor, [`25_rank2_tmb.R`](../../../Scripts/modellauswahl/archiv/25_rank2_tmb.R)) senkt die rohen Residualkorrelationen deutlich, zum Teil bis ins Negative. Das allein zeigt noch keine bessere Anpassung: Bedingte Residuen sind auch bei richtigem Modell nicht unkorreliert, und mit mehr Zufallseffekten werden sie stärker negativ korreliert (Schrumpfung). Rang 2 braucht deshalb eine eigene Referenz aus Simulation und Neuanpassung, so wie A1 in Task 01.
 
 **Zentrale Fragen:**
 
@@ -38,7 +40,7 @@ cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour) + rr(0 + grp |
 Familie NB2, dispformula ~ 0 + grp, ML (Laplace), Randregel θ ≤ 10⁴
 ```
 
-Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../../results/modellauswahl/tables/rank2_starts.csv), Spalte `gewaehlt`). Das Skript bricht ab, wenn die Loglikelihood um mehr als 10⁻³ abweicht.
+Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../../../results/modellauswahl/archiv/tables/rank2_starts.csv), Spalte `gewaehlt`). Das Skript bricht ab, wenn die Loglikelihood um mehr als 10⁻³ abweicht.
 
 **Simulation (100 Replikationen je Welle):**
 
@@ -50,13 +52,13 @@ Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../.
    - Pearson-Dispersion je Altersgruppe (Definition aus 22);
    - Wald-Test der 18 Kreistyp-Kontraste gegen ihre wahren Werte (prüft die Kalibrierung des Tests).
 
-**Vergleich:** Je Kennzahl wird geprüft, ob der beobachtete Wert im 95-%-Bereich (2,5- bis 97,5-%-Quantil) der Replikationen liegt. Für A1 stammt die Referenz aus Task 01 (500 Replikationen je Welle aus dem angepassten A1, [`a1diag_boot_residkorrelation.csv`](../../results/modellauswahl/tables/a1diag_boot_residkorrelation.csv)). Bei 168 Paaren und einem passenden Modell wären etwa 8 außerhalb zu erwarten. Mit nur 100 Replikationen sind die Quantile unsicherer; das erhöht die Zahl etwas, auf geschätzt bis zu 12.
+**Vergleich:** Je Kennzahl wird geprüft, ob der beobachtete Wert im 95-%-Bereich (2,5- bis 97,5-%-Quantil) der Replikationen liegt. Für A1 stammt die Referenz aus Task 01 (500 Replikationen je Welle aus dem angepassten A1, [`a1diag_boot_residkorrelation.csv`](../../../results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv)). Bei 168 Paaren und einem passenden Modell wären etwa 8 außerhalb zu erwarten. Mit nur 100 Replikationen sind die Quantile unsicherer; das erhöht die Zahl etwas, auf geschätzt bis zu 12.
 
 ## 3. Ergebnisse
 
 ### 3.1 Konvergenz und Startwerte
 
-- **Konvergenz:** Alle 800 Neuanpassungen sind mit beiden Startwerten konvergiert und haben eine positiv definite Hessematrix ([`r2ref_konvergenz.csv`](../../results/modellauswahl/tables/r2ref_konvergenz.csv)).
+- **Konvergenz:** Alle 800 Neuanpassungen sind mit beiden Startwerten konvergiert und haben eine positiv definite Hessematrix ([`r2ref_konvergenz.csv`](../../../results/modellauswahl/archiv/tables/r2ref_konvergenz.csv)).
 - **Startwerte:** Beide Starts erreichen in allen 800 Fällen dieselbe Loglikelihood (\|ΔlogLik\| ≤ 0,1). Gewählt wurde je etwa zur Hälfte der eine oder der andere; die Unterschiede liegen in der Rechengenauigkeit.
 - **Randregel:** Sie greift in 10–98 von 100 Replikationen je Welle, häufiger als bei A1.
 
@@ -64,11 +66,11 @@ Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../.
 
 ### 3.2 Residualkorrelationen
 
-![Residualkorrelation gegen eigene Referenz](../../results/modellauswahl/figures/fig41_rang2_residkor_referenz.png)
+![Residualkorrelation gegen eigene Referenz](../../../results/modellauswahl/archiv/figures/fig41_rang2_residkor_referenz.png)
 
-*Abbildung 1 ([`fig41_rang2_residkor_referenz.png`](../../results/modellauswahl/figures/fig41_rang2_residkor_referenz.png)): Beobachtete Residualkorrelation je Welle für vier Paare (Punkt; Dreieck = außerhalb) und 95-%-Bereich der eigenen Simulationsreferenz (Balken). Blau: A1, orange: Rang 2.*
+*Abbildung 1 ([`fig41_rang2_residkor_referenz.png`](../../../results/modellauswahl/archiv/figures/fig41_rang2_residkor_referenz.png)): Beobachtete Residualkorrelation je Welle für vier Paare (Punkt; Dreieck = außerhalb) und 95-%-Bereich der eigenen Simulationsreferenz (Balken). Blau: A1, orange: Rang 2.*
 
-**Gesamt** ([`r2ref_residkor_zusammenfassung.csv`](../../results/modellauswahl/tables/r2ref_residkor_zusammenfassung.csv)):
+**Gesamt** ([`r2ref_residkor_zusammenfassung.csv`](../../../results/modellauswahl/archiv/tables/r2ref_residkor_zusammenfassung.csv)):
 
 | Modell | außerhalb (von 168) | oberhalb | unterhalb | benachbarte Altersgruppen außerhalb (von 48) |
 |---|---|---|---|---|
@@ -76,7 +78,7 @@ Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../.
 | Rang 2 | **91** | 46 | 45 | **29** |
 | erwartet bei passendem Modell | ca. 8–12 | | | ca. 2–4 |
 
-**Je Welle** (Paare außerhalb, von 21; [`r2ref_residkor.csv`](../../results/modellauswahl/tables/r2ref_residkor.csv)):
+**Je Welle** (Paare außerhalb, von 21; [`r2ref_residkor.csv`](../../../results/modellauswahl/archiv/tables/r2ref_residkor.csv)):
 
 | | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---|---|---|---|---|---|---|---|
@@ -100,13 +102,13 @@ Je Welle wird der in 25 gewählte Startwert verwendet ([`rank2_starts.csv`](../.
 | A1 | 30 | 30 | 0 |
 | Rang 2 | **17** | 16 | 1 |
 
-Quelle: [`r2ref_dispersion.csv`](../../results/modellauswahl/tables/r2ref_dispersion.csv).
+Quelle: [`r2ref_dispersion.csv`](../../../results/modellauswahl/archiv/tables/r2ref_dispersion.csv).
 
 Rang 2 überschreitet die obere Grenze seltener als A1, aber ähnlich knapp: im Median um 0,02 bei beiden Modellen, höchstens um 0,045 (A1: 0,075). Die einzige Unterschreitung ist W7 70–79 (0,396 gegen die untere Grenze 0,398). Das ist die Altersgruppe, deren θ in W7 durch die Randregel festgehalten wird.
 
 ### 3.4 Kalibrierung des Rang-2-Haupttests
 
-Wald-Test der 18 Kreistyp-Kontraste gegen ihre wahren Werte, wenn Rang 2 das richtige Modell ist ([`r2ref_wald_kalibrierung.csv`](../../results/modellauswahl/tables/r2ref_wald_kalibrierung.csv)):
+Wald-Test der 18 Kreistyp-Kontraste gegen ihre wahren Werte, wenn Rang 2 das richtige Modell ist ([`r2ref_wald_kalibrierung.csv`](../../../results/modellauswahl/archiv/tables/r2ref_wald_kalibrierung.csv)):
 
 | | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | alle |
 |---|---|---|---|---|---|---|---|---|---|
@@ -117,7 +119,7 @@ Wald-Test der 18 Kreistyp-Kontraste gegen ihre wahren Werte, wenn Rang 2 das ric
 - Mit richtig spezifiziertem Modell ist der Test leicht liberal (6,9 %), wie A1 unter der A1-Wahrheit (7,1 %, Task 1). Das ist eine Eigenschaft der endlichen Stichprobe mit 400 Kreisen und der Laplace-Näherung, kein Problem von Rang 2.
 - Je Welle (n = 100) ist die Schwankung groß; W5 und W8 (11 % bzw. 10 %) sind mit Zufall vereinbar.
 - **Auf den echten Daten** ist Rang 2 nach 3.2 nicht richtig spezifiziert. Sein nominaler Test ist dort deshalb vermutlich ebenfalls etwas liberal, wie A1 in Task 1.
-- Die Rang-2-Ergebnisse auf den echten Daten (Holm, aus [`a1kal_beobachtet.csv`](../../results/modellauswahl/tables/a1kal_beobachtet.csv)): W3–W6 ≤ 0,002, W8 0,024, W2 0,12, W7 0,12, W1 0,56.
+- Die Rang-2-Ergebnisse auf den echten Daten (Holm, aus [`a1kal_beobachtet.csv`](../../../results/modellauswahl/archiv/tables/a1kal_beobachtet.csv)): W3–W6 ≤ 0,002, W8 0,024, W2 0,12, W7 0,12, W1 0,56.
 
 ## 4. Folgerungen für die Gruppe
 
@@ -137,15 +139,15 @@ Wald-Test der 18 Kreistyp-Kontraste gegen ihre wahren Werte, wenn Rang 2 das ric
 
 | Skript | Inhalt | Laufzeit (macOS, aarch64, 10 Kerne) |
 |---|---|---|
-| [`30_rang2_ref_01_sim.R`](../../Scripts/modellauswahl/30_rang2_ref_01_sim.R) | Setup (Rang 2 auf den echten Daten, Kontrolle gegen 25) und Replikationen; fortsetzbar. Nutzt die Funktionen aus [`29_kalib_00_funs.R`](../../Scripts/modellauswahl/29_kalib_00_funs.R) | ca. 2 h 15 min mit 9 Kernen (je Replikation 38–109 s, W4–W6 am längsten) |
-| [`30_rang2_ref_02_auswertung.R`](../../Scripts/modellauswahl/30_rang2_ref_02_auswertung.R) | Vergleich mit der A1-Referenz aus Task 01, Tabellen, fig41 | ca. 10 s |
+| [`30_rang2_ref_01_sim.R`](../../../Scripts/modellauswahl/archiv/30_rang2_ref_01_sim.R) | Setup (Rang 2 auf den echten Daten, Kontrolle gegen 25) und Replikationen; fortsetzbar. Nutzt die Funktionen aus [`29_kalib_00_funs.R`](../../../Scripts/modellauswahl/archiv/29_kalib_00_funs.R) | ca. 2 h 15 min mit 9 Kernen (je Replikation 38–109 s, W4–W6 am längsten) |
+| [`30_rang2_ref_02_auswertung.R`](../../../Scripts/modellauswahl/archiv/30_rang2_ref_02_auswertung.R) | Vergleich mit der A1-Referenz aus Task 01, Tabellen, fig41 | ca. 10 s |
 
 ```bash
-R2R_B=100 R2R_CORES=9 R2R_CHUNK=27 Rscript Scripts/modellauswahl/30_rang2_ref_01_sim.R
+R2R_B=100 R2R_CORES=9 R2R_CHUNK=27 Rscript Scripts/modellauswahl/archiv/30_rang2_ref_01_sim.R
 ```
 
 ```bash
-LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/30_rang2_ref_02_auswertung.R
+LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/archiv/30_rang2_ref_02_auswertung.R
 ```
 
 **Einstellungen für 01:** `R2R_B` (Replikationen je Welle, Standard 100), `R2R_CORES` (Standard 8), `R2R_WAVES` (Teilmenge der Wellen), `R2R_CHUNK` (Größe der Pakete). Ein erneuter Aufruf mit größerem `R2R_B` rechnet nur die fehlenden Replikationen; jede Replikation hat ihren eigenen Seed.
@@ -156,7 +158,7 @@ Das Auswertungsskript braucht die Task-01-Tabellen `a1diag_boot_residkorrelation
 
 - **Abbildung** (`results/modellauswahl/figures/`): `fig41_rang2_residkor_referenz.png`.
 - **Tabellen** (`results/modellauswahl/tables/`, Präfix `r2ref_`): `konvergenz`, `residkor`, `residkor_zusammenfassung`, `dispersion`, `wald_kalibrierung`.
-- **Objekte** (`data_processed/modellauswahl/rang2ref/`, 0,7 MB):
+- **Objekte** (`data_processed/modellauswahl/archiv/rang2ref/`, 0,7 MB):
   - `setup.rds`: Wahrheit je Welle und beobachtete Kennzahlen.
   - `sim/sim_<Welle>.rds`: je Replikation Kennzahlen, Kreistyp-Koeffizienten und Loglikelihood beider Starts.
   - Die Objekte enthalten keine Fallzahlen.

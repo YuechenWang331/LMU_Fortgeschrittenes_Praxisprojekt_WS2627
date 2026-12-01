@@ -13,7 +13,7 @@
 #          results/modellauswahl/figures/fig30_a1_bootstrap_dispersion_40_59.png, fig31_a1_bootstrap_dispersion_alle.png,
 #          fig32_a1_simres_qq.png, fig33_a1_simres_vorhersage_alter.png, fig34_a1_kreisfaktor_einfluss.png
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")
 source("Scripts/modellauswahl/00_theme.R")
 if (.Platform$OS.type != "windows" && !l10n_info()$`UTF-8`) Sys.setlocale("LC_ALL", "en_US.UTF-8")
 de <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")

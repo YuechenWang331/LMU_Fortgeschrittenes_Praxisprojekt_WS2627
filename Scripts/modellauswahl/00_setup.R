@@ -11,6 +11,7 @@ DIR_RAW   <- "data_raw"
 DIR_CLEAN <- "data_processed/modellauswahl"
 DIR_FIG   <- "results/modellauswahl/figures"
 DIR_TAB   <- "results/modellauswahl/tables"
+DIR_TAB_ARCHIV <- "results/modellauswahl/archiv/tables"   # archivierte Tabellen (ueber dem Kursniveau), siehe Scripts/modellauswahl/archiv/README.md
 
 # Untersuchungszeitraum laut Protokoll (29.10.2026): 2020-2023
 YEARS <- 2020:2023

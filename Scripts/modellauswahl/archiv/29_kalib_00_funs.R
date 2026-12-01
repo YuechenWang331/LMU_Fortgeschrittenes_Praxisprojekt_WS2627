@@ -14,7 +14,7 @@
 #   - Wald-Test wie in 22/25 (Differenzen zur ersten Altersgruppe, 18 Kontraste) mit modellbasierter Kovarianz
 #     und mit cluster-robuster Kovarianz (Sandwich, Cluster = Kreis, glmmTMB::estfun, Korrektur K/(K-1))
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")     # a1_data, fit_main, fit_tmb, fit_ok, CTRL, THETA_MAX, WAVES, G
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")     # a1_data, fit_main, fit_tmb, fit_ok, CTRL, THETA_MAX, WAVES, G
 
 KAL_DIR <- file.path(DIR_CLEAN, "kalib")
 dir.create(KAL_DIR, showWarnings = FALSE, recursive = TRUE)

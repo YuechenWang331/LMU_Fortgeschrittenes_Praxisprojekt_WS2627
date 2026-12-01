@@ -1,7 +1,7 @@
 # Task 01, Schritt 1: Reproduktion von A1 (22_main_model_tmb.R) und Pruefung der bisherigen Diagnostik.
 #
 # - passt A1 je Welle exakt wie in 22 neu an (main_models.rds enthaelt keine Modellobjekte, nur Tabellen)
-# - vergleicht theta, Kreis-SD, Pearson-Dispersion und Kreistyp-Koeffizienten mit main_dispersion.csv/main_kt_coef.csv
+# - vergleicht theta, Kreis-SD, Pearson-Dispersion und Kreistyp-Koeffizienten mit a1faktor_dispersion.csv/a1faktor_kt_coef.csv
 # - prueft die Definition der Pearson-Dispersion (Residuentyp, bedingt auf u_k, Nenner) gegen residuals(m, "pearson")
 # - Konvergenz, Gradienten, Hessematrix (freie Anpassung und Anpassung mit Randregel), Neustart von nlminb ab dem Optimum
 # - Profil der Loglikelihood in theta(40-59) fuer W4-W6 (Randregel 1e4)
@@ -12,7 +12,7 @@
 #          results/modellauswahl/tables/a1diag_reproduktion.csv, a1diag_konvergenz.csv, a1diag_theta_profil.csv,
 #          a1diag_gerundet.csv, a1diag_simcheck.csv, a1diag_dispersion_beob.csv
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")
 library(parallel)
 CORES <- as.integer(Sys.getenv("A1D_CORES", "8"))
 D <- a1_data()
@@ -106,11 +106,11 @@ prof <- rbindlist(lapply(RES, `[[`, "prof")); rnd <- rbindlist(lapply(RES, `[[`,
 simchk <- rbindlist(lapply(RES, `[[`, "simchk")); kt <- rbindlist(lapply(RES, `[[`, "kt"))
 
 # ---- Vergleich mit den gespeicherten Tabellen aus 22 ----------------------------------------
-old <- fread(file.path(DIR_TAB, "main_dispersion.csv"))
+old <- fread(file.path(DIR_TAB, "a1faktor_dispersion.csv"))
 rep <- merge(old, stats[, .(wave, grp = as.character(grp), theta_neu = theta, sd_kreis_neu = abs(lam),
                             pearson_disp_neu = disp_c, n_abs3_neu = n_abs3)], by = c("wave", "grp"))
 rep[, `:=`(d_pearson = pearson_disp_neu - pearson_disp, rel_d_theta = theta_neu / theta - 1, d_sd_kreis = sd_kreis_neu - sd_kreis)]
-oldkt <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))
+oldkt <- fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))
 kt[, `:=`(grp = sub("^grp(.+):kt.*$", "\\1", coef),
           term = c(ktT2_staedtisch = "T2", ktT3_laendl_Verdichtung = "T3", ktT4_duenn_besiedelt = "T4")[sub("^grp.+:(kt.*)$", "\\1", coef)])]
 ktc <- merge(oldkt[, .(wave, grp, term, est_alt = est, se_alt = se)], kt[, .(wave, grp, term, est, se)], by = c("wave", "grp", "term"))
@@ -119,7 +119,7 @@ fwrite(merge(rnd, stats[, .(wave, grp, disp_c)], by = c("wave", "grp")), A1D_TAB
 fwrite(simchk, A1D_TAB("simcheck.csv"))
 fwrite(stats, A1D_TAB("dispersion_beob.csv"))
 
-cat("\n== Reproduktion main_dispersion.csv ==\n")
+cat("\n== Reproduktion a1faktor_dispersion.csv ==\n")
 cat(sprintf("max |Delta Pearson-Dispersion| = %.2e | max |rel. Delta theta| = %.2e | max |Delta SD Kreis| = %.2e | n_abs3 gleich: %s\n",
             max(abs(rep$d_pearson)), max(abs(rep$rel_d_theta)), max(abs(rep$d_sd_kreis)), all(rep$n_abs3 == rep$n_abs3_neu)))
 cat(sprintf("Kreistyp-Koeffizienten: max |Delta est| = %.2e, max |Delta se| = %.2e (n = %d)\n",

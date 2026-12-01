@@ -457,9 +457,9 @@ joint_figures <- function() {
   if (file.exists(f)) {
     mc <- fread(f)
     mt <- fread(file.path(DIR_TAB, "main_tests.csv"))[test == "alle Typen"]
-    lab <- setNames(sprintf("%s\nKreistyp × Alter: p %s (Holm %s)", wl[mt$wave], fmt_p(mt$p), sub("^= ", "", fmt_p(mt$p_holm))), mt$wave)
-    p27 <- kt_age_plot(mc, lab, "Modellvorschlag A1: Kreistyp-Effekt je Altersgruppe",
-      "NB-Modell je Welle über alle Altersgruppen mit eigenem theta je Altersgruppe und Kreis-Zufallseffekt (glmmTMB); Kreistyp × Altersgruppe,\nBundesland und Kovariaten altersspezifisch; 95 %-KI (unkorrigiert); p: Wald-Test „gleicher Effekt in allen Altersgruppen“ (18 Kontraste), Holm über 8 Wellen")
+    lab <- setNames(sprintf("%s\nKreistyp × Alter: p %s (Holm %s)", wl[mt$wave], fmt_p(mt$p_LR), sub("^= ", "", fmt_p(mt$p_holm_LR))), mt$wave)
+    p27 <- kt_age_plot(mc, lab, "Hauptmodell A1: Kreistyp-Effekt je Altersgruppe",
+      "Negativ-binomiales GLMM je Welle über alle 7 Altersgruppen mit zufälligem Achsenabschnitt je Kreis und eigenem theta je Altersgruppe (glmmTMB);\nKreistyp, Bundesland und Kovariaten altersspezifisch; 95 %-KI (unkorrigiert); p: LR-Test mit gegen ohne Kreistyp × Alter (18 df), Holm über 8 Wellen")
     save_fig(p27, "fig27_hauptmodell_kreistyp_alter.png", 14, 8)
   }
   # Option D (23): Gesamtmodell ueber alle Wellen -> Verlauf des Kreistyp-Effekts je Altersgruppe

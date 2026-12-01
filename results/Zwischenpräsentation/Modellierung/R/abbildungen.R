@@ -32,9 +32,9 @@ save <- function(p, f, w, h) {
   stopifnot(file.copy(tmp, file.path(OUT, f), overwrite = TRUE))
 }
 
-k <- fread(file.path(TAB, "main_kt_coef.csv"))                       # A1: Kreistyp-Koeffizienten
+k <- fread(file.path("results/modellauswahl/archiv/tables", "a1faktor_kt_coef.csv"))                       # A1_Faktor (bis 30.11.2026 "A1"): Kreistyp-Koeffizienten
 k[, `:=`(grp = factor(grp, GR, GRL), sig = lo > 1 | hi < 1)]
-tt <- fread(file.path(TAB, "main_tests.csv"))[test == "alle Typen"]  # A1: Haupttest je Welle
+tt <- fread(file.path("results/modellauswahl/archiv/tables", "a1faktor_tests.csv"))[test == "alle Typen"]  # A1_Faktor (bis 30.11.2026 "A1"): Haupttest je Welle
 
 # --- 1. Ergebnis: Haupttest (Holm-p) über der IRR-Heatmap für T4 --------------------------------
 d <- k[term == "T4"][, `:=`(x = as.integer(sub("W", "", wave)), y = 8 - as.integer(grp),

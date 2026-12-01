@@ -1,8 +1,10 @@
 # A1: Sensitivität gegenüber dem Kovariatensatz (Task 02)
 
+> **Archiv (01.12.2026):** Diese Analyse liegt über dem Kursniveau und gehört nicht mehr zum Hauptteil. „A1“ bezeichnet hier das frühere Hauptmodell mit Kreis-Faktor (Ladung je Altersgruppe), heute **A1_Faktor**. Das aktuelle A1 hat einen zufälligen Achsenabschnitt je Kreis ([Gesamtbericht](../Modellauswahl_Gesamtbericht.md)). Pfade in diesem Dokument zeigen auf die Archivordner.
+
 **Stand 30.11.2026** · Teilprojekt „Modellauswahl“ · A1 bleibt ein Modellvorschlag. Die Projektgruppe legt den Kovariatensatz und das Modell fest. Alle alters- und wellenspezifischen Tests in diesem Dokument sind **explorativ**.
 
-> Bezug: [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht.md), Abschnitte 0.4 („Kovariatensatz: offen – wichtigster Punkt“), 4.3 (Tourismus 2020) und 12 (Kovariaten). Dort wurde die Empfindlichkeit nur für das Ausgangsmodell m1 geprüft. Der Gesamtbericht wurde in diesem Task **nicht** geändert.
+> Bezug: [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md), Abschnitte 0.4 („Kovariatensatz: offen – wichtigster Punkt“), 4.3 (Tourismus 2020) und 12 (Kovariaten). Dort wurde die Empfindlichkeit nur für das Ausgangsmodell m1 geprüft. Der Gesamtbericht wurde in diesem Task **nicht** geändert.
 
 ## Kurzfassung
 
@@ -44,13 +46,13 @@ Die Sätze sind **inhaltlich** begründet und nicht nach Kreuzvalidierung oder A
 | K4 | 6 Hauptkomponenten (= S2 in m1) | zusätzlich Zentralität/Pendler, Pflege, Gewerbe/Tourismus, Asyl: enthält mögliche Mediatoren |
 | K5 | alle 26 Strukturmerkmale (= S3 in m1) | obere Grenze der Adjustierung |
 
-- **PCA** identisch zu [`19_covariates_pca_cv.R`](../../Scripts/modellauswahl/19_covariates_pca_cv.R) (26 Merkmale, Mittelwerte 2020–2023, fehlende Werte durch den Median des Landes, Kaiser-Kriterium; die Ladungen stimmen mit [`pca_loadings.csv`](../../results/modellauswahl/tables/pca_loadings.csv) überein). PC1 (27 %): soziale Lage/Benachteiligung; PC2 (19 %): Altersstruktur (alt vs. jung). Die Komponenten werden für das Modell z-standardisiert.
+- **PCA** identisch zu [`19_covariates_pca_cv.R`](../../../Scripts/modellauswahl/19_covariates_pca_cv.R) (26 Merkmale, Mittelwerte 2020–2023, fehlende Werte durch den Median des Landes, Kaiser-Kriterium; die Ladungen stimmen mit [`pca_loadings.csv`](../../../results/modellauswahl/tables/pca_loadings.csv) überein). PC1 (27 %): soziale Lage/Benachteiligung; PC2 (19 %): Altersstruktur (alt vs. jung). Die Komponenten werden für das Modell z-standardisiert.
 - **Tourismus 2020 (K1t):** Für 25 Kreise fehlt 2020; ihr Mittel stammt bisher nur aus 2021–2023 und ist zu hoch, weil 2020 das Tiefjahr war. Ergänzt wird der 2021-Wert des Kreises mal dem Median-Verhältnis 2020/2021 der übrigen 375 Kreise (0,966).
 - **K5:** Pendlersaldo ist genau Einpendler − Auspendler (je 1.000) und damit linear abhängig; `glmmTMB` entfernt die Spalte. K5 enthält deshalb faktisch **25** Merkmale. In m1 (S3) gilt dasselbe.
 
 ## 3. Methode
 
-A1 wird je Welle **exakt wie in [`22_main_model_tmb.R`](../../Scripts/modellauswahl/22_main_model_tmb.R)** angepasst; nur der Kovariatenblock wechselt:
+A1 wird je Welle **exakt wie in [`22_main_model_tmb.R`](../../../Scripts/modellauswahl/archiv/22_a1faktor_model_tmb.R)** angepasst; nur der Kovariatenblock wechselt:
 
 ```
 cases ~ grp + grp:kt + grp:state + grp:(Kovariaten) + rr(0 + grp | ags, d = 1) + offset(log Bevölkerung)
@@ -61,7 +63,7 @@ Familie NB2, dispformula ~ 0 + grp (θ je Altersgruppe), ML (Laplace), Randregel
 
 - **Kreistyp-Koeffizienten:** Korrelation der 168 log-IRR, mittlere und größte absolute Änderung, gleiche Richtung, Zahl der Koeffizienten mit 95-%-KI ohne 1 (unkorrigiert, nur zur Einordnung) und Verhältnis der Standardfehler.
 - **Haupttest Kreistyp × Alter** wie in 22: Wald-Test „Kreistyp-Effekt in allen Altersgruppen gleich“ (18 Kontraste je Welle), Holm-Korrektur über die 8 Wellen je Satz.
-- **Vergleich mit m1:** dieselben Kennzahlen für S0, S2, S3 aus [`cv_kt_sensitivity.csv`](../../results/modellauswahl/tables/cv_kt_sensitivity.csv).
+- **Vergleich mit m1:** dieselben Kennzahlen für S0, S2, S3 aus [`cv_kt_sensitivity.csv`](../../../results/modellauswahl/tables/cv_kt_sensitivity.csv).
 - **Kreis-Faktor:** Standardabweichung des Kreis-Faktors je Altersgruppe; zeigt, wie viel der Unterschiede zwischen Kreisen die Kovariaten statt des Zufallseffekts erklären.
 - **AIC:** nur deskriptiv. Für die Wahl der Confounder ist es nicht das Kriterium (Gesamtbericht 12.3).
 
@@ -71,11 +73,11 @@ Familie NB2, dispformula ~ 0 + grp (θ je Altersgruppe), ML (Laplace), Randregel
 
 ### 4.1 Konvergenz und Reproduktion
 
-Alle 56 Anpassungen sind konvergiert, die Hessematrix ist überall positiv definit, der größte absolute Gradient liegt bei 0,12. Die Randregel θ(40–59) = 10⁴ greift wie in A1 in W4–W6; ohne Kovariaten (K0) nur in W4 und W6. K1 reproduziert alle 168 Kreistyp-Koeffizienten, Standardfehler und Wald-Statistiken von A1 aus Skript 22 exakt (Abweichungen ≤ 5·10⁻¹⁶). [Konvergenz je Satz und Welle](../../results/modellauswahl/tables/a1kov_konvergenz.csv)
+Alle 56 Anpassungen sind konvergiert, die Hessematrix ist überall positiv definit, der größte absolute Gradient liegt bei 0,12. Die Randregel θ(40–59) = 10⁴ greift wie in A1 in W4–W6; ohne Kovariaten (K0) nur in W4 und W6. K1 reproduziert alle 168 Kreistyp-Koeffizienten, Standardfehler und Wald-Statistiken von A1 aus Skript 22 exakt (Abweichungen ≤ 5·10⁻¹⁶). [Konvergenz je Satz und Welle](../../../results/modellauswahl/archiv/tables/a1kov_konvergenz.csv)
 
 ### 4.2 Kreistyp-Effekte im Vergleich zu K1
 
-![Kreistyp-Effekte je Kovariatensatz gegen K1](../../results/modellauswahl/figures/fig36_a1_kovsets_vergleich_k1.png)
+![Kreistyp-Effekte je Kovariatensatz gegen K1](../../../results/modellauswahl/archiv/figures/fig36_a1_kovsets_vergleich_k1.png)
 
 **Was die Abbildung zeigt:** Je Panel ein alternativer Satz. Jeder Punkt ist einer der 168 Kreistyp-Koeffizienten; x = IRR in K1, y = IRR im alternativen Satz. Auf der gestrichelten Linie ändert sich nichts.
 
@@ -88,14 +90,14 @@ Alle 56 Anpassungen sind konvergiert, die Hessematrix ist überall positiv defin
 | K4 6 Hauptkomponenten | 0,89 | 0,042 | 0,21 | 143 | 33 | 27 / 6 | 1,00 |
 | K5 alle Merkmale | 0,63 | 0,075 | 0,36 | 106 | 22 | 38 / 6 | 1,11 |
 
-Δ auf der log-IRR-Skala; „signifikant“ = 95-%-KI ohne 1, unkorrigiert, nur zur Einordnung. „Gleiche Richtung“ zählt auch Koeffizienten nahe 0 mit, deren Vorzeichen zufällig wechselt. [Tabelle](../../results/modellauswahl/tables/a1kov_vergleich.csv) · [je Welle](../../results/modellauswahl/tables/a1kov_vergleich_welle.csv) · [je Kreistyp](../../results/modellauswahl/tables/a1kov_vergleich_typ.csv)
+Δ auf der log-IRR-Skala; „signifikant“ = 95-%-KI ohne 1, unkorrigiert, nur zur Einordnung. „Gleiche Richtung“ zählt auch Koeffizienten nahe 0 mit, deren Vorzeichen zufällig wechselt. [Tabelle](../../../results/modellauswahl/archiv/tables/a1kov_vergleich.csv) · [je Welle](../../../results/modellauswahl/archiv/tables/a1kov_vergleich_welle.csv) · [je Kreistyp](../../../results/modellauswahl/archiv/tables/a1kov_vergleich_typ.csv)
 
 - **Tourismus ist für die Kreistyp-Effekte fast bedeutungslos.** Ohne Tourismus (K2) ändern sich die Koeffizienten im Mittel um 0,019, und die Zahl signifikanter Koeffizienten steigt leicht (54 → 62).
 - **Breiter gemessene Confounder (K3)** verschieben die Effekte stärker (mittlere |Δ| 0,051), am meisten in W1 (0,128) und W8 (0,060). Beispiel dünn besiedelte Kreise (T4), geometrisches Mittel über die Altersgruppen: W1 0,78 → 0,90, W2 1,10 → 1,04. Die Zahl signifikanter T4-Koeffizienten sinkt von 23 auf 13.
 - **Alle Merkmale (K5)** verändern die Effekte in einzelnen Wellen fast vollständig: In W3 und W4 korrelieren die Koeffizienten mit K1 nur noch mit r = 0,02 bzw. 0,10. Der „ländliche Überschuss“ von T4 in W3/W4 (1,13/1,09 in K1) verschwindet (0,93/0,94). Ein Teil des Signifikanzverlusts kommt von breiteren Standardfehlern (Median +11 %, Kollinearität von 25 Merkmalen).
 - **Ohne Kovariaten (K0)** sind die Standardfehler der Kreistyp-Koeffizienten um rund 25 % kleiner. Die Strukturmerkmale hängen mit dem Kreistyp zusammen und erhöhen dessen Schätzunsicherheit, sobald sie im Modell sind.
 
-![Dünn besiedelte Kreise gegen Großstädte mit vier Kovariatensätzen](../../results/modellauswahl/figures/fig38_a1_kovsets_t4_alter.png)
+![Dünn besiedelte Kreise gegen Großstädte mit vier Kovariatensätzen](../../../results/modellauswahl/archiv/figures/fig38_a1_kovsets_t4_alter.png)
 
 **Was die Abbildung zeigt:** IRR dünn besiedelter Kreise gegen kreisfreie Großstädte je Altersgruppe und Welle für K0, K1, K3 und K5; Linie: 95-%-KI von K1. Innerhalb einer Welle verschieben sich die Punkte eines Satzes meist gemeinsam (Niveau), die Form über das Alter bleibt ähnlich, z. B. 0–5 in W5–W8 unter den übrigen Altersgruppen und 80+ in W2/W3 am höchsten. Ausnahme ist K5 in W3/W4.
 
@@ -111,20 +113,20 @@ Die Änderung je Welle und Kreistyp wird zerlegt in das **Niveau** (ungewichtete
 | K4 6 Hauptkomponenten | 66 % | 0,037 | 0,022 | 0,91 | 0,90 |
 | K5 alle Merkmale | 63 % | 0,063 | 0,041 | 0,70 | 0,59 |
 
-[Tabelle](../../results/modellauswahl/tables/a1kov_zerlegung.csv)
+[Tabelle](../../../results/modellauswahl/archiv/tables/a1kov_zerlegung.csv)
 
 Die Kovariaten verschieben vor allem das Niveau. Das ist plausibel: Ein Strukturmerkmal, das mit dem Kreistyp zusammenhängt, verändert den Vergleich Stadt gegen Land in allen Altersgruppen ähnlich. Innerhalb der Confounder-Sätze K2/K3 bleibt das Altersmuster fast unverändert (r = 0,995 bzw. 0,93). Erst mit allen Merkmalen ändert sich auch das Muster deutlich (r = 0,70).
 
 ### 4.4 Haupttest Kreistyp × Alter
 
-![Haupttest je Kovariatensatz und Welle](../../results/modellauswahl/figures/fig37_a1_kovsets_haupttest.png)
+![Haupttest je Kovariatensatz und Welle](../../../results/modellauswahl/archiv/figures/fig37_a1_kovsets_haupttest.png)
 
 | Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---|---|---|---|---|---|---|---|
 | signifikant (Holm < 0,05) in … von 7 Sätzen | 0 | 6 | 7 | 6 | 6 | 7 | 2 | 5 |
 | davon in K1–K3 (Confounder-Sätze) | 0 von 3 | 3 | 3 | 3 | 3 | 3 | 1 (K3) | 3 |
 
-[Wald-Tests je Satz und Welle](../../results/modellauswahl/tables/a1kov_tests.csv) · [Holm-p](../../results/modellauswahl/tables/a1kov_tests_holm.csv)
+[Wald-Tests je Satz und Welle](../../../results/modellauswahl/archiv/tables/a1kov_tests.csv) · [Holm-p](../../../results/modellauswahl/archiv/tables/a1kov_tests_holm.csv)
 
 - **Robust:** W3 und W6 sind in allen sieben Sätzen signifikant, W2, W4 und W5 in allen außer K5. W1 ist in keinem Satz signifikant.
 - **Satzabhängig:** W7 nur in K0 und K3 (K1: 0,11). W8 in K0–K3 (0,014–0,040), nicht in K4/K5 (0,97 bzw. 1,0). Das bestätigt den bisherigen Vorschlag, W8 als „spezifikationsabhängig“ zu berichten; für W7 gilt dasselbe. W2 hängt hier nur an K5. Gegenüber Rang 2 und INLA war W2 bereits als spezifikationsabhängig eingestuft (Gesamtbericht 0.3).
@@ -138,11 +140,11 @@ Die Kovariaten verschieben vor allem das Niveau. Das ist plausibel: Ein Struktur
 | K4 / S2 6 Hauptkomponenten | 0,89 | 0,89 | 0,042 | 0,045 | 33 | 36 |
 | K5 / S3 alle Merkmale | 0,63 | 0,68 | 0,075 | 0,075 | 22 | 24 |
 
-Referenz jeweils K1 bzw. S1 mit 54 signifikanten Koeffizienten. [Tabelle](../../results/modellauswahl/tables/a1kov_m1_vergleich.csv)
+Referenz jeweils K1 bzw. S1 mit 54 signifikanten Koeffizienten. [Tabelle](../../../results/modellauswahl/archiv/tables/a1kov_m1_vergleich.csv)
 
-**Nein.** A1 reagiert praktisch genauso auf den Kovariatensatz wie m1. Der Kreis-Faktor ändert daran nichts: Seine Standardabweichung (Median über Altersgruppen) bleibt über die Sätze fast gleich, z. B. W1 0,42 (K0), 0,41 (K1), 0,38 (K5), W5 0,089 / 0,085 / 0,084. Die Strukturmerkmale erklären also nur einen kleinen Teil der Kreis-Unterschiede, die nach Kreistyp und Bundesland übrig bleiben. Sie verändern aber den Kreistyp-Kontrast, weil sie mit dem Kreistyp zusammenhängen. [Kreis-Faktor je Satz](../../results/modellauswahl/tables/a1kov_kreisfaktor.csv)
+**Nein.** A1 reagiert praktisch genauso auf den Kovariatensatz wie m1. Der Kreis-Faktor ändert daran nichts: Seine Standardabweichung (Median über Altersgruppen) bleibt über die Sätze fast gleich, z. B. W1 0,42 (K0), 0,41 (K1), 0,38 (K5), W5 0,089 / 0,085 / 0,084. Die Strukturmerkmale erklären also nur einen kleinen Teil der Kreis-Unterschiede, die nach Kreistyp und Bundesland übrig bleiben. Sie verändern aber den Kreistyp-Kontrast, weil sie mit dem Kreistyp zusammenhängen. [Kreis-Faktor je Satz](../../../results/modellauswahl/archiv/tables/a1kov_kreisfaktor.csv)
 
-**AIC (Summe über 8 Wellen, nur deskriptiv)** gegenüber K1: K0 +696, K2 +56, K3 −83 (mit weniger Parametern), K4 −544, K5 −1.087. Mehr Merkmale verbessern die Anpassung, ändern aber die Größe, die wir schätzen wollen. Für die Wahl der Confounder ist das AIC kein Kriterium (Gesamtbericht 12.3). [AIC](../../results/modellauswahl/tables/a1kov_aic.csv)
+**AIC (Summe über 8 Wellen, nur deskriptiv)** gegenüber K1: K0 +696, K2 +56, K3 −83 (mit weniger Parametern), K4 −544, K5 −1.087. Mehr Merkmale verbessern die Anpassung, ändern aber die Größe, die wir schätzen wollen. Für die Wahl der Confounder ist das AIC kein Kriterium (Gesamtbericht 12.3). [AIC](../../../results/modellauswahl/archiv/tables/a1kov_aic.csv)
 
 ### 4.6 Tourismus 2020 (Task 04)
 
@@ -171,15 +173,15 @@ Mit ergänztem Tourismus 2020 (K1t) ändert sich kein Kreistyp-Koeffizient um me
 
 | Skript | Inhalt | Laufzeit (macOS, aarch64, 10 Kerne) |
 |---|---|---|
-| [`28_a1_kovsets_01_fit.R`](../../Scripts/modellauswahl/28_a1_kovsets_01_fit.R) | Kovariaten und PCA, A1 je Satz und Welle (wie Skript 22), kompakte Ergebnisse; fortsetzbar | 3,5 min mit 9 Kernen (Einzelfit 13–130 s, K5 am längsten) |
-| [`28_a1_kovsets_02_auswertung.R`](../../Scripts/modellauswahl/28_a1_kovsets_02_auswertung.R) | Reproduktion, Vergleiche, Zerlegung, Wald-Tests, m1-Vergleich, fig36–fig38 | ca. 15 s |
+| [`28_a1_kovsets_01_fit.R`](../../../Scripts/modellauswahl/archiv/28_a1_kovsets_01_fit.R) | Kovariaten und PCA, A1 je Satz und Welle (wie Skript 22), kompakte Ergebnisse; fortsetzbar | 3,5 min mit 9 Kernen (Einzelfit 13–130 s, K5 am längsten) |
+| [`28_a1_kovsets_02_auswertung.R`](../../../Scripts/modellauswahl/archiv/28_a1_kovsets_02_auswertung.R) | Reproduktion, Vergleiche, Zerlegung, Wald-Tests, m1-Vergleich, fig36–fig38 | ca. 15 s |
 
 ```bash
-KOV_CORES=9 Rscript Scripts/modellauswahl/28_a1_kovsets_01_fit.R
+KOV_CORES=9 Rscript Scripts/modellauswahl/archiv/28_a1_kovsets_01_fit.R
 ```
 
 ```bash
-LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/28_a1_kovsets_02_auswertung.R
+LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/archiv/28_a1_kovsets_02_auswertung.R
 ```
 
 Das Auswertungsskript bricht ohne UTF-8-Locale ab, weil sonst Umlaute in den Abbildungen zerstört werden. Einstellungen für 01: `KOV_CORES` (Standard 8), `KOV_SETS`, `KOV_WAVES` (Teilmengen), `KOV_REFIT=1` (vorhandene Anpassungen neu rechnen). Die Skripte sind **nicht** in `run_all.R` eingetragen. Die Anpassungen sind deterministisch (keine Zufallszahlen).
@@ -188,7 +190,7 @@ Das Auswertungsskript bricht ohne UTF-8-Locale ab, weil sonst Umlaute in den Abb
 
 - **Abbildungen** (`results/modellauswahl/figures/`): `fig36_a1_kovsets_vergleich_k1.png`, `fig37_a1_kovsets_haupttest.png`, `fig38_a1_kovsets_t4_alter.png`.
 - **Tabellen** (`results/modellauswahl/tables/`, Präfix `a1kov_`): `konvergenz`, `kt_coef`, `vergleich`, `vergleich_welle`, `vergleich_typ`, `zerlegung`, `tests`, `tests_holm`, `m1_vergleich`, `kreisfaktor`, `kov_coef`, `aic`.
-- **Kompakte Objekte** (`data_processed/modellauswahl/kovsets/`, 544 KB): `kovariaten.rds` (Kreis-Kovariaten aller Sätze), `fit_<Satz>_<Welle>.rds` (Koeffizienten, Kovarianz des Kreistyp-Blocks, Tests, θ, Kreis-Faktor). Sie enthalten keine Fallzahlen.
+- **Kompakte Objekte** (`data_processed/modellauswahl/archiv/kovsets/`, 544 KB): `kovariaten.rds` (Kreis-Kovariaten aller Sätze), `fit_<Satz>_<Welle>.rds` (Koeffizienten, Kovarianz des Kreistyp-Blocks, Tests, θ, Kreis-Faktor). Sie enthalten keine Fallzahlen.
 
 **Paketversionen:** R 4.5.1 (aarch64-apple-darwin20) · glmmTMB 1.1.15.2 (Hinweis beim Laden: „unter R 4.5.2 erstellt“) · TMB 1.9.25 · data.table 1.17.8 · ggplot2 4.0.1 · ragg 1.5.2 · scales 1.4.0 · parallel (Basis-R, `mclapply`).
 

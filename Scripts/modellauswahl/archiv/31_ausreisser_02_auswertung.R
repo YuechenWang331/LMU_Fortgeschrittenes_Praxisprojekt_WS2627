@@ -8,7 +8,7 @@
 # Ausfuehren mit UTF-8-Locale: LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/31_ausreisser_02_auswertung.R
 
 if (!isTRUE(l10n_info()[["UTF-8"]])) stop("Bitte mit UTF-8-Locale ausfuehren: LANG=de_DE.UTF-8 Rscript ...")
-source("Scripts/modellauswahl/29_kalib_00_funs.R")
+source("Scripts/modellauswahl/archiv/29_kalib_00_funs.R")
 source("Scripts/modellauswahl/00_theme.R")
 AUS_DIR <- file.path(DIR_CLEAN, "ausreisser")
 TAB <- function(f) file.path(DIR_TAB, paste0("a1aus_", f))

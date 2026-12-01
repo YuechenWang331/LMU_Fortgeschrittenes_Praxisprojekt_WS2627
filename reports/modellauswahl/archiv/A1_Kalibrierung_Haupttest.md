@@ -1,8 +1,10 @@
 # A1: Kalibrierung des Haupttests Kreistyp × Alter
 
+> **Archiv (01.12.2026):** Diese Analyse liegt über dem Kursniveau und gehört nicht mehr zum Hauptteil. „A1“ bezeichnet hier das frühere Hauptmodell mit Kreis-Faktor (Ladung je Altersgruppe), heute **A1_Faktor**. Das aktuelle A1 hat einen zufälligen Achsenabschnitt je Kreis ([Gesamtbericht](../Modellauswahl_Gesamtbericht.md)). Pfade in diesem Dokument zeigen auf die Archivordner.
+
 **Stand 01.12.2026** · Teilprojekt „Modellauswahl“ · A1 bleibt ein Modellvorschlag; die Modellentscheidung trifft die Projektgruppe. Alle alters- und wellenspezifischen Tests in diesem Dokument sind **explorativ**.
 
-> **Bezug:** [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 9.2 Punkt 2, und [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht.md), Abschnitte 0.4 („Kalibrierung des Haupttests bei dieser Restkorrelation: offen“), 11.1 und 15 Punkt 2. Der Gesamtbericht wurde in diesem Task **nicht** geändert.
+> **Bezug:** [`A1_Simulationsbasierte_Residualdiagnostik.md`](A1_Simulationsbasierte_Residualdiagnostik.md), 9.2 Punkt 2, und [`Modellauswahl_Gesamtbericht.md`](Modellauswahl_Gesamtbericht_ausfuehrlich_2026-12-01.md), Abschnitte 0.4 („Kalibrierung des Haupttests bei dieser Restkorrelation: offen“), 11.1 und 15 Punkt 2. Der Gesamtbericht wurde in diesem Task **nicht** geändert.
 
 ## Kurzfassung
 
@@ -35,7 +37,7 @@ Nach A1 korrelieren die Residuen benachbarter Altersgruppen eines Kreises stärk
 
 ### 2.1 Haupttest
 
-A1 wird je Welle exakt wie in [`22_main_model_tmb.R`](../../Scripts/modellauswahl/22_main_model_tmb.R) angepasst:
+A1 wird je Welle exakt wie in [`22_main_model_tmb.R`](../../../Scripts/modellauswahl/archiv/22_a1faktor_model_tmb.R) angepasst:
 
 ```
 cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour) + rr(0 + grp | ags, d = 1) + offset(log Bevölkerung)
@@ -50,7 +52,7 @@ Simuliert wird aus einem an die echten Daten angepassten Modell. Die 21 Kreistyp
 
 | Wahrheit | Simuliert aus | A1 ist dann | Replikationen je Welle |
 |---|---|---|---|
-| **R2H0** | Rang 2 (A1 mit zwei Kreis-Faktoren, [`25_rank2_tmb.R`](../../Scripts/modellauswahl/25_rank2_tmb.R)) mit dem dort gewählten Startwert | **fehlspezifiziert** (ein statt zwei Faktoren), wie vermutlich bei den echten Daten | 200 |
+| **R2H0** | Rang 2 (A1 mit zwei Kreis-Faktoren, [`25_rank2_tmb.R`](../../../Scripts/modellauswahl/archiv/25_rank2_tmb.R)) mit dem dort gewählten Startwert | **fehlspezifiziert** (ein statt zwei Faktoren), wie vermutlich bei den echten Daten | 200 |
 | **A1H0** | A1 selbst | richtig spezifiziert (Kontrolle) | 60 |
 
 Rang 2 ist der naheliegende Kandidat für die Wahrheit: Sein AIC ist in allen Wellen deutlich besser (Gesamtbericht 11.5), und es lässt eine reichere Abhängigkeit zwischen den Altersgruppen zu. Wie weit Rang 2 die beobachtete Abhängigkeit trifft, prüft 3.6.
@@ -79,15 +81,15 @@ Zur **Empfindlichkeit** wird die skalierte χ² für beide Statistiken (modellba
 
 ### 3.1 Konvergenz und Reproduktion
 
-- **Echte Daten:** Die Wald-Statistik von A1 stimmt mit [`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv) überein. Die Loglikelihood von Rang 2 stimmt mit [`rank2_starts.csv`](../../results/modellauswahl/tables/rank2_starts.csv) auf 10⁻³ überein. Für die robuste Kovarianz wird geprüft, dass die verwendete Kovarianz der geschätzten Parameter im Block der festen Effekte mit `vcov()` von `glmmTMB` übereinstimmt (Abweichung < 10⁻¹⁰) und dass Scores und Parameter dieselbe Reihenfolge haben.
+- **Echte Daten:** Die Wald-Statistik von A1 stimmt mit [`main_tests.csv`](../../../results/modellauswahl/archiv/tables/a1faktor_tests.csv) überein. Die Loglikelihood von Rang 2 stimmt mit [`rank2_starts.csv`](../../../results/modellauswahl/archiv/tables/rank2_starts.csv) auf 10⁻³ überein. Für die robuste Kovarianz wird geprüft, dass die verwendete Kovarianz der geschätzten Parameter im Block der festen Effekte mit `vcov()` von `glmmTMB` übereinstimmt (Abweichung < 10⁻¹⁰) und dass Scores und Parameter dieselbe Reihenfolge haben.
 - **Simulation:** Alle 2.080 Neuanpassungen sind konvergiert und haben eine positiv definite Hessematrix. Die robuste Kovarianz war in allen Fällen ohne Warnung berechenbar.
 - **Randregel θ ≤ 10⁴:** Sie greift wie bei den echten Daten vor allem in W4–W6: unter R2H0 dort in 195–200 von 200 Replikationen, in den übrigen Wellen in 0–27; unter A1H0 in 0–39 von 60. Die Ablehnungsrate unterscheidet sich zwischen Replikationen mit und ohne Randregel nicht (R2H0: 9,4 % gegen 9,3 %).
 
 ### 3.2 Fehler 1. Art
 
-![Ablehnungsrate unter H0](../../results/modellauswahl/figures/fig39_a1_kalib_fehler1.png)
+![Ablehnungsrate unter H0](../../../results/modellauswahl/archiv/figures/fig39_a1_kalib_fehler1.png)
 
-*Abbildung 1 ([`fig39_a1_kalib_fehler1.png`](../../results/modellauswahl/figures/fig39_a1_kalib_fehler1.png)): Anteil p < 0,05 unter H0 je Welle mit 95-%-Intervall (Wilson). Gestrichelt: nominal 5 %.*
+*Abbildung 1 ([`fig39_a1_kalib_fehler1.png`](../../../results/modellauswahl/archiv/figures/fig39_a1_kalib_fehler1.png)): Anteil p < 0,05 unter H0 je Welle mit 95-%-Intervall (Wilson). Gestrichelt: nominal 5 %.*
 
 | Wahrheit | Test | n | p < 0,05 | 95-%-Intervall | p < 0,01 | Mittel χ² / 18 | Holm-FWER (8 Wellen) |
 |---|---|---|---|---|---|---|---|
@@ -96,7 +98,7 @@ Zur **Empfindlichkeit** wird die skalierte χ² für beide Statistiken (modellba
 | Rang 2 | modellbasiert | 1.600 | **9,3 %** | 8,0–10,8 % | 3,1 % | 1,05 | 15,5 % |
 | Rang 2 | robust | 1.600 | 12,2 % | 10,7–13,9 % | 4,5 % | 1,15 | 23,0 % |
 
-Quelle: [`a1kal_fehler1.csv`](../../results/modellauswahl/tables/a1kal_fehler1.csv). Holm-FWER ist der Anteil der Replikationen r, in denen mindestens eine der 8 Wellen nach Holm p < 0,05 hat (60 bzw. 200 „Studien“).
+Quelle: [`a1kal_fehler1.csv`](../../../results/modellauswahl/archiv/tables/a1kal_fehler1.csv). Holm-FWER ist der Anteil der Replikationen r, in denen mindestens eine der 8 Wellen nach Holm p < 0,05 hat (60 bzw. 200 „Studien“).
 
 - **Wahrheit A1:** Der modellbasierte Test ist annähernd kalibriert; das Intervall berührt 5 %. Die Werte je Welle (3–13 %) streuen bei 60 Replikationen stark und sind einzeln nicht aussagekräftig.
 - **Wahrheit Rang 2:** Der Test lehnt in allen Wellen zu oft ab (7–13 %). Am stärksten ist das in W2 und W4 (je 13 %), den Wellen mit dem größten Varianzfaktor der Statistik (1,52 bzw. 1,61; 3.3). Im oberen Rand ist der Fehler größer: bei nominal 1 % das Dreifache.
@@ -104,7 +106,7 @@ Quelle: [`a1kal_fehler1.csv`](../../results/modellauswahl/tables/a1kal_fehler1.c
 
 ### 3.3 Standardfehler und Ursache der schweren Ränder
 
-**Die Standardfehler sind nicht das Problem.** Das Verhältnis aus empirischer SD der Kreistyp-Koeffizienten über die Replikationen und modellbasiertem SE liegt nahe 1 ([`a1kal_se_zusammenfassung.csv`](../../results/modellauswahl/tables/a1kal_se_zusammenfassung.csv)):
+**Die Standardfehler sind nicht das Problem.** Das Verhältnis aus empirischer SD der Kreistyp-Koeffizienten über die Replikationen und modellbasiertem SE liegt nahe 1 ([`a1kal_se_zusammenfassung.csv`](../../../results/modellauswahl/archiv/tables/a1kal_se_zusammenfassung.csv)):
 
 | Wahrheit | Koeffizienten (Median je Welle) | 18 Kontraste (Median je Welle) | größte mittlere Verzerrung eines Kontrasts |
 |---|---|---|---|
@@ -113,7 +115,7 @@ Quelle: [`a1kal_fehler1.csv`](../../results/modellauswahl/tables/a1kal_fehler1.c
 
 Auf den echten Daten ist der robuste SE im Median 0,94- bis 1,14-mal so groß wie der modellbasierte. Auch das spricht nicht für systematisch zu kleine SE.
 
-**Die Streuung ist falsch verteilt.** Die modellbasierte Kovarianz V der 18 Kontraste trifft die Gesamtgröße der Streuung, verteilt sie aber nicht richtig auf die einzelnen Richtungen. Das zeigen die Eigenwerte λ von V⁻¹Ŝ, wobei Ŝ die Kovarianz der simulierten Kontraste ist ([`a1kal_eigenwerte.csv`](../../results/modellauswahl/tables/a1kal_eigenwerte.csv)):
+**Die Streuung ist falsch verteilt.** Die modellbasierte Kovarianz V der 18 Kontraste trifft die Gesamtgröße der Streuung, verteilt sie aber nicht richtig auf die einzelnen Richtungen. Das zeigen die Eigenwerte λ von V⁻¹Ŝ, wobei Ŝ die Kovarianz der simulierten Kontraste ist ([`a1kal_eigenwerte.csv`](../../../results/modellauswahl/archiv/tables/a1kal_eigenwerte.csv)):
 
 - Die Summe der λ ist der Erwartungswert der Wald-Statistik. Unter Rang 2 liegt sie bei 17,2–19,4, also nahe dem Sollwert 18. Das Mittel der Statistik stimmt deshalb.
 - Einzeln liegen die λ unter Rang 2 zwischen 0,22 und 2,77. Allein aus Simulationsrauschen wären bei 200 Replikationen etwa 0,49–1,69 zu erwarten (Marchenko-Pastur). In einigen Kontrast-Richtungen ist die tatsächliche Streuung also bis zu 2,8-mal so groß wie die modellbasierte, in anderen kleiner.
@@ -130,11 +132,11 @@ Ohne Kalibrierung ist der robuste Test hier deshalb **kein** sicherer Ersatz. Ka
 
 ### 3.5 Kalibrierte p-Werte auf den echten Daten
 
-![Haupttest bisher und kalibriert](../../results/modellauswahl/figures/fig40_a1_kalib_p_beobachtet.png)
+![Haupttest bisher und kalibriert](../../../results/modellauswahl/archiv/figures/fig40_a1_kalib_p_beobachtet.png)
 
-*Abbildung 2 ([`fig40_a1_kalib_p_beobachtet.png`](../../results/modellauswahl/figures/fig40_a1_kalib_p_beobachtet.png)): Holm-p je Welle, bisher (blau) und nach Kalibrierung (grün; 9 Varianten, Balken = Spannweite). Gestrichelt: 0,05.*
+*Abbildung 2 ([`fig40_a1_kalib_p_beobachtet.png`](../../../results/modellauswahl/archiv/figures/fig40_a1_kalib_p_beobachtet.png)): Holm-p je Welle, bisher (blau) und nach Kalibrierung (grün; 9 Varianten, Balken = Spannweite). Gestrichelt: 0,05.*
 
-Holm-p über 8 Wellen ([`a1kal_p_kalibriert.csv`](../../results/modellauswahl/tables/a1kal_p_kalibriert.csv), [`a1kal_p_empfindlichkeit.csv`](../../results/modellauswahl/tables/a1kal_p_empfindlichkeit.csv), [`a1kal_p_spannweite.csv`](../../results/modellauswahl/tables/a1kal_p_spannweite.csv)):
+Holm-p über 8 Wellen ([`a1kal_p_kalibriert.csv`](../../../results/modellauswahl/archiv/tables/a1kal_p_kalibriert.csv), [`a1kal_p_empfindlichkeit.csv`](../../../results/modellauswahl/archiv/tables/a1kal_p_empfindlichkeit.csv), [`a1kal_p_spannweite.csv`](../../../results/modellauswahl/archiv/tables/a1kal_p_spannweite.csv)):
 
 | Welle | bisher (χ², df 18) | robust, unkalibriert | kalibriert unter Rang 2: skalierte χ² | kalibriert unter Rang 2: Hotelling | Spannweite der 9 kalibrierten Varianten | davon < 0,05 |
 |---|---|---|---|---|---|---|
@@ -153,11 +155,11 @@ Holm-p über 8 Wellen ([`a1kal_p_kalibriert.csv`](../../results/modellauswahl/ta
 - **W1, W7:** in keiner Variante signifikant, wie bisher.
 - Das empirische p (Rang unter 200 Simulationen) kann nicht kleiner als 0,005 werden. Nach Holm ist es deshalb für W3–W6 auf 0,04 begrenzt. Für diese Wellen trennen nur die beiden anderen Verfahren. Für W2 (Holm 0,06) und W8 (0,10) stützt es das Ergebnis der skalierten χ².
 
-**Rang 2 als Modell:** Wird der Haupttest mit Rang 2 statt A1 gerechnet ([`a1kal_beobachtet.csv`](../../results/modellauswahl/tables/a1kal_beobachtet.csv)), ergibt sich dasselbe Bild. W3–W6 sind deutlich signifikant (Holm ≤ 0,002). W2 ist nicht signifikant (0,12), W8 knapp signifikant (0,024). Wenn Rang 2 das richtige Modell ist, lehnt sein Test in 6,9 % der Fälle ab; Rang 2 ist auf den echten Daten aber selbst nicht vollständig richtig spezifiziert ([`Rang2_Simulationsreferenz.md`](Rang2_Simulationsreferenz.md)).
+**Rang 2 als Modell:** Wird der Haupttest mit Rang 2 statt A1 gerechnet ([`a1kal_beobachtet.csv`](../../../results/modellauswahl/archiv/tables/a1kal_beobachtet.csv)), ergibt sich dasselbe Bild. W3–W6 sind deutlich signifikant (Holm ≤ 0,002). W2 ist nicht signifikant (0,12), W8 knapp signifikant (0,024). Wenn Rang 2 das richtige Modell ist, lehnt sein Test in 6,9 % der Fälle ab; Rang 2 ist auf den echten Daten aber selbst nicht vollständig richtig spezifiziert ([`Rang2_Simulationsreferenz.md`](Rang2_Simulationsreferenz.md)).
 
 ### 3.6 Wie gut trifft die Rang-2-Wahrheit die Daten?
 
-Die Kalibrierung unter R2H0 gilt nur so weit, wie Rang 2 die Abhängigkeit der echten Daten beschreibt. Als Prüfung wird die Korrelation der bedingten Pearson-Residuen von A1 auf den echten Daten mit der Verteilung derselben Kennzahl in den Replikationen verglichen ([`a1kal_residkor.csv`](../../results/modellauswahl/tables/a1kal_residkor.csv)):
+Die Kalibrierung unter R2H0 gilt nur so weit, wie Rang 2 die Abhängigkeit der echten Daten beschreibt. Als Prüfung wird die Korrelation der bedingten Pearson-Residuen von A1 auf den echten Daten mit der Verteilung derselben Kennzahl in den Replikationen verglichen ([`a1kal_residkor.csv`](../../../results/modellauswahl/archiv/tables/a1kal_residkor.csv)):
 
 | Referenz | außerhalb des 95-%-Bereichs (von 168) | davon benachbarte Altersgruppen (von 48) |
 |---|---|---|
@@ -189,16 +191,16 @@ Die Kalibrierung unter R2H0 gilt nur so weit, wie Rang 2 die Abhängigkeit der e
 
 | Skript | Inhalt | Laufzeit (macOS, aarch64, 10 Kerne) |
 |---|---|---|
-| [`29_kalib_00_funs.R`](../../Scripts/modellauswahl/29_kalib_00_funs.R) | gemeinsame Funktionen: Rang-2-Anpassung wie 25, Wald-Test, cluster-robuste Kovarianz, Wahrheit unter H0, Simulation, Residualkorrelationen (wird von 01 und 02 geladen) | – |
-| [`29_kalib_01_sim.R`](../../Scripts/modellauswahl/29_kalib_01_sim.R) | Setup (echte Daten, Wahrheiten) und Replikationen; fortsetzbar | ca. 3 h mit 9 Kernen (je Replikation 30–57 s, W4–W6 am längsten) |
-| [`29_kalib_02_auswertung.R`](../../Scripts/modellauswahl/29_kalib_02_auswertung.R) | Tabellen, Eigenwerte, kalibrierte p-Werte, fig39 und fig40 | ca. 30 s |
+| [`29_kalib_00_funs.R`](../../../Scripts/modellauswahl/archiv/29_kalib_00_funs.R) | gemeinsame Funktionen: Rang-2-Anpassung wie 25, Wald-Test, cluster-robuste Kovarianz, Wahrheit unter H0, Simulation, Residualkorrelationen (wird von 01 und 02 geladen) | – |
+| [`29_kalib_01_sim.R`](../../../Scripts/modellauswahl/archiv/29_kalib_01_sim.R) | Setup (echte Daten, Wahrheiten) und Replikationen; fortsetzbar | ca. 3 h mit 9 Kernen (je Replikation 30–57 s, W4–W6 am längsten) |
+| [`29_kalib_02_auswertung.R`](../../../Scripts/modellauswahl/archiv/29_kalib_02_auswertung.R) | Tabellen, Eigenwerte, kalibrierte p-Werte, fig39 und fig40 | ca. 30 s |
 
 ```bash
-KAL_TRUTHS=R2H0,A1H0 KAL_B=200,60 KAL_CORES=9 KAL_CHUNK=27 Rscript Scripts/modellauswahl/29_kalib_01_sim.R
+KAL_TRUTHS=R2H0,A1H0 KAL_B=200,60 KAL_CORES=9 KAL_CHUNK=27 Rscript Scripts/modellauswahl/archiv/29_kalib_01_sim.R
 ```
 
 ```bash
-LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/29_kalib_02_auswertung.R
+LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/archiv/29_kalib_02_auswertung.R
 ```
 
 **Einstellungen für 01:**
@@ -213,7 +215,7 @@ Ein erneuter Aufruf mit größerem `KAL_B` rechnet nur die fehlenden Replikation
 
 - **Abbildungen** (`results/modellauswahl/figures/`): `fig39_a1_kalib_fehler1.png`, `fig40_a1_kalib_p_beobachtet.png`.
 - **Tabellen** (`results/modellauswahl/tables/`, Präfix `a1kal_`): `beobachtet`, `konvergenz`, `fehler1`, `se`, `se_zusammenfassung`, `eigenwerte`, `p_kalibriert`, `p_empfindlichkeit`, `p_spannweite`, `residkor`.
-- **Objekte** (`data_processed/modellauswahl/kalib/`, 1,7 MB):
+- **Objekte** (`data_processed/modellauswahl/archiv/kalib/`, 1,7 MB):
   - `setup.rds`: Wahrheiten mit linearem Prädiktor je Kreis × Altersgruppe, Ladungen und θ; Tests auf den echten Daten.
   - `sim/sim_<Wahrheit>_<Welle>.rds`: je Replikation Koeffizienten, SE, Teststatistiken, Residualkorrelationen.
   - Die Objekte enthalten keine Fallzahlen.

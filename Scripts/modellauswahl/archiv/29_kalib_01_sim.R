@@ -1,7 +1,7 @@
 # Kalibrierung des Haupttests von A1 (01.12.2026), Schritt 1: Simulation unter H0.
 #
 # 1. Einmal je Welle (gespeichert in data_processed/modellauswahl/kalib/setup.rds):
-#    - A1 auf den beobachteten Daten (wie 22; Kontrolle gegen main_tests.csv), Wald-Test modellbasiert und
+#    - A1 auf den beobachteten Daten (wie 22; Kontrolle gegen a1faktor_tests.csv), Wald-Test modellbasiert und
 #      cluster-robust (Sandwich, Cluster = Kreis)
 #    - Rang 2 mit dem in 25 gewaehlten Startwert (Kontrolle der Loglikelihood gegen rank2_starts.csv), Wald-Test
 #      modellbasiert und cluster-robust
@@ -21,10 +21,10 @@
 #   Standard "200,100"), KAL_CORES (Standard 8), KAL_WAVES (Standard alle), KAL_CHUNK (Standard 2 * Kerne),
 #   KAL_ROBUST (1 = robuster Wald-Test auch in den Replikationen, Standard 1)
 # Laufzeit: je Replikation ca. 20 s (A1 ca. 9 s, robuste Kovarianz ca. 9 s; W4-W6 mit Randregel laenger)
-# Braucht: covid_wave_kreis.rds, waves.rds (01-09), main_tests.csv (22), rank2_starts.csv (25)
+# Braucht: covid_wave_kreis.rds, waves.rds (01-09), a1faktor_tests.csv (22), rank2_starts.csv (25)
 # Ausgabe: data_processed/modellauswahl/kalib/setup.rds, kalib/sim/sim_*.rds; Auswertung in 29_kalib_02_auswertung.R
 
-source("Scripts/modellauswahl/29_kalib_00_funs.R")
+source("Scripts/modellauswahl/archiv/29_kalib_00_funs.R")
 library(parallel)
 TRUTHS <- strsplit(Sys.getenv("KAL_TRUTHS", "R2H0,A1H0"), ",")[[1]]
 B_ALL <- as.integer(strsplit(Sys.getenv("KAL_B", "200,100"), ",")[[1]])
@@ -50,12 +50,12 @@ setup_file <- file.path(KAL_DIR, "setup.rds")
 if (!file.exists(setup_file)) {
   cat(stamp(), "Setup: A1 und Rang 2 auf den beobachteten Daten ...\n")
   st_all <- fread(file.path(DIR_TAB, "rank2_starts.csv"))[gewaehlt == TRUE]
-  mt <- fread(file.path(DIR_TAB, "main_tests.csv"))[test == "alle Typen"]
+  mt <- fread(file.path(DIR_TAB, "a1faktor_tests.csv"))[test == "alle Typen"]
   setup <- mclapply(WAVES, function(w) {
     t0 <- Sys.time(); d <- D[[w]]
     a1 <- fit_main(d); if (!fit_ok(a1)) stop(w, ": A1 nicht konvergiert")
     k <- kt_part(a1); wm <- wald_kt(k$b, k$V)
-    if (abs(wm[["chi2"]] - mt[wave == w, chi2]) > 1e-4) stop(w, ": A1 reproduziert main_tests.csv nicht")
+    if (abs(wm[["chi2"]] - mt[wave == w, chi2]) > 1e-4) stop(w, ": A1 reproduziert a1faktor_tests.csv nicht")
     Vr <- with_warn(robust_vcov_kt(a1)); wr <- wald_kt(k$b, Vr)
     st <- st_all[wave == w]
     r2 <- fit_r2(d, r2_start(st$start))

@@ -35,7 +35,7 @@
 #   je Welle               wie in 22 (df 18), dazu Holm ueber die Wellen -> Vergleich mit A1
 # Zusaetzlich: gleiches Modell ohne dauerhaften Kreis-Faktor -> LR/AIC (wie wichtig sind dauerhafte Kreis-Abweichungen?)
 # Laufzeit: ca. 20-25 Minuten (2 Modelle, jeweils mit Neuanpassung nach der Randregel fuer theta).
-# Braucht: glmmTMB; data_processed/modellauswahl/kreis_nb.rds (16); results/modellauswahl/tables/main_kt_coef.csv (22) fuer den Vergleich.
+# Braucht: glmmTMB; data_processed/modellauswahl/kreis_nb.rds (16); results/modellauswahl/tables/a1faktor_kt_coef.csv (22) fuer den Vergleich.
 # Ausgabe: results/modellauswahl/tables/crosswave_kt_coef.csv, crosswave_tests.csv, crosswave_varcomp.csv; data_processed/modellauswahl/crosswave_model.rds
 
 source("Scripts/modellauswahl/00_setup.R")
@@ -166,7 +166,7 @@ theta <- data.table(gw = levels(d$gw), theta = exp(unname(bdf)))
 theta[, c("grp", "wave") := tstrsplit(gw, "_")]
 
 # ---- Vergleich mit A1 ------------------------------------------------------------------------
-a1t <- fread(file.path(DIR_TAB, "main_kt_coef.csv"))[, .(wave, grp, term, est_a1 = est, se_a1 = se)]
+a1t <- fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))[, .(wave, grp, term, est_a1 = est, se_a1 = se)]
 coefs <- merge(coefs, a1t, by = c("wave", "grp", "term"), all.x = TRUE)
 setcolorder(coefs, c("wave", "grp", "term", "est", "se", "irr", "lo", "hi"))
 setorder(coefs, wave, term, grp)
@@ -181,7 +181,7 @@ sig <- function(x) x[, lapply(.SD, function(v) if (is.numeric(v)) signif(v, 3) e
 cat("\n== Globale Tests im Gesamtmodell ==\n")
 print(sig(tests[wave == "alle", .(test, chi2, df, p)]))
 cat("\n== je Welle (df 18): Gesamtmodell vs. A1 (Holm ueber 8 Wellen) ==\n")
-a1p <- fread(file.path(DIR_TAB, "main_tests.csv"))[test == "alle Typen", .(wave, p_holm_A1 = p_holm)]
+a1p <- fread(file.path(DIR_TAB, "a1faktor_tests.csv"))[test == "alle Typen", .(wave, p_holm_A1 = p_holm)]
 print(sig(merge(tests[test == "Typ x Alter (je Welle)", .(wave, chi2, p, p_holm, I_resid, p_I_resid)], a1p, by = "wave")))
 cat(sprintf("\nDauerhafter Kreis-Faktor: LR = %.0f (df %d), AIC-Gewinn %.0f\n", lr, dk, lr - 2 * dk))
 cat("\n== Varianzkomponenten (SD auf log-Skala) ==\n")
@@ -191,7 +191,7 @@ cat("\n== Kreistyp-Koeffizienten: Gesamtmodell vs. A1 ==\n")
 print(coefs[, .(r = round(cor(est, est_a1), 3), mittl_abs_diff = round(mean(abs(est - est_a1)), 3),
                 se_zu_A1 = round(median(se / se_a1), 2)), by = wave])
 cat("signifikante Kreistyp-Koeffizienten (von 168, unkorrigiert): A1",
-    fread(file.path(DIR_TAB, "main_kt_coef.csv"))[, sum(lo > 1 | hi < 1)], "| Gesamtmodell", coefs[, sum(lo > 1 | hi < 1)], "\n")
+    fread(file.path(DIR_TAB, "a1faktor_kt_coef.csv"))[, sum(lo > 1 | hi < 1)], "| Gesamtmodell", coefs[, sum(lo > 1 | hi < 1)], "\n")
 cat("\nIRR Typ 4 vs. Grossstadt je Altersgruppe, Gesamtmodell (* = 95 %-KI ohne 1, unkorrigiert):\n")
 x <- coefs[term == "T4"][, lab := sprintf("%.2f%s", irr, fifelse(lo > 1 | hi < 1, "*", ""))]
 print(dcast(x, grp ~ wave, value.var = "lab")[match(GR_COARSE, grp)])

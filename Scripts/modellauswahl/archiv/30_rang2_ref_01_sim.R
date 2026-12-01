@@ -22,7 +22,7 @@
 # Braucht: wie 29_kalib_01_sim.R; rank2_starts.csv (25)
 # Ausgabe: rang2ref/setup.rds, rang2ref/sim/sim_*.rds; Auswertung in 30_rang2_ref_02_auswertung.R
 
-source("Scripts/modellauswahl/29_kalib_00_funs.R")
+source("Scripts/modellauswahl/archiv/29_kalib_00_funs.R")
 library(parallel)
 B <- as.integer(Sys.getenv("R2R_B", "100"))
 CORES <- as.integer(Sys.getenv("R2R_CORES", "8"))

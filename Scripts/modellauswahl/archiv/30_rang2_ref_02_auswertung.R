@@ -6,7 +6,7 @@
 # Ausfuehren mit UTF-8-Locale: LANG=de_DE.UTF-8 Rscript Scripts/modellauswahl/30_rang2_ref_02_auswertung.R
 
 if (!isTRUE(l10n_info()[["UTF-8"]])) stop("Bitte mit UTF-8-Locale ausfuehren: LANG=de_DE.UTF-8 Rscript ...")
-source("Scripts/modellauswahl/29_kalib_00_funs.R")
+source("Scripts/modellauswahl/archiv/29_kalib_00_funs.R")
 source("Scripts/modellauswahl/00_theme.R")
 de2 <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
 rnd <- function(d) function(x) if (length(x)) round(x[1], d) else NA_real_

@@ -21,7 +21,7 @@
 # Braucht: data_processed/modellauswahl/a1diag/a1_fits.rds (26_a1_diag_01_reproduce.R)
 # Ausgabe: data_processed/modellauswahl/a1diag/boot/boot_W*.rds; Zusammenfassung mit 26_a1_diag_05_figures.R
 
-source("Scripts/modellauswahl/26_a1_diag_00_funs.R")
+source("Scripts/modellauswahl/archiv/26_a1_diag_00_funs.R")
 library(parallel)
 B <- as.integer(Sys.getenv("A1D_BOOT_B", "200"))
 CORES <- as.integer(Sys.getenv("A1D_CORES", "8"))

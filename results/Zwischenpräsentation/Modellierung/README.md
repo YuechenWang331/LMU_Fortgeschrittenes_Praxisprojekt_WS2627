@@ -83,17 +83,17 @@ mit der Klasse `.hm-slide`.
 Rscript "results/Zwischenpräsentation/Modellierung/R/abbildungen.R"
 ```
 
-Aus dem Wurzelordner des Repos ausführen. Das Skript liest nur fertige Tabellen aus `results/modellauswahl/tables/`
-(`main_kt_coef.csv`, `main_tests.csv`) und schreibt `abb/ergebnis_heatmap_T4.png` (Folie 5).
-Übernommen aus dem Modellteil: `fig27_hauptmodell_kreistyp_alter.png` (Backup B1).
+Aus dem Wurzelordner des Repos ausführen. Das Skript liest nur fertige Tabellen aus `results/modellauswahl/archiv/tables/`
+(`a1faktor_kt_coef.csv`, `a1faktor_tests.csv`) und schreibt `abb/ergebnis_heatmap_T4.png` (Folie 5).
+Übernommen aus dem Modellteil: `archiv/figures/fig27_a1faktor_kreistyp_alter.png` (Backup B1; frühere fig27).
 
 ## Woher die Zahlen kommen
 
 | Aussage | Quelle |
 |---|---|
-| IRR, 95-%-Intervalle (W5-Tabelle, Heatmap) | `results/modellauswahl/tables/main_kt_coef.csv` |
-| Haupttest, Holm-p, Moran's I | `main_tests.csv` |
-| Ladungen, Pearson-Dispersion A1 | `main_dispersion.csv` |
+| IRR, 95-%-Intervalle (W5-Tabelle, Heatmap) | `results/modellauswahl/archiv/tables/a1faktor_kt_coef.csv` |
+| Haupttest, Holm-p, Moran's I | `results/modellauswahl/archiv/tables/a1faktor_tests.csv` |
+| Ladungen, Pearson-Dispersion A1 | `results/modellauswahl/archiv/tables/a1faktor_dispersion.csv` |
 | Poisson gegen NB2 (28,04 → 1,10) | `poisson_nb2_m1_dispersion_summary.csv` |
 | 80+ ÷ 0–5 (Rückfragen) | `rank2_alt_jung.csv` (Zeilen A1) |
 | Bootstrap-Referenz 40–59, Residualkorrelation 0,71 | `a1diag_boot_dispersion.csv`, `a1diag_boot_residkorrelation.csv` |

@@ -133,4 +133,4 @@ Starke Änderungen gibt es erst mit sechs Hauptkomponenten oder allen 26 Merkmal
 - SGB-II und Arbeitslosenquote korrelieren mit Spearman-$\rho = 0{,}94$, Anteil 65+ und Anteil 18–39 mit $\rho = -0{,}83$; deshalb je ein Vertreter in K1.
 - Eine DAG-basierte Diskussion kann mögliche Confounder und Mediatoren unterscheiden und das Risiko einer Überadjustierung sichtbar machen. Kausale Identifikation würde zusätzliche begründete Annahmen erfordern.
 - Wird ein anderer Satz als K1 Hauptsatz, wären Option D, BYM2, Rang 2 und das Wochenmodell mit AR(1) neu zu rechnen; als Sensitivitätsanalyse nicht.
-- Quelle: `reports/modellauswahl/A1_Kovariatensaetze.md`, Tabellen `results/modellauswahl/tables/a1kov_*.csv`.
+- Quelle: `reports/modellauswahl/archiv/A1_Kovariatensaetze.md`, Tabellen `results/modellauswahl/archiv/tables/a1kov_*.csv`.
