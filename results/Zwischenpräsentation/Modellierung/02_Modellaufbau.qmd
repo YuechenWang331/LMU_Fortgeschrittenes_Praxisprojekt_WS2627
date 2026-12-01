@@ -25,15 +25,15 @@ Mehr Fälle in München, aber **höhere Inzidenz in Eichsfeld**. Der Offset hat 
 Median der Pearson-Dispersion, Poisson → NB2 (Sollwert ≈ 1)
 
 - Poisson: in allen 56 Modellen über 2
-- $\operatorname{Var}(Y) = \mu + \mu^2/\theta$
+- $\operatorname{Var}(\text{Fälle}_{ij}) = \mu_{ij} + \mu_{ij}^2/\theta$
 - Sonst Standardfehler etwa 5-mal zu klein
 :::
 ::::
 
 ::: {.hm-strip}
-$Y_{ka} \sim$ [$\text{NB2}$]{.hm-new}$(\mu_{ka}, \theta)$
+$\text{Fälle}_{ij} \sim$ [$\text{NB2}$]{.hm-new}$(\mu_{ij}, \theta)$
 
-$\log \mu_{ka} =$ [$\log N_{ka}$]{.hm-new} $+\ \alpha_a$
+$\log \mu_{ij} =$ [$\log \text{Einwohner}_{ij}$]{.hm-new} $+\ \beta_{0j}$
 :::
 
 ::: {.modellierung-quelle}
@@ -57,9 +57,9 @@ Inzidenz hier kumuliert über die Welle (Einführung: je Woche). Dispersion: get
 ```
 :::
 ::: {.hm-text}
-[③ Kreistyp × Altersgruppe]{.hm-tag}
+[③ Kreistyp-Effekt $\beta_{1j}$ je Altersgruppe]{.hm-tag}
 
-21 Koeffizienten $\beta_{a,T(k)}$ je Welle
+**IRR** $= \exp(\beta_{1j})$: Inzidenz im Kreistyp ÷ Inzidenz in der Großstadt, gleiche Altersgruppe
 
 - 0–5: **0,90** → 10 % unter der Großstadt
 - 80+: **1,15** → 15 % darüber
@@ -77,13 +77,13 @@ Inzidenz hier kumuliert über die Welle (Einführung: je Woche). Dispersion: get
 ::::
 
 ::: {.hm-strip}
-$Y_{ka} \sim \text{NB2}(\mu_{ka}, \theta)$
+$\text{Fälle}_{ij} \sim \text{NB2}(\mu_{ij}, \theta)$
 
-$\log \mu_{ka} = \log N_{ka} + \alpha_a$ $+$ [$\beta_{a,T(k)}$]{.hm-new} $+$ [$\gamma_{a,B(k)} + \delta_a^{\mathsf{T}} x_k$]{.hm-new}
+$\log \mu_{ij} = \log \text{Einwohner}_{ij} + \beta_{0j}$ $+$ [$\beta_{1j}\, \text{Kreistyp}_i$]{.hm-new} $+$ [$\beta_{2j}\, \text{Bundesland}_i + \beta_{3j}\, \text{Struktur}_i$]{.hm-new}
 :::
 
 ::: {.modellierung-quelle}
-IRR = Kreistyp ÷ Großstadt, also der Kehrwert der Einführung. \* 95-%-Intervall ohne 1. ④ Lehrbeispiel: einfaches NB-Modell, W5, 18–39 Jahre, T4 gegenüber T1.
+IRR = Inzidenzratenverhältnis, Kreistyp ÷ Großstadt (Kehrwert der Einführung). Kreistyp und Bundesland als Dummys: $\beta_{1j}$ = je ein Wert für T2, T3, T4, also 3 × 7 = 21 je Welle. \* 95-%-Intervall ohne 1. ④ Lehrbeispiel: einfaches NB-Modell, W5, 18–39 Jahre, T4 gegenüber T1.
 :::
 
 ## Kreis-Faktor und eigene Dispersion machen die Unsicherheit verlässlich {#modell-aufbau-3 .modellierung-slide .hm-slide background-color="#FAFCFC"}
@@ -95,15 +95,15 @@ IRR = Kreistyp ÷ Großstadt, also der Kehrwert der Einführung. \* 95-%-Interva
 :::: {.hm-two .hm-wide-left}
 ::: {}
 ```{=html}
-<div class="hm-svg"><svg viewBox="0 0 880 340" role="img" aria-label="Ein Kreis-Faktor wirkt mit altersspezifischer Ladung auf alle sieben Altersgruppen eines Kreises"><line x1="450" y1="92" x2="66" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="190" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="314" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="438" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="562" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="686" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="810" y2="236" stroke="#276a53" stroke-width="2.2"/><rect x="200" y="10" width="500" height="82" rx="12" fill="#e3f1ec" stroke="#276a53" stroke-width="2.4"/><text x="450" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#276a53">Kreis-Faktor u_k ~ N(0, 1)</text><text x="450" y="76" text-anchor="middle" font-size="20" fill="#276a53">Kreis insgesamt über / unter dem Erwarteten</text><rect x="130" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="174" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="219" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="263" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="308" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="352" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="397" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="441" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,08</text><rect x="487" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="531" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,10</text><rect x="576" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="620" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,11</text><rect x="665" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="709" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="12" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="66" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">0–5</text><text x="66" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="136" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="190" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">6–17</text><text x="190" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="260" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="314" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">18–39</text><text x="314" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="384" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="438" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">40–59</text><text x="438" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="508" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="562" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">60–69</text><text x="562" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="632" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="686" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">70–79</text><text x="686" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text><rect x="756" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="810" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">80+</text><text x="810" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis k</text></svg></div>
+<div class="hm-svg"><svg viewBox="0 0 880 340" role="img" aria-label="Ein Kreis-Faktor wirkt mit altersspezifischer Ladung auf alle sieben Altersgruppen eines Kreises"><line x1="450" y1="92" x2="66" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="190" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="314" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="438" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="562" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="686" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="810" y2="236" stroke="#276a53" stroke-width="2.2"/><rect x="200" y="10" width="500" height="82" rx="12" fill="#e3f1ec" stroke="#276a53" stroke-width="2.4"/><text x="450" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#276a53">Kreis-Faktor γ<tspan baseline-shift="sub" font-size="20">i</tspan> ~ N(0, 1)</text><text x="450" y="76" text-anchor="middle" font-size="20" fill="#276a53">Kreis insgesamt über / unter dem Erwarteten</text><rect x="130" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="174" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="219" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="263" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="308" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="352" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="397" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="441" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,08</text><rect x="487" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="531" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,10</text><rect x="576" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="620" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,11</text><rect x="665" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="709" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="12" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="66" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">0–5</text><text x="66" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="136" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="190" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">6–17</text><text x="190" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="260" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="314" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">18–39</text><text x="314" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="384" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="438" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">40–59</text><text x="438" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="508" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="562" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">60–69</text><text x="562" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="632" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="686" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">70–79</text><text x="686" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="756" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="810" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">80+</text><text x="810" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text></svg></div>
 ```
 :::
 ::: {.hm-text}
-[⑤ Kreis-Faktor $\lambda_a u_k$]{.hm-tag}
+[⑤ Kreis-Faktor $\lambda_j\, \gamma_i$ (Random Effect)]{.hm-tag}
 
-Die 7 Zeilen eines Kreises hängen zusammen. Erst der gemeinsame Faktor erlaubt einen **gemeinsamen Test** über die Altersgruppen.
+Die 7 Altersgruppen eines Kreises hängen zusammen: ein Random Intercept $\gamma_i$ je Kreis, in Altersgruppe $j$ mit Gewicht $\lambda_j$. Erst das erlaubt einen **gemeinsamen Test** über die Altersgruppen.
 
-[⑥ Eigene Dispersion $\theta_a$]{.hm-tag}
+[⑥ Eigene Dispersion $\theta_j$]{.hm-tag}
 
 Pearson-Dispersion mit gemeinsamem $\theta$ → A1:
 
@@ -113,7 +113,7 @@ Pearson-Dispersion mit gemeinsamem $\theta$ → A1:
 ::::
 
 ::: {.hm-strip .hm-final}
-$Y_{ka} \mid u_k \sim \text{NB2}(\mu_{ka},$ [$\theta_a$]{.hm-new}$)$
+$\text{Fälle}_{ij} \mid \gamma_i \sim \text{NB2}(\mu_{ij},$ [$\theta_j$]{.hm-new}$),$ [$\gamma_i \sim \mathcal{N}(0, 1)$]{.hm-new}
 
-$\log \mu_{ka} = \log N_{ka} + \alpha_a + \beta_{a,T(k)} + \gamma_{a,B(k)} + \delta_a^{\mathsf{T}} x_k$ $+$ [$\lambda_a u_k$]{.hm-new}
+$\log \mu_{ij} = \log \text{Einwohner}_{ij} + \beta_{0j} + \beta_{1j}\, \text{Kreistyp}_i + \beta_{2j}\, \text{Bundesland}_i + \beta_{3j}\, \text{Struktur}_i$ $+$ [$\lambda_j\, \gamma_i$]{.hm-new}
 :::

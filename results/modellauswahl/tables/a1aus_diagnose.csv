@@ -1,0 +1,6 @@
+variante,rc_ausserhalb,rc_benachbart_ausserhalb,disp_oberhalb,disp_unterhalb,rc_von,rc_benachbart_von,disp_von
+alle,123,39,29,0,168,48,56
+kern,125,39,29,0,168,48,56
+voll,126,39,30,0,168,48,56
+zufall_alle (Median),126,39,30,0,168,48,56
+zufall_kern (Median),126,39,30,0,168,48,56

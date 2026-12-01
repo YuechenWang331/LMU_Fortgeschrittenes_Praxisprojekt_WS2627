@@ -1,26 +1,26 @@
 ## Modell A1 erklärt die Fälle je Kreis und Altersgruppe – ein Modell je Welle {#modell-variablen .modellierung-slide .hm-slide background-color="#FAFCFC"}
 
 ::: {.hm-strip .hm-overview}
-$Y_{ka} \mid u_k \sim \text{NB2}(\mu_{ka}, \theta_a)$
+$\text{Fälle}_{ij} \mid \gamma_i \sim \text{NB2}(\mu_{ij}, \theta_j), \quad \gamma_i \sim \mathcal{N}(0, 1)$
 
-$\log \mu_{ka} =$ [$\log N_{ka}$]{.hm-c-offset} $+\ \alpha_a\ +$ [$\beta_{a,T(k)}$]{.hm-c-kt} $+\ \gamma_{a,B(k)} + \delta_a^{\mathsf{T}} x_k\ +$ [$\lambda_a u_k$]{.hm-c-kreis}
+$\log \mu_{ij} =$ [$\log \text{Einwohner}_{ij}$]{.hm-c-offset} $+\ \beta_{0j}\ +$ [$\beta_{1j}\, \text{Kreistyp}_i$]{.hm-c-kt} $+\ \beta_{2j}\, \text{Bundesland}_i + \beta_{3j}\, \text{Struktur}_i\ +$ [$\lambda_j\, \gamma_i$]{.hm-c-kreis}
 
-[NB2-GLMM · je Welle W1–W8 ein Modell · 400 Kreise × 7 Altersgruppen = 2.800 Beobachtungen]{.hm-info}
+[$i$ = Kreis (400) · $j$ = Altersgruppe (7) · 2.800 Beobachtungen · NB2-GLMM, ein Modell je Welle W1–W8]{.hm-info}
 :::
 
 ::: {.hm-variablen}
-| | Variable | Werte | Rolle im Modell | Schritt |
+| Im Modell | Bedeutung | Werte | Rolle | Schritt |
 |:--------|:-----------------------|:--------------------------------------------|:------------------|:------:|
-| $Y_{ka}$ | Gemeldete Fälle | je Kreis $k$ und Altersgruppe $a$ in der Welle | Zielgröße | ② |
-| $N_{ka}$ | Bevölkerung | mittlere RKI-Wochenbevölkerung der Welle | [Offset]{.hm-c-offset} | ① |
-| $a$ | Altersgruppe | 0–5 · 6–17 · 18–39 · 40–59 · 60–69 · 70–79 · 80+ | [Hauptinteresse]{.hm-c-kt} | ③ |
-| $T(k)$ | Kreistyp (BBSR 2020) | T1 Großstadt (Referenz) · T2 · T3 · T4 | [Hauptinteresse]{.hm-c-kt} | ③ |
-| $B(k)$ | Bundesland | 16 Länder | Kontrolle | ④ |
-| $x_k$ | Strukturmerkmale | SGB-II · Anteil 65+ · Tourismus (z-standardisiert) | Kontrolle | ④ |
-| $u_k$ | Kreis-Faktor | unbeobachtet, $\mathcal{N}(0,1)$ | [Zufallseffekt]{.hm-c-kreis} | ⑤ |
-| $\theta_a$ | Dispersion | ein Wert je Altersgruppe | Streuung | ⑥ |
+| $\text{Fälle}_{ij}$ | Gemeldete Fälle | je Kreis $i$ und Altersgruppe $j$ in der Welle | Zielgröße | ② |
+| $\log \text{Einwohner}_{ij}$ | Bevölkerung | mittlere RKI-Wochenbevölkerung der Welle | [Offset]{.hm-c-offset} | ① |
+| $\beta_{0j}$ | Grundniveau | $j$: 0–5 · 6–17 · 18–39 · 40–59 · 60–69 · 70–79 · 80+ | Achsenabschnitt | ① |
+| $\beta_{1j}\, \text{Kreistyp}_i$ | Kreistyp (BBSR 2020) | T1 Großstadt (Referenz) · T2 · T3 · T4 | [Hauptinteresse]{.hm-c-kt} | ③ |
+| $\beta_{2j}\, \text{Bundesland}_i$ | Bundesland | 16 Länder | Kontrolle | ④ |
+| $\beta_{3j}\, \text{Struktur}_i$ | Strukturmerkmale | SGB-II · Anteil 65+ · Tourismus (z-standardisiert) | Kontrolle | ④ |
+| $\lambda_j\, \gamma_i$ | Kreis-Faktor | $\gamma_i$ je Kreis, Gewicht $\lambda_j$ je Altersgruppe | [Random Effect]{.hm-c-kreis} | ⑤ |
+| $\theta_j$ | Dispersion | ein Wert je Altersgruppe | Streuung | ⑥ |
 :::
 
 ::: {.modellierung-kernaussage}
-**Im Zentrum steht Kreistyp × Altersgruppe. Alle anderen Größen sorgen für einen fairen Vergleich.**
+**Im Zentrum steht $\beta_{1j}$, der Kreistyp-Effekt je Altersgruppe. Alle anderen Größen sorgen für einen fairen Vergleich.**
 :::

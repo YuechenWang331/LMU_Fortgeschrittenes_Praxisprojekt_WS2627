@@ -1,56 +1,34 @@
-## Die Kovariatenwahl beeinflusst die geschätzten Kreistyp-Effekte {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
+## Die Kovariatenwahl verschiebt das Niveau der Kreistyp-Effekte, kaum das Altersmuster {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
 
-### Bisherige Kovariaten in A1 (vorläufig)
-
-:::: {.modellierung-kennzahlen}
-::: {.modellierung-kennzahl}
-[SGB-II]{.modellierung-kennzahl-wert}
-Soziale Lage
-[Empfänger je 1.000 Einwohner]{.kovariaten-kontext}
-:::
-::: {.modellierung-kennzahl}
-[Anteil 65+]{.modellierung-kennzahl-wert}
-Altersstruktur
-[Bevölkerungsanteil]{.kovariaten-kontext}
-:::
-::: {.modellierung-kennzahl}
-[Tourismus]{.modellierung-kennzahl-wert}
-Tourismusintensität
-[log(Übernachtungen je Einwohner)]{.kovariaten-kontext}
-:::
-::::
-
-::: {.kovariaten-standardisierung}
-Alle drei Kovariaten sind z-standardisiert.
-:::
-
-### Vergleich alternativer Kovariatensätze (m1)
+### A1 mit sieben Kovariatensätzen geschätzt
 
 :::: {.kovariaten-vergleich}
 ::: {.kovariaten-tabelle}
-| Satz | Zusätzliche Kovariaten | Δ Test-Log-Lik. | r (log-IRR) |
-|----------|------------------------------------|-----------------------:|-----------------:|
-| S0 | Keine | −0,015 | [0,49]{.kovariaten-niedrig} |
-| [S1]{.kovariaten-referenz} | Bisherige 3 | 0,000 | 1,00 |
-| S2 | 6 Hauptkomponenten | +0,005 | 0,89 |
-| S3 | Alle 26 Merkmale | +0,007 | [0,68]{.kovariaten-niedrig} |
+| Satz | Kovariaten (z-standardisiert) | r log-IRR | r Altersmuster | Haupttest signifikant |
+|------|--------------------------------------|-----------:|-----------:|----------------:|
+| K0 | Keine | [0,57]{.kovariaten-niedrig} | [0,73]{.kovariaten-niedrig} | W2–W8 |
+| [K1]{.kovariaten-referenz} | SGB-II · Anteil 65+ · Tourismus (bisher) | 1,00 | 1,00 | W2–W6, W8 |
+| K2 | SGB-II · Anteil 65+ | 0,99 | > 0,99 | W2–W6, W8 |
+| K3 | PC1 + PC2 (soziale Lage, Altersstruktur) | 0,88 | 0,93 | W2–W8 |
+| K4 | 6 Hauptkomponenten | 0,89 | 0,91 | W2–W6 |
+| K5 | Alle 26 Merkmale | [0,63]{.kovariaten-niedrig} | [0,70]{.kovariaten-niedrig} | [W3, W6]{.kovariaten-niedrig} |
 :::
 
 ::: {.kovariaten-einordnung}
-**Vorhersagegüte**
-Nur geringe mittlere Verbesserung durch zusätzliche Kovariaten.
+**Robust**
+Mit K1–K3 bleibt der Haupttest in [W2–W6]{style="white-space: nowrap"} signifikant, das Altersmuster fast gleich.
 
-**Effektschätzung**
-Kreistyp-Effekte reagieren empfindlich auf die Kovariatenwahl.
+**Empfindlich**
+Das Niveau des Stadt–Land-Unterschieds, z. B. T4 in W1: 0,78 (K1) und 0,90 (K3).
 :::
 ::::
 
 ::: {.kovariaten-cv}
-Explorative 10-fache Kreuzvalidierung über Kreise · Referenz S1 · Korrelation über 168 Kreistyp-Koeffizienten.
+Referenz K1 = bisheriges A1 · r über 168 Kreistyp-Koeffizienten · Altersmuster = Abweichung jeder Altersgruppe vom Mittel über die Altersgruppen · Haupttest: Holm < 0,05 über 8 Wellen je Satz.
 
-Δ Test-Log-Likelihood bezeichnet die mittlere Differenz der Test-Log-Likelihood je Kreis gegenüber S1.
+K4 und K5 enthalten mögliche Mediatoren (Pendler, Zentralität). Tourismus 2020 ergänzt: Koeffizienten ändern sich um höchstens 0,0007.
 :::
 
 ::: {.modellierung-kernaussage}
-**Die Kovariatenwahl sollte inhaltlich begründet und nicht allein anhand der Vorhersagegüte getroffen werden.**
+**Die Kernaussage hält mit den Confounder-Sätzen K1–K3. Das Niveau berichten wir mit dem Kovariatensatz, die Auswahl begründen wir über einen DAG.**
 :::
