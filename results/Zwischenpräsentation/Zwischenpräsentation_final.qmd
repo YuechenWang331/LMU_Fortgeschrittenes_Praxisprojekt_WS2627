@@ -1,0 +1,68 @@
+---
+pagetitle: "Zwischenpräsentation"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.08
+    controls: false
+    progress: false
+    menu: false
+    transition: none
+    background-transition: none
+    html-math-method: mathml
+    css: modellierung.css
+    embed-resources: true
+---
+## Zusammenhang zwischen Strukturmerkmalen und Inzidenzverläufen in den Altersgruppen {style="text-align: center;font-size:60px;"}
+
+#### Fortgeschrittenes Praxisprojekt WS 26/27
+
+#### Hilal Sentürk, Qiang Qin, Yuechen Wang, Yu-Ling Wang, David Akrapovic
+
+#### Projektpartner: Dr, André Klima
+
+## zentrale Fragestellung {style="text-align: center;font-size:90px;"}
+
+#### Wie hängen regionale Strukturmerkmale mit den zeitlichen Verläufen der gemeldeten COVID-19 Inzidenz in den Jahren 2020-2023 zusammen und unterscheiden sich diese Zusammenhänge zwischen den Altersgruppen? {style="text-align: center;font-size:80px;"}
+
+## Entwicklung der Fallzahlen in allen Altersgruppen
+
+![](..\Altsgruppen_ZeitlicheEntwicklung\02_facets_7_groups.png){width="80%" fig-align="center"}
+
+## Darstellung Kreistypen
+
+![](Einführung\abbildungen\E01_karte_kreistyp.png){width="80%" fig-align="center"}
+
+## Inzidenz Kreistypen
+
+![](Einführung\abbildungen\E03_inzidenz_kreistyp.png){width="80%" fig-align="center"}
+
+## Aufteilung in Wellen
+
+![](..\modellauswahl\figures\fig08_rki_phasen.png){width="80%" fig-align="center"} 
+
+## Altersprofil in verschiedenen Wellen
+
+![](..\modellauswahl\figures\fig04_altersprofil_je_welle.png){width="80%" fig-align="center"}
+
+## Heatmap zum Vergleich der Wellen mit dem Alter
+
+![](Einführung\abbildungen\E10_Heatmap_welle_alter.png){width="80%" fig-align="center"}
+
+
+{{< include Modellierung/01_Variablen.qmd >}}
+
+{{< include Modellierung/02_Modellaufbau.qmd >}}
+
+{{< include Modellierung/03_Ergebnisse.qmd >}}
+
+
+## Backup {.modellierung-slide .hm-backup-trenner background-color="#FAFCFC"}
+
+{{< include Modellierung/B1_Alle_Kreistypen.qmd >}}
+
+{{< include Modellierung/B2_Modelldiagnostik.qmd >}}
+
+{{< include Modellierung/B3_Kovariaten.qmd >}}
