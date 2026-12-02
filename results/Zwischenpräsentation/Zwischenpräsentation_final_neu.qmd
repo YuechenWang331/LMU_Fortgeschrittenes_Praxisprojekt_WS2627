@@ -8,26 +8,37 @@ format:
     margin: 0.08
     controls: false
     progress: false
+    slide-number: c
     menu: false
     transition: none
     background-transition: none
     html-math-method: mathml
-    css: modellierung.css
-    resource-path: [".", Modellierung]
+    css: [modellierung.css, Modell_A1/modell_a1.css]
+    resource-path: ["."]
     embed-resources: true
 ---
 
-## Zusammenhang zwischen Strukturmerkmalen und Inzidenzverläufen in den Altersgruppen {style="text-align: center;font-size:60px;"}
+## {.title-slide-custom}
 
-#### Fortgeschrittenes Praxisprojekt WS 26/27
+```{=html}
+<div style="display:flex;flex-direction:column;justify-content:center;min-height:740px;padding:0 40px;">
+  <div style="font-size:26px;letter-spacing:3px;text-transform:uppercase;color:#50626B;margin-bottom:24px;">Zwischenpräsentation</div>
+  <div style="font-size:62px;font-weight:700;line-height:1.2;color:#1F2D33;max-width:1300px;">Zusammenhang zwischen Strukturmerkmalen und Inzidenzverläufen in den Altersgruppen</div>
+  <div style="width:140px;height:6px;background:#A63D22;margin:44px 0 40px;"></div>
+  <div style="font-size:32px;color:#1F2D33;margin-bottom:14px;">Hilal Sentürk · Qiang Qin · Yuechen Wang · Yu-Ling Wang · David Akrapovic</div>
+  <div style="font-size:28px;color:#50626B;">Fortgeschrittenes Praxisprojekt WS 26/27 &nbsp;|&nbsp; Projektpartner: Dr. André Klima &nbsp;|&nbsp; Betreuer: Finn Schmidt</div>
+</div>
+```
 
-#### Hilal Sentürk, Qiang Qin, Yuechen Wang, Yu-Ling Wang, David Akrapovic
+## Zentrale Fragestellung
 
-#### Projektpartner: Dr, André Klima
-
-## zentrale Fragestellung {style="text-align: center;font-size:90px;"}
-
-#### Wie hängen regionale Strukturmerkmale mit den zeitlichen Verläufen der gemeldeten COVID-19 Inzidenz in den Jahren 2020-2023 zusammen und unterscheiden sich diese Zusammenhänge zwischen den Altersgruppen? {style="text-align: center;font-size:80px;"}
+```{=html}
+<div style="display:flex;align-items:center;justify-content:center;min-height:680px;">
+  <div style="border-left:10px solid #A63D22;background:#F3F6F7;padding:56px 64px;max-width:1300px;font-size:46px;line-height:1.45;color:#1F2D33;">
+    Wie hängen <b>regionale Strukturmerkmale</b> mit den <b>zeitlichen Verläufen</b> der gemeldeten COVID-19-Inzidenz in den Jahren 2020–2023 zusammen, und unterscheiden sich diese Zusammenhänge zwischen den <b>Altersgruppen</b>?
+  </div>
+</div>
+```
 
 ## Aufteilung in Wellen
 
@@ -69,16 +80,4 @@ Tatsächlich liegen Großstädte 7 % niedriger – altersstandardisiert sogar 12
 
 {{< include Variablenauswahl/variablenauswahl.qmd >}}
 
-{{< include Modellierung/01_Variablen.qmd >}}
-
-{{< include Modellierung/02_Modellaufbau.qmd >}}
-
-{{< include Modellierung/03_Ergebnisse.qmd >}}
-
-## Backup {.modellierung-slide .hm-backup-trenner background-color="#FAFCFC"}
-
-{{< include Modellierung/B1_Alle_Kreistypen.qmd >}}
-
-{{< include Modellierung/B2_Modelldiagnostik.qmd >}}
-
-{{< include Modellierung/B3_Kovariaten.qmd >}}
+{{< include Modell_A1/modell_a1.qmd >}}
