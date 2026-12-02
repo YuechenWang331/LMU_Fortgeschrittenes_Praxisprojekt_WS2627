@@ -40,6 +40,9 @@ format:
 
 ![](Einführung/abbildungen/E03_inzidenz_kreistyp.png){width="80%" fig-align="center"}
 
+## Inzidenz Raumtypen
+![](locationtype-age.png)
+
 ## Aufteilung in Wellen
 
 ![](../modellauswahl/figures/fig08_rki_phasen.png){width="80%" fig-align="center"}
