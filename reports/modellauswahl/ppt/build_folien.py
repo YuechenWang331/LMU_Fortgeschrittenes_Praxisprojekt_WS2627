@@ -2,7 +2,7 @@
 """Erzeugt A1_Modellfolien.html (Modellteil der Zwischenpräsentation).
 
 Alle Zahlen kommen aus results/modellauswahl/tables/ (main_kt_coef.csv, main_tests.csv,
-main_dispersion.csv, urban_kreistyp_wave_age.csv, poisson_nb2_m1_*.csv, a1_ohne_strukturmerkmale_*.csv).
+main_dispersion.csv, urban_kreistyp_wave_age.csv, poisson_nb2_m1_*.csv, a1_ohne_strukturmerkmale_*.csv, a1_aufbau_nur_kreistyp_kt_coef.csv).
 Aufruf (aus dem Repo-Wurzelordner):  python3 reports/modellauswahl/ppt/build_folien.py
 Die Folien nutzen nur Text/SVG, keine externen Dateien.
 """
@@ -42,7 +42,8 @@ a1_w5 = {a: kt[("W5", a, "T4")] for a in AGES}
 cum_t1_w5 = {a: urb[("1", "W5", a)] for a in AGES}
 theta_w5 = {a: float(disp[("W5", a)]["theta"]) for a in AGES}
 sigma = {w: float(disp[(w, "0-5")]["sd_kreis"]) for w in WAVES}
-oc = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_ohne_strukturmerkmale_kt_coef.csv")}
+oc = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_ohne_strukturmerkmale_kt_coef.csv")}   # + Bundesland
+ok = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_aufbau_nur_kreistyp_kt_coef.csv")}      # nur Kreistyp
 ot = {r["wave"]: r for r in rd("a1_ohne_strukturmerkmale_tests.csv")}
 vg = rd("a1_ohne_strukturmerkmale_vergleich.csv")
 _x = [float(r["est"]) for r in vg]; _y = [float(r["est_a1"]) for r in vg]
@@ -53,8 +54,8 @@ sig_a1 = sum(r["sig_a1"] == "TRUE" for r in vg)
 pois_med, nb2_med = float(dsum["Poisson"]["median"]), float(dsum["NB2"]["median"])
 
 # ------------------------------------------------------------------ Bausteine
-STEPS = ["Offset", "NB2", "Kreistyp × Alter", "Adjustierung", "Kreis-Intercept", "θ je Altersgruppe"]
-NUM = "①②③④⑤⑥"
+STEPS = ["Offset", "NB2", "Altersgruppe", "Kreistyp × Alter", "Bundesland", "Strukturmerkmale", "Kreis-Intercept", "θ je Altersgruppe"]
+NUM = "①②③④⑤⑥⑦⑧"
 
 
 def stepbar(on):
@@ -80,32 +81,32 @@ def bar(label, pct, val, color):
             f"<b>{val}</b></div>")
 
 
-def dotchart(show_a1):
-    """Punktdiagramm T4 ÷ T1 je Altersgruppe, Welle 5 (roh: hohl, A1: gefüllt mit 95-%-KI)."""
+def dotchart(cur, prev=None):
+    """Punktdiagramm T4 ÷ T1 je Altersgruppe, W5. cur: gefüllt mit 95-%-KI; prev (optional): hohl, vorheriges Modell."""
     W, H, L, R, T, B = 660, 350, 80, 24, 22, 52
-    x0, x1 = 0.75, 1.35
+    x0, x1 = 0.8, 1.3
     X = lambda v: L + (v - x0) / (x1 - x0) * (W - L - R)
     rowh = (H - T - B) / len(AGES)
     s = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="T4 gegenüber Großstadt je Altersgruppe in W5">']
     for v in (0.8, 0.9, 1.0, 1.1, 1.2, 1.3):
         s.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="{"#18323c" if v==1.0 else "#dce5e7"}" '
-                 f'stroke-width="{2 if v==1.0 else 1}"{"" if v==1.0 else ""}/>')
+                 f'stroke-width="{2 if v==1.0 else 1}"/>')
         s.append(f'<text x="{X(v):.1f}" y="{H-B+20}" text-anchor="middle" font-size="17" fill="#52717a">{de(v,1)}</text>')
     s.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-8}" text-anchor="middle" font-size="17" fill="#52717a">T4 (dünn besiedelt) ÷ T1 (Großstadt)</text>')
-    s.append(f'<text x="{X(0.775):.0f}" y="{T-6}" font-size="16" fill="{ORANGE}">← Großstadt höher</text>')
-    s.append(f'<text x="{X(1.335):.0f}" y="{T-6}" text-anchor="end" font-size="16" fill="{BLUE}">Land höher →</text>')
+    s.append(f'<text x="{X(0.81):.0f}" y="{T-6}" font-size="16" fill="{ORANGE}">← Großstadt höher</text>')
+    s.append(f'<text x="{X(1.29):.0f}" y="{T-6}" text-anchor="end" font-size="16" fill="{BLUE}">Land höher →</text>')
     for k, a in enumerate(AGES):
         y = T + rowh * (k + 0.5)
         s.append(f'<text x="{L-12}" y="{y+5:.0f}" text-anchor="end" font-size="19" font-weight="700">{AGE_LBL[a]}</text>')
-        c = crude_w5[a]
-        s.append(f'<circle cx="{X(c):.1f}" cy="{y:.1f}" r="8" fill="#fff" stroke="#7f98a0" stroke-width="2.5"/>')
-        if show_a1:
-            r = a1_w5[a]
-            irr, lo, hi = float(r["irr"]), float(r["lo"]), float(r["hi"])
-            col = BLUE if irr >= 1 else ORANGE
-            s.append(f'<line x1="{X(lo):.1f}" x2="{X(hi):.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="3"/>')
+        r = cur[a]
+        irr, lo, hi = float(r["irr"]), float(r["lo"]), float(r["hi"])
+        col = BLUE if irr >= 1 else ORANGE
+        if prev:
+            c = float(prev[a]["irr"])
             s.append(f'<line x1="{X(c):.1f}" x2="{X(irr)-8*(1 if irr>c else -1):.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="#9fb3ba" stroke-width="1.5" stroke-dasharray="4 3"/>')
-            s.append(f'<circle cx="{X(irr):.1f}" cy="{y:.1f}" r="8" fill="{col}"/>')
+            s.append(f'<circle cx="{X(c):.1f}" cy="{y:.1f}" r="8" fill="#fff" stroke="#7f98a0" stroke-width="2.5"/>')
+        s.append(f'<line x1="{X(lo):.1f}" x2="{X(hi):.1f}" y1="{y:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="3"/>')
+        s.append(f'<circle cx="{X(irr):.1f}" cy="{y:.1f}" r="8" fill="{col}"/>')
     s.append("</svg>")
     return "".join(s)
 
@@ -189,19 +190,21 @@ S.append(slide(
     "Modell A1 · Überblick",
     "Vom Beschreiben zum Modell: drei Fragen, ein Modell je Welle",
     f"""<div class="cards">
-<article><small>Frage 1</small><strong>Gleiches Bundesland, ähnliche Struktur?</strong><p>→ Adjustierung</p></article>
+<article><small>Frage 1</small><strong>Gleiches Bundesland, ähnliche Struktur?</strong><p>→ Bundesland, Strukturmerkmale</p></article>
 <article><small>Frage 2</small><strong>Derselbe Stadt–Land-Unterschied in jeder Altersgruppe?</strong><p>→ Kreistyp × Altersgruppe, Haupttest</p></article>
 <article><small>Frage 3</small><strong>Ändert sich das über die Wellen?</strong><p>→ ein Modell je Welle W1–W8</p></article>
 </div>
 <p class="data"><b>Daten je Welle:</b> 400 Kreise × 7 Altersgruppen = <b>2.800 Beobachtungen</b> · Zielgröße: gemeldete Fälle · Einflussgröße: Kreistyp (Referenz Großstadt)</p>
-<h3>Das Modell wächst in sechs Schritten, jeder löst ein Problem des vorigen</h3>
+<h3>Das Modell wächst in acht Schritten, jeder fügt eine Variable oder Eigenschaft hinzu</h3>
 <div class="ladder">
 <div><b>①</b><span>Offset</span><small>Fallzahl → Inzidenz</small></div>
 <div><b>②</b><span>NB2</span><small>Streuung größer als bei Poisson</small></div>
-<div><b>③</b><span>Kreistyp × Alter</span><small>Effekt je Altersgruppe</small></div>
-<div><b>④</b><span>Adjustierung</span><small>Bundesland, Struktur</small></div>
-<div><b>⑤</b><span>Kreis-Intercept</span><small>Altersgruppen eines Kreises hängen zusammen</small></div>
-<div><b>⑥</b><span>θ je Altersgruppe</span><small>Streuung je Alter verschieden</small></div>
+<div><b>③</b><span>Altersgruppe</span><small>eigenes Niveau je Altersgruppe</small></div>
+<div><b>④</b><span>Kreistyp × Alter</span><small>Stadt–Land-Effekt je Altersgruppe</small></div>
+<div><b>⑤</b><span>Bundesland</span><small>Vergleich im selben Land</small></div>
+<div><b>⑥</b><span>Strukturmerkmale</span><small>ähnliche soziale Lage, Alter, Tourismus</small></div>
+<div><b>⑦</b><span>Kreis-Intercept</span><small>Altersgruppen eines Kreises hängen zusammen</small></div>
+<div><b>⑧</b><span>θ je Altersgruppe</span><small>Streuung je Alter verschieden</small></div>
 </div>""",
     "Fälle: RKI, 2020–2023; Kreistyp: BBSR 2020; Wellen W1–W8 nach RKI (98 % der Fälle)."))
 
@@ -246,62 +249,104 @@ S.append(slide(
 <p class="legend">Relative Streuung der Fallzahl, 0–5 Jahre, W5</p></div></div>""",
     "Dieselben 56 Modelle (8 Wellen × 7 Altersgruppen), nur die Verteilung getauscht; Poisson liegt in allen 56 über 2."))
 
-# 4 Kreistyp × Alter
-rng = f"{de(min(crude_w5.values()))}–{de(max(crude_w5.values()))}"
+# 4 ③ Altersgruppe
+bars4 = "".join(bar(AGE_LBL[a], cum_t1_w5[a] / max(cum_t1_w5.values()) * 100,
+                    f"{cum_t1_w5[a]:,.0f}".replace(",", "."), BLUE) for a in AGES)
 S.append(slide(
     "Modell A1 · Schritt ③",
-    "Jede Altersgruppe bekommt ihr eigenes Niveau und ihren eigenen Kreistyp-Effekt",
+    "Altersgruppe: Jede Gruppe bekommt ihr eigenes Grundniveau",
     stepbar({2}) + f"""<div class="two">
 <div>
-<div class="formula">log μ<sub>ka</sub> = log(Bev<sub>ka</sub>) + <b>β<sub>0a</sub></b> + <b>β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub></b></div>
+<div class="formula">log μ<sub>ka</sub> = log(Bev<sub>ka</sub>) + <b>β<sub>0a</sub></b></div>
 <ul>
-<li><b>β<sub>0a</sub></b>: Grundniveau je Altersgruppe. Die Altersgruppen unterscheiden sich stark, Vergleiche laufen nur <b>innerhalb</b> einer Altersgruppe.</li>
-<li><b>β<sub>1a</sub></b>: Effekt von T2, T3, T4 gegenüber der Großstadt, <b>je Altersgruppe</b>: 3 × 7 = 21 Koeffizienten.</li>
-<li>Roh liegt das Land in jeder Altersgruppe höher ({rng}), aber nicht gleich hoch. Ein gemeinsamer Faktor für alle Altersgruppen wäre eine starke Annahme.</li>
+<li><b>β<sub>0a</sub></b> ist das Grundniveau der Referenz (Großstadt) in Altersgruppe a. exp(β<sub>0a</sub>) ist die Inzidenz dieser Altersgruppe.</li>
+<li>Die Altersgruppen liegen weit auseinander: Die 6–17-Jährigen haben in W5 gut doppelt so viele Fälle je 100.000 wie die 0–5-Jährigen.</li>
+<li>Kreise haben unterschiedliche Altersstrukturen. β<sub>0a</sub> sorgt dafür, dass wir nur gleiche Altersgruppen vergleichen.</li>
 </ul>
-<p class="take">Haupttest: Sind alle sieben β<sub>1a</sub> gleich?</p>
+<p class="take">Alle weiteren Vergleiche laufen innerhalb einer Altersgruppe.</p>
 </div>
-<div>{dotchart(False)}<p class="legend">W5, roh: Inzidenzverhältnis T4 ÷ T1 je Altersgruppe</p></div></div>""",
-    "Roh = kumulative Inzidenz der Welle, Kreistyp 4 ÷ Kreistyp 1 (urban_kreistyp_wave_age.csv). Richtung Land ÷ Großstadt, Kehrwert der Einführung."))
+<div>
+<h3>Fälle je 100.000 in W5, Großstädte</h3>
+{bars4}
+</div></div>""",
+    "Kumulative Inzidenz der Welle, Kreistyp 1 (Großstadt), roh (urban_kreistyp_wave_age.csv)."))
 
-# 5 Adjustierung
+# 5 ④ Kreistyp × Altersgruppe
+k4 = {a: ok[("W5", a, "T4")] for a in AGES}
+k4v = [float(k4[a]["irr"]) for a in AGES]
 S.append(slide(
     "Modell A1 · Schritt ④",
-    "Adjustierung: Vergleich im selben Bundesland und bei ähnlicher Struktur",
+    "Kreistyp × Altersgruppe: Jede Altersgruppe bekommt ihren eigenen Stadt–Land-Effekt",
     stepbar({3}) + f"""<div class="two">
 <div>
-<div class="formula">… + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub> + <b>β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>k</sub> + β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>k</sub></b></div>
+<div class="formula">log μ<sub>ka</sub> = log(Bev<sub>ka</sub>) + β<sub>0a</sub> + <b>β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub></b></div>
 <ul>
-<li>Bundesland (15 Dummys) und drei Strukturmerkmale, jeweils je Altersgruppe: <b>SGB-II-Quote</b> = Bürgergeld-Empfänger je 1.000 Einwohner (soziale Lage), Anteil 65+, Tourismus. Mittel 2020–2023, z-standardisiert.</li>
-<li>Nötig: 48 % der östlichen, aber nur 20 % der westlichen Kreise sind dünn besiedelt, und Ost und West hatten andere Inzidenzen.</li>
-<li><b>0–5 Jahre: {de(crude_w5["0-5"])} → {de(float(a1_w5["0-5"]["irr"]))}</b>, die Richtung kehrt sich um.<br><b>80+: {de(crude_w5["80+"])} → {de(float(a1_w5["80+"]["irr"]))}</b>, kaum verändert.</li>
+<li><b>β<sub>1a</sub></b>: Effekt von T2, T3 und T4 gegenüber der Großstadt, <b>eigene Werte je Altersgruppe</b>: 3 × 7 = 21 Koeffizienten.</li>
+<li><b>IRR = exp(β<sub>1a</sub>)</b>: Inzidenz im Kreistyp ÷ Inzidenz in der Großstadt, in derselben Altersgruppe (Land ÷ Großstadt).</li>
+<li>Rechts: sieben verschiedene Werte statt einem ({de(min(k4v))} bis {de(max(k4v))}).</li>
 </ul>
+<p class="take">Hauptfrage: Sind die sieben β<sub>1a</sub> gleich? Das prüft der Haupttest (Folie 11).</p>
 </div>
-<div>{dotchart(True)}<p class="legend">hohl = roh · gefüllt mit 95-%-KI = A1 (blau: Land höher, orange: Großstadt höher)</p></div></div>""",
-    "W5, T4 ÷ T1. A1: main_kt_coef.csv. Die Auswahl der Strukturmerkmale ist vorläufig, Folie 10 zeigt das Modell ohne sie."))
+<div>{dotchart(k4)}<p class="legend">W5, Modell bis hier (nur Kreistyp): T4 ÷ T1 je Altersgruppe, 95-%-Intervall</p></div></div>""",
+    "Modell mit Offset, NB2, Altersgruppe, Kreistyp × Altersgruppe, Kreis-Intercept und θ je Altersgruppe, ohne Bundesland und Strukturmerkmale (a1_aufbau_nur_kreistyp_kt_coef.csv, Skript 34)."))
 
-# 6 Kreis-Intercept
-sg = " · ".join(f"{w} {de(sigma[w])}" for w in WAVES)
+# 6 ⑤ Bundesland
+b5 = {a: oc[("W5", a, "T4")] for a in AGES}
 S.append(slide(
     "Modell A1 · Schritt ⑤",
+    "Bundesland: Wir vergleichen Kreise im selben Bundesland",
+    stepbar({4}) + f"""<div class="two">
+<div>
+<div class="formula">… + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub> + <b>β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>k</sub></b></div>
+<ul>
+<li><b>β<sub>2a</sub></b>: eigener Wert je Bundesland und Altersgruppe (15 Dummys).</li>
+<li>Warum: 48 % der östlichen, aber nur 20 % der westlichen Kreise sind dünn besiedelt, und die Länder unterscheiden sich in Maßnahmen und Testregeln.</li>
+<li>Ohne Bundesland steckt ein Ost–West-Unterschied im Kreistyp-Effekt.</li>
+<li><b>0–5 Jahre: {de(float(k4["0-5"]["irr"]))} → {de(float(b5["0-5"]["irr"]))}</b>; 18–39: {de(float(k4["18-39"]["irr"]))} → {de(float(b5["18-39"]["irr"]))}.</li>
+</ul>
+</div>
+<div>{dotchart(b5, k4)}<p class="legend">hohl = nur Kreistyp · gefüllt mit 95-%-KI = + Bundesland</p></div></div>""",
+    "W5, T4 ÷ T1. Nur Kreistyp: a1_aufbau_nur_kreistyp_kt_coef.csv; + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv."))
+
+# 7 ⑥ Strukturmerkmale
+S.append(slide(
+    "Modell A1 · Schritt ⑥",
+    "Strukturmerkmale: Wir vergleichen Kreise mit ähnlicher Struktur",
+    stepbar({5}) + f"""<div class="two">
+<div>
+<div class="formula">… + β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>k</sub> + <b>β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>k</sub></b></div>
+<ul>
+<li><b>SGB-II-Quote</b> = Bürgergeld-Empfänger je 1.000 Einwohner, sie steht für die soziale Lage des Kreises.</li>
+<li>Dazu <b>Anteil 65+</b> und <b>Tourismus</b>. Alle drei: Mittel 2020–2023, z-standardisiert.</li>
+<li><b>0–5 Jahre: {de(float(b5["0-5"]["irr"]))} → {de(float(a1_w5["0-5"]["irr"]))}</b>, die Großstadt liegt jetzt vorn.<br><b>80+: {de(float(b5["80+"]["irr"]))} → {de(float(a1_w5["80+"]["irr"]))}</b>.</li>
+</ul>
+<p class="take">Das ist A1. Welche Merkmale adjustiert werden, ist noch offen (Folie 12).</p>
+</div>
+<div>{dotchart(a1_w5, b5)}<p class="legend">hohl = + Bundesland · gefüllt mit 95-%-KI = + Strukturmerkmale (A1)</p></div></div>""",
+    "W5, T4 ÷ T1. + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv; A1: main_kt_coef.csv."))
+
+# 8 ⑦ Kreis-Intercept
+sg = " · ".join(f"{w} {de(sigma[w])}" for w in WAVES)
+S.append(slide(
+    "Modell A1 · Schritt ⑦",
     "Ein zufälliger Kreis-Intercept verbindet die sieben Altersgruppen",
-    stepbar({4}) + f"""<div class="kreis">{kreis_svg()}</div>
+    stepbar({6}) + f"""<div class="kreis">{kreis_svg()}</div>
 <div class="two">
-<div><div class="formula">… + <b>γ<sub>k</sub></b>,  γ<sub>k</sub> ~ N(0, σ²)</div></div>
+<div style="align-self:center"><div class="formula">… + <b>γ<sub>k</sub></b>,  γ<sub>k</sub> ~ N(0, σ²)</div></div>
 <div><ul>
 <li>Die sieben Zeilen eines Kreises sind <b>nicht unabhängig</b>. Ohne γ<sub>k</sub> wäre der Test auf Unterschiede zwischen Altersgruppen nicht korrekt.</li>
-<li>Streuung σ je Welle: {sg}</li>
+<li>Größe: σ = {de(sigma["W5"])} in W5 bis {de(sigma["W1"])} in W1, ein typischer Kreis weicht um den Faktor exp(σ) von der Vorhersage ab, das sind etwa {de((math.exp(sigma["W5"])-1)*100,0)} % in W5 und {de((math.exp(sigma["W1"])-1)*100,0)} % in W1.</li>
 </ul></div></div>""",
-    "σ aus main_dispersion.csv (sd_kreis). Ein gemeinsamer Wert für alle Altersgruppen; benachbarte Altersgruppen hängen vermutlich stärker zusammen."))
+    f"σ je Welle: {sg} (main_dispersion.csv, sd_kreis). Ein gemeinsamer Wert für alle Altersgruppen; benachbarte Altersgruppen hängen vermutlich stärker zusammen."))
 
-# 7 theta_a
+# 9 ⑧ theta_a
 rs = {a: math.sqrt(1 / 1000 + 1 / theta_w5[a]) * 100 for a in AGES}
 bars7 = "".join(
     bar(AGE_LBL[a], rs[a] / 18 * 100, f"±{de(rs[a],1)} %", ORANGE if a in ("0-5", "80+") else BLUE) for a in AGES)
 S.append(slide(
-    "Modell A1 · Schritt ⑥",
+    "Modell A1 · Schritt ⑧",
     "Jede Altersgruppe streut verschieden stark: ein eigenes θ je Altersgruppe",
-    stepbar({5}) + f"""<div class="two">
+    stepbar({7}) + f"""<div class="two">
 <div>
 <div class="formula">Y<sub>ka</sub> | γ<sub>k</sub> ~ NB2(μ<sub>ka</sub>, <b>θ<sub>a</sub></b>)</div>
 <p><b>Mit einem gemeinsamen θ</b> ist die Pearson-Dispersion bei 0–5 Jahren bis 3,41 und bei 80+ bis 2,59, bei 40–59 nur 0,26. Konfidenzintervalle wären bei 0–5 und 80+ zu schmal, genau dort liegt die Kernaussage.</p>
@@ -324,10 +369,11 @@ log μ<sub>ka</sub> = <span class="c1">log(Bev<sub>ka</sub>)</span> + <span clas
 <tr><th>Term</th><th>Schritt</th><th>Frage</th></tr>
 <tr><td><span class="c1">log(Bev<sub>ka</sub>)</span></td><td>①</td><td>Vergleichen wir Inzidenzen statt Fallzahlen?</td></tr>
 <tr><td><span class="c3">β<sub>0a</sub></span></td><td>③</td><td>Unterscheiden sich die Altersgruppen im Niveau?</td></tr>
-<tr><td><span class="c3k"><b>β<sub>1a</sub></b></span></td><td>③</td><td><b>Kernfrage: Stadt–Land-Unterschied je Altersgruppe</b></td></tr>
-<tr><td><span class="c4">β<sub>2a</sub>, β<sub>3a</sub></span></td><td>④</td><td>Gleiches Bundesland, ähnliche Struktur?</td></tr>
-<tr><td><span class="c5">γ<sub>k</sub></span></td><td>⑤</td><td>Hängen die Altersgruppen eines Kreises zusammen?</td></tr>
-<tr><td><span class="c6">θ<sub>a</sub>, NB2</span></td><td>②, ⑥</td><td>Stimmt die Unsicherheit in jeder Altersgruppe?</td></tr>
+<tr><td><span class="c3k"><b>β<sub>1a</sub></b></span></td><td>④</td><td><b>Kernfrage: Stadt–Land-Unterschied je Altersgruppe</b></td></tr>
+<tr><td><span class="c4">β<sub>2a</sub></span></td><td>⑤</td><td>Gleiches Bundesland?</td></tr>
+<tr><td><span class="c4">β<sub>3a</sub></span></td><td>⑥</td><td>Ähnliche Struktur (SGB-II-Quote, Anteil 65+, Tourismus)?</td></tr>
+<tr><td><span class="c5">γ<sub>k</sub></span></td><td>⑦</td><td>Hängen die Altersgruppen eines Kreises zusammen?</td></tr>
+<tr><td><span class="c6">θ<sub>a</sub>, NB2</span></td><td>②, ⑧</td><td>Stimmt die Unsicherheit in jeder Altersgruppe?</td></tr>
 </table>
 <p class="muted">Ein Modell je Welle (W1–W8), 2.800 Beobachtungen, 154 feste Koeffizienten je Welle. Hauptparameter: IRR = exp(β<sub>1a</sub>).</p>""",
     "Modellvorschlag A1 (glmmTMB, nbinom2, dispformula = ~ 0 + Altersgruppe). k = Kreis (400), a = Altersgruppe (7)."))
@@ -374,7 +420,7 @@ article strong{display:block;color:#246e79;font-size:1.25em;font-weight:700;line
 svg{width:100%;font:16px Arial;fill:#18323c}.two svg{max-height:360px}.kreis svg{max-height:230px}
 .steps{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.steps span{font-size:.62em;padding:6px 11px;border-radius:999px;background:#eef2f3;color:#8aa0a8}
 .steps span.done{background:#dcebec;color:#246e79}.steps span.on{background:#246e79;color:#fff;font-weight:700}
-.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.ladder div{background:#edf4f4;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;column-gap:8px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}.ladder div{background:#edf4f4;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;column-gap:8px}
 .ladder b{grid-row:1/3;color:#c38b44;font-size:1.5em}.ladder span{font-weight:700;color:#245e69}.ladder small{font-size:.72em;color:#52717a;line-height:1.25}
 table{width:100%;border-collapse:collapse;font-size:.8em;margin:10px 0}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #dce5e7}th{background:#eaf1f2}
 .terms td:nth-child(2){text-align:center}

@@ -1,6 +1,6 @@
 # Sprechtext · Modellteil A1
 
-Zu `A1_Modellfolien.html` (10 Folien). Der Text hat 674 Wörter, das sind bei 130 Wörtern pro Minute gut 5 Minuten; mit Klicken und Pausen rechnen wir etwa 6 Minuten (die Zeiten je Folie unten). Fragen nach dem Vortrag: `Rueckfragen.md`.
+Zu `A1_Modellfolien.html` (12 Folien, eine Variable je Modellfolie). Der Text hat rund 850 Wörter, das sind bei 130 Wörtern pro Minute gut 6,5 Minuten; die Zeiten je Folie unten summieren sich auf etwa 7 Minuten. Fragen nach dem Vortrag: `Rueckfragen.md`.
 
 Bedienung: ← → blättern, **F** Vollbild.
 
@@ -10,7 +10,7 @@ Bedienung: ← → blättern, **F** Vollbild.
 
 Die Einführung hat drei Fragen offengelassen: Gilt der Stadt–Land-Unterschied auch im selben Bundesland und bei ähnlicher Struktur? Ist er in jeder Altersgruppe gleich? Und ändert er sich über die Wellen?
 
-Dafür schätzen wir ein Modell je Welle mit 2.800 Beobachtungen, das sind 400 Kreise mal 7 Altersgruppen. Ich baue es in sechs Schritten auf. Jeder Schritt löst ein Problem des vorigen.
+Dafür schätzen wir ein Modell je Welle mit 2.800 Beobachtungen, das sind 400 Kreise mal 7 Altersgruppen. Ich baue es in acht Schritten auf, in jedem kommt eine Variable oder Eigenschaft dazu.
 
 ## 2 · Schritt ①: Offset
 
@@ -28,41 +28,55 @@ Fälle sind Zähldaten, also zuerst Poisson. Aber die Fälle streuen viel stärk
 
 Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Dispersion sinkt auf 1,1. Mit Poisson wären die Standardfehler etwa fünfmal zu klein.
 
-## 4 · Schritt ③: Kreistyp × Altersgruppe
+## 4 · Schritt ③: Altersgruppe
+
+*≈ 25 s*
+
+Jede Altersgruppe bekommt ihr eigenes Grundniveau, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
+
+## 5 · Schritt ④: Kreistyp × Altersgruppe
 
 *≈ 40 s*
 
-Jede Altersgruppe bekommt ein eigenes Grundniveau, Beta null a, denn die Altersgruppen unterscheiden sich stark. Wichtiger: Jede Altersgruppe bekommt auch ihre eigenen Kreistyp-Koeffizienten, Beta eins a. Das sind drei Typen mal sieben Gruppen, also 21 Koeffizienten.
+Das ist der Kern. Jede Altersgruppe bekommt ihren eigenen Stadt–Land-Effekt, Beta eins a. Das sind drei Typen mal sieben Gruppen, also 21 Koeffizienten. Das IRR ist Inzidenz im Kreistyp geteilt durch Inzidenz in der Großstadt, in derselben Altersgruppe.
 
-Das Diagramm zeigt die rohen Verhältnisse in Welle 5, dünn besiedelt geteilt durch Großstadt. Sie liegen überall über eins, aber nicht gleich hoch. Ob ein gemeinsamer Faktor genügt, prüft unser Haupttest.
+Das Diagramm zeigt Welle 5 für dünn besiedelte Kreise: sieben verschiedene Werte, von 1,05 bis 1,18. Ob sie gleich sind, prüft der Haupttest, den ich gleich zeige.
 
-## 5 · Schritt ④: Adjustierung
+## 6 · Schritt ⑤: Bundesland
 
 *≈ 35 s*
 
-Stadt–Land hängt mit Ost–West zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Deshalb vergleichen wir im selben Bundesland und bei ähnlichen Strukturmerkmalen, jeweils je Altersgruppe. Die SGB-II-Quote steht für die soziale Lage: Bürgergeld-Empfänger je 1.000 Einwohner. Dazu kommen der Anteil 65+ und der Tourismus.
+Stadt–Land hängt mit Ost–West zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Deshalb vergleichen wir im selben Bundesland, mit eigenen Koeffizienten je Altersgruppe.
 
-Hohle Punkte sind roh, gefüllte sind das Modell. Bei den 0- bis 5-Jährigen kehrt sich die Richtung um, von 1,17 auf 0,90. Bei den über 80-Jährigen bleibt es bei etwa 1,15.
+Hohle Punkte sind das Modell davor, gefüllte das Modell mit Bundesland. Bei den 0- bis 5-Jährigen sinkt das IRR von 1,12 auf 0,99, bei den 18- bis 39-Jährigen von 1,18 auf 1,14.
 
-## 6 · Schritt ⑤: Kreis-Intercept
+## 7 · Schritt ⑥: Strukturmerkmale
+
+*≈ 35 s*
+
+Zusätzlich vergleichen wir Kreise mit ähnlicher Struktur. Die SGB-II-Quote steht für die soziale Lage: Bürgergeld-Empfänger je 1.000 Einwohner. Dazu kommen der Anteil 65+ und der Tourismus.
+
+Bei den 0- bis 5-Jährigen sinkt das IRR weiter von 0,99 auf 0,90, die Großstadt liegt jetzt vorn. Bei den über 80-Jährigen steigt es von 1,09 auf 1,15. Das ist Modell A1. Ob wir diese Merkmale adjustieren, ist noch offen, dazu am Ende.
+
+## 8 · Schritt ⑦: Kreis-Intercept
 
 *≈ 30 s*
 
-Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma k ab, ein Wert je Kreis für alle Altersgruppen. Erst dadurch lässt sich der Unterschied zwischen den Altersgruppen korrekt testen.
+Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma k ab, ein Wert je Kreis für alle Altersgruppen. Seine Größe, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Erst dadurch lässt sich der Unterschied zwischen den Altersgruppen korrekt testen.
 
-## 7 · Schritt ⑥: θ je Altersgruppe
+## 9 · Schritt ⑧: θ je Altersgruppe
 
 *≈ 30 s*
 
 Zuletzt streuen Kinder und Ältere stärker als Erwachsene. Bei 1.000 erwarteten Fällen sind es bei den 0- bis 5-Jährigen etwa 17 Prozent, bei 40 bis 59 nur 3. Mit einem gemeinsamen Theta wäre die Dispersion bei den Jüngsten bis 3,4, die Intervalle wären zu schmal, genau dort, wo unsere Aussage liegt. Mit eigenem Theta je Altersgruppe liegt sie bei etwa 1.
 
-## 8 · Modell A1 im Überblick
+## 10 · Modell A1 im Überblick
 
 *≈ 20 s*
 
 Hier das vollständige Modell. Jeder Term gehört zu einer Frage aus der Einführung. Der rote Term, Beta eins a, ist der Kern: der Stadt–Land-Unterschied je Altersgruppe. Alle anderen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
 
-## 9 · Ergebnis
+## 11 · Ergebnis
 
 *≈ 50 s*
 
@@ -70,7 +84,7 @@ Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieb
 
 Darunter das IRR für dünn besiedelte Kreise. Blau heißt Land höher. Bei den über 80-Jährigen liegt es in W2 und W3 etwa 30 Prozent höher, bei den Jüngsten ab W5 niedriger. Insgesamt sind die Effekte moderat, und es gibt keinen durchgängigen Gradienten von Großstadt zu Land.
 
-## 10 · Sensitivität: ohne Strukturmerkmale
+## 12 · Sensitivität: ohne Strukturmerkmale
 
 *≈ 45 s, danach Diskussion*
 

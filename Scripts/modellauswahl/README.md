@@ -13,6 +13,7 @@ Rscript Scripts/modellauswahl/22_main_model_tmb.R       # nur A1 (ca. 2 min mit 
 Rscript Scripts/modellauswahl/27_poisson_nb2_m1.R       # Poisson gegen NB2 in allen 56 m1-Zellen (einzeln)
 Rscript Scripts/modellauswahl/32_a1_ohne_strukturmerkmale.R  # Sensitivität: A1 ohne SGB-II, 65+, Tourismus (ca. 1 min, einzeln)
 Rscript Scripts/modellauswahl/33_a1_kovariaten_zerlegung.R   # W6, 0–5, Typ 4: alle 8 Merkmalskombinationen und Zerlegung (ca. 1 min, einzeln)
+Rscript Scripts/modellauswahl/34_a1_nur_kreistyp.R           # Aufbau für die Folien: A1 nur mit Kreistyp, ohne Bundesland und Strukturmerkmale (ca. 40 s, einzeln)
 Rscript Scripts/modellauswahl/run_all.R --release       # Abgabelauf: alles ab 01
 ```
 
@@ -35,5 +36,6 @@ Rscript Scripts/modellauswahl/run_all.R --release       # Abgabelauf: alles ab 0
 | `27_poisson_nb2_m1.R` | Poisson gegen NB2 in allen 56 m1-Zellen (einzeln auszuführen) |
 | `32_a1_ohne_strukturmerkmale.R` | Sensitivität: A1 ohne die drei Strukturmerkmale (nur Bundesland), gleiche Spezifikation, Haupttest und Holm wie in 22; schreibt `a1_ohne_strukturmerkmale_*.csv`, `main_*.csv` bleiben unverändert (einzeln auszuführen) |
 | `33_a1_kovariaten_zerlegung.R` | Beispiel W6, 0–5 Jahre, Typ 4: IRR in allen 8 Kombinationen von SGB-II-Quote, Anteil 65+ und Tourismus (A1-Spezifikation) und Zerlegung der Veränderung über die 6 Reihenfolgen; schreibt `a1_kovariaten_zerlegung_w6*.csv` (einzeln auszuführen) |
+| `34_a1_nur_kreistyp.R` | Schrittweiser Aufbau von A1 für die Folien: Kreistyp-Koeffizienten im Modell nur mit Kreistyp (ohne Bundesland, ohne Strukturmerkmale), sonst gleiche Spezifikation wie 22; schreibt `a1_aufbau_nur_kreistyp_kt_coef.csv` (einzeln auszuführen) |
 
 Pfade, Altersgruppen, Kovariaten und Formeln stehen zentral in `00_setup.R`, der Abbildungsstil in `00_theme.R`; Abbildungen entstehen nur in `11_figures.R` (läuft zuletzt). Pakete: data.table, ggplot2, scales, ragg, MASS, sandwich, mgcv, sf, glmmTMB. `run_all.R --release` rendert hier keine Quarto-Folien; die liegen nur im Arbeitsordner.

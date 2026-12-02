@@ -13,7 +13,8 @@ Poisson hat in allen 56 Einzelmodellen eine Pearson-Dispersion über 2 (Median 2
 **Wie groß ist der Stadt–Land-Effekt?**
 Meist IRR 0,6–1,3, also moderat. 56 von 168 Koeffizienten sind unkorrigiert signifikant. Die Richtung ist Land ÷ Großstadt, in der Einführung ist es der Kehrwert.
 
-**Warum je Altersgruppe eigene Koeffizienten für Bundesland und Strukturmerkmale?**
+**Warum Bundesland und Strukturmerkmale, und warum je Altersgruppe eigene Koeffizienten?**
+Bundesland: Der Osten hat mehr dünn besiedelte Kreise (48 % gegen 20 %), Ost–West stecke sonst im Kreistyp-Effekt. Begründung ausführlich in `reports/modellauswahl/Kovariaten_Stellungnahme.md`.
 Das Altersprofil wechselt von Welle zu Welle stark; ein gemeinsamer Koeffizient wäre eine starke Annahme. Folge sind 154 feste Koeffizienten je Welle bei 2.800 Beobachtungen.
 
 **Warum ein zufälliger Intercept?**
@@ -36,9 +37,9 @@ Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist 
 **Die Sterne in der Tabelle?**
 Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist für mehrfaches Testen korrigiert.
 
-## Zu den offenen Punkten (auf Folie 10 nur der Punkt Kovariaten)
+## Zu den offenen Punkten (auf Folie 12 nur der Punkt Kovariaten)
 
-**Kovariaten (Folie 10).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W3–W6 deutlich, W2 0,004, W8 0,025, W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
+**Kovariaten (Folie 12).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W3–W6 deutlich, W2 0,004, W8 0,025, W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
 
 **Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, T4 ÷ Großstadt (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
 
@@ -61,11 +62,13 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 |---|---|---|
 | 2 | München 18.046 / 92.822, Eichsfeld 1.481 / 5.591 (W5, 0–5) | aus der bisherigen Modellfolie übernommen, nicht neu geprüft |
 | 3 | Dispersion 28,04 → 1,10; Standardfehler 4,9× | `poisson_nb2_m1_dispersion_summary.csv`, `poisson_nb2_m1_kreistyp_se.csv` |
-| 4 | Roh T4 ÷ T1: 1,08–1,20 | `urban_kreistyp_wave_age.csv` (kumulative Inzidenz W5) |
-| 5 | A1: 0,90 bis 1,15 | `main_kt_coef.csv` |
-| 6 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |
-| 7 | Relative Streuung bei μ = 1.000: √(1/μ + 1/θₐ); θₐ aus W5 | `main_dispersion.csv` |
-| 9 | Heatmap, Holm-p | `main_kt_coef.csv`, `main_tests.csv` |
-| 10 | Heatmap ohne Strukturmerkmale, Holm-p, r = 0,58, 63 gegen 56 | `a1_ohne_strukturmerkmale_*.csv` (Skript 32) |
+| 4 | Fälle je 100.000 in W5, Großstädte (kumulativ, roh); 6–17 gegen 0–5 etwa 2,0× | `urban_kreistyp_wave_age.csv` |
+| 5 | W5, T4 ÷ T1, nur Kreistyp: 1,05 bis 1,18 | `a1_aufbau_nur_kreistyp_kt_coef.csv` (Skript 34) |
+| 6 | 0–5: 1,12 → 0,99; 18–39: 1,18 → 1,14; 48 % gegen 20 % dünn besiedelt | `a1_aufbau_nur_kreistyp_kt_coef.csv`, `a1_ohne_strukturmerkmale_kt_coef.csv` |
+| 7 | 0–5: 0,99 → 0,90; 80+: 1,09 → 1,15 | `a1_ohne_strukturmerkmale_kt_coef.csv`, `main_kt_coef.csv` |
+| 8 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |
+| 9 | Relative Streuung bei μ = 1.000: √(1/μ + 1/θₐ); θₐ aus W5 | `main_dispersion.csv` |
+| 11 | Heatmap, Holm-p | `main_kt_coef.csv`, `main_tests.csv` |
+| 12 | Heatmap ohne Strukturmerkmale, Holm-p, r = 0,58, 63 gegen 56 | `a1_ohne_strukturmerkmale_*.csv` (Skript 32) |
 
-Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen.
+Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen. Die Schrittfolge der Folien 5–7 (nur Kreistyp, + Bundesland, + Strukturmerkmale = A1) ist eine Beschreibung der Veränderung, keine Aussage, welche Variante richtig ist.
