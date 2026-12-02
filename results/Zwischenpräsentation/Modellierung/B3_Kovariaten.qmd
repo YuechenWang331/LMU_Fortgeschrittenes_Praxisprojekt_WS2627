@@ -1,10 +1,10 @@
 ## Die Kovariatenwahl verschiebt das Niveau der Kreistyp-Effekte, kaum das Altersmuster {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
 
-### A1 mit sieben Kovariatensätzen geschätzt
+### Auswahl aus sieben Kovariatensätzen im früheren Modell (A1_Faktor)
 
 :::: {.kovariaten-vergleich}
 ::: {.kovariaten-tabelle}
-| Satz | Kovariaten (z-standardisiert) | r log-IRR | r Altersmuster | Haupttest signifikant |
+| Satz | Kovariaten (z-standardisiert) | r log-IRR | r Altersmuster | Wald-Test signifikant |
 |------|--------------------------------------|-----------:|-----------:|----------------:|
 | K0 | Keine | [0,57]{.kovariaten-niedrig} | [0,73]{.kovariaten-niedrig} | W2–W8 |
 | [K1]{.kovariaten-referenz} | SGB-II · Anteil 65+ · Tourismus (bisher) | 1,00 | 1,00 | W2–W6, W8 |
@@ -24,7 +24,7 @@ Das Niveau des Stadt–Land-Unterschieds, z. B. T4 in W1: 0,78 (K1) und 0,90 (K3
 ::::
 
 ::: {.kovariaten-cv}
-Referenz K1 = bisheriges A1 · r über 168 Kreistyp-Koeffizienten · Altersmuster = Abweichung jeder Altersgruppe vom Mittel über die Altersgruppen · Haupttest: Holm < 0,05 über 8 Wellen je Satz.
+K1 ist der Referenzsatz in A1_Faktor und der vorläufige Satz in A1. Die Korrelation beruht auf 168 Kreistyp-Koeffizienten. Das Altersmuster misst die Abweichung vom Mittel über die Altersgruppen. Der Wald-Test wurde je Satz über acht Wellen nach Holm korrigiert.
 
 K4 und K5 enthalten mögliche Mediatoren (Pendler, Zentralität). Tourismus 2020 ergänzt: Koeffizienten ändern sich um höchstens 0,0007.
 :::

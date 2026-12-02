@@ -1,7 +1,7 @@
 ## Fallzahlen als Inzidenz modellieren und Überdispersion zulassen {#modell-aufbau-1 .modellierung-slide .hm-slide background-color="#FAFCFC"}
 
 ```{=html}
-<div class="hm-steps"><span class="on">① Offset</span><span class="on">② NB2</span><span>③ Kreistyp × Alter</span><span>④ Adjustierung</span><span>⑤ Kreis-Faktor</span><span>⑥ θ je Altersgruppe</span></div>
+<div class="hm-steps"><span class="on">① Offset</span><span class="on">② NB2</span><span>③ Kreistyp × Alter</span><span>④ Adjustierung</span><span>⑤ Kreis-Intercept</span><span>⑥ θ je Altersgruppe</span></div>
 ```
 
 :::: {.hm-two}
@@ -25,15 +25,15 @@ Mehr Fälle in München, aber **höhere Inzidenz in Eichsfeld**. Der Offset hat 
 Median der Pearson-Dispersion, Poisson → NB2 (Sollwert ≈ 1)
 
 - Poisson: in allen 56 Modellen über 2
-- $\operatorname{Var}(\text{Fälle}_{ij}) = \mu_{ij} + \mu_{ij}^2/\theta$
+- $\operatorname{Var}(Y_{ka}) = \mu_{ka} + \mu_{ka}^2/\theta$
 - Sonst Standardfehler etwa 5-mal zu klein
 :::
 ::::
 
 ::: {.hm-strip}
-$\text{Fälle}_{ij} \sim$ [$\text{NB2}$]{.hm-new}$(\mu_{ij}, \theta)$
+$Y_{ka}\sim$ [$\mathrm{NB2}(\mu_{ka},\theta)$]{.hm-new}
 
-$\log \mu_{ij} =$ [$\log \text{Einwohner}_{ij}$]{.hm-new} $+\ \beta_{0j}$
+$\log\mu_{ka} =$ [$\log\!\bigl(\text{Bevölkerung}_{ka}\bigr)$]{.hm-new} $+ \beta_{0a}$
 :::
 
 ::: {.modellierung-quelle}
@@ -43,7 +43,7 @@ Inzidenz hier kumuliert über die Welle (Einführung: je Woche). Dispersion: get
 ## Jede Altersgruppe bekommt ihren eigenen Kreistyp-Effekt {#modell-aufbau-2 .modellierung-slide .hm-slide background-color="#FAFCFC"}
 
 ```{=html}
-<div class="hm-steps"><span class="done">① Offset</span><span class="done">② NB2</span><span class="on">③ Kreistyp × Alter</span><span class="on">④ Adjustierung</span><span>⑤ Kreis-Faktor</span><span>⑥ θ je Altersgruppe</span></div>
+<div class="hm-steps"><span class="done">① Offset</span><span class="done">② NB2</span><span class="on">③ Kreistyp × Alter</span><span class="on">④ Adjustierung</span><span>⑤ Kreis-Intercept</span><span>⑥ θ je Altersgruppe</span></div>
 ```
 
 :::: {.hm-two .hm-wide-left}
@@ -52,14 +52,22 @@ Inzidenz hier kumuliert über die Welle (Einführung: je Woche). Dispersion: get
 <table class="hm-irr">
 <caption>③ Beispiel W5: IRR gegenüber der Großstadt</caption>
 <thead><tr><th></th><th>T1<br><small>Referenz</small></th><th>T2<br><small>städtisch</small></th><th>T3<br><small>ländl. verdichtet</small></th><th>T4<br><small>dünn besiedelt</small></th></tr></thead>
-<tbody><tr><th>0–5</th><td class="ref">1,00</td><td class="lo">0,94</td><td class="lo">0,94</td><td class="lo mark">0,90*</td></tr><tr><th>6–17</th><td class="ref">1,00</td><td class="hi">1,04</td><td class="hi">1,07*</td><td class="hi">1,06*</td></tr><tr><th>18–39</th><td class="ref">1,00</td><td class="hi">1,05*</td><td class="hi">1,09*</td><td class="hi">1,08*</td></tr><tr><th>40–59</th><td class="ref">1,00</td><td class="hi">1,06*</td><td class="hi">1,09*</td><td class="hi">1,08*</td></tr><tr><th>60–69</th><td class="ref">1,00</td><td class="hi">1,07*</td><td class="hi">1,12*</td><td class="hi">1,11*</td></tr><tr><th>70–79</th><td class="ref">1,00</td><td class="hi">1,06*</td><td class="hi">1,10*</td><td class="hi">1,10*</td></tr><tr><th>80+</th><td class="ref">1,00</td><td class="hi">1,07</td><td class="hi">1,13*</td><td class="hi mark">1,15*</td></tr></tbody>
+<tbody>
+<tr><th>0–5</th><td class="ref">1,00</td><td class="lo">0,94</td><td class="lo">0,94</td><td class="lo mark">0,90*</td></tr>
+<tr><th>6–17</th><td class="ref">1,00</td><td class="hi">1,04</td><td class="hi">1,07*</td><td class="hi">1,07*</td></tr>
+<tr><th>18–39</th><td class="ref">1,00</td><td class="hi">1,05*</td><td class="hi">1,09*</td><td class="hi">1,08*</td></tr>
+<tr><th>40–59</th><td class="ref">1,00</td><td class="hi">1,06*</td><td class="hi">1,09*</td><td class="hi">1,08*</td></tr>
+<tr><th>60–69</th><td class="ref">1,00</td><td class="hi">1,07*</td><td class="hi">1,12*</td><td class="hi">1,11*</td></tr>
+<tr><th>70–79</th><td class="ref">1,00</td><td class="hi">1,06*</td><td class="hi">1,10*</td><td class="hi">1,10*</td></tr>
+<tr><th>80+</th><td class="ref">1,00</td><td class="hi">1,07*</td><td class="hi">1,13*</td><td class="hi mark">1,15*</td></tr>
+</tbody>
 </table>
 ```
 :::
 ::: {.hm-text}
-[③ Kreistyp-Effekt $\beta_{1j}$ je Altersgruppe]{.hm-tag}
+[③ Kreistyp-Effekt $\boldsymbol{\beta}_{1a}$ je Altersgruppe]{.hm-tag}
 
-**IRR** $= \exp(\beta_{1j})$: Inzidenz im Kreistyp ÷ Inzidenz in der Großstadt, gleiche Altersgruppe
+**IRR** $= \exp(\beta_{1a,t})$ für Typ $t$ gegenüber der Großstadt, in derselben Altersgruppe
 
 - 0–5: **0,90** → 10 % unter der Großstadt
 - 80+: **1,15** → 15 % darüber
@@ -70,40 +78,72 @@ Inzidenz hier kumuliert über die Welle (Einführung: je Woche). Dispersion: get
 <div class="hm-bars">
   <div class="hm-bar-row"><span class="l">nur Kreistyp</span><span class="b"><i style="width:90%"></i></span><b>+18 %</b></div>
   <div class="hm-bar-row"><span class="l">+ Bundesland</span><span class="b"><i style="width:75%"></i></span><b>+15 %</b></div>
-  <div class="hm-bar-row"><span class="l">+ Struktur</span><span class="b"><i class="end" style="width:40%"></i></span><b>+8 %</b></div>
+  <div class="hm-bar-row"><span class="l">+ Strukturmerkmale</span><span class="b"><i class="end" style="width:40%"></i></span><b>+8 %</b></div>
 </div>
 ```
 :::
 ::::
 
 ::: {.hm-strip}
-$\text{Fälle}_{ij} \sim \text{NB2}(\mu_{ij}, \theta)$
+$Y_{ka} \sim \mathrm{NB2}(\mu_{ka},\theta)$
 
-$\log \mu_{ij} = \log \text{Einwohner}_{ij} + \beta_{0j}$ $+$ [$\beta_{1j}\, \text{Kreistyp}_i$]{.hm-new} $+$ [$\beta_{2j}\, \text{Bundesland}_i + \beta_{3j}\, \text{Struktur}_i$]{.hm-new}
+$\log\mu_{ka} = \log\!\bigl(\text{Bevölkerung}_{ka}\bigr) + \beta_{0a} +$ [$\boldsymbol{\beta}_{1a}^{\top}\mathbf{Kreistyp}_k$]{.hm-new} $+$ [$\boldsymbol{\beta}_{2a}^{\top}\mathbf{Bundesland}_k + \boldsymbol{\beta}_{3a}^{\top}\mathbf{Strukturmerkmale}_k$]{.hm-new}
 :::
 
 ::: {.modellierung-quelle}
-IRR = Inzidenzratenverhältnis, Kreistyp ÷ Großstadt (Kehrwert der Einführung). Kreistyp und Bundesland als Dummys: $\beta_{1j}$ = je ein Wert für T2, T3, T4, also 3 × 7 = 21 je Welle. \* 95-%-Intervall ohne 1. ④ Lehrbeispiel: einfaches NB-Modell, W5, 18–39 Jahre, T4 gegenüber T1.
+IRR = Inzidenzratenverhältnis, Kreistyp ÷ Großstadt (Kehrwert der Einführung). $\boldsymbol{\beta}_{1a}$ enthält drei Koeffizienten für T2–T4, also 21 je Welle. \* 95-%-Intervall ohne 1. ④ Lehrbeispiel mit einfachen NB-Modellen für W5, 18–39 Jahre, T4 gegenüber T1.
 :::
 
-## Kreis-Faktor und eigene Dispersion machen die Unsicherheit verlässlich {#modell-aufbau-3 .modellierung-slide .hm-slide background-color="#FAFCFC"}
+## Ein Kreis-Intercept verbindet die Altersgruppen {#modell-aufbau-3 .modellierung-slide .hm-slide background-color="#FAFCFC"}
 
 ```{=html}
-<div class="hm-steps"><span class="done">① Offset</span><span class="done">② NB2</span><span class="done">③ Kreistyp × Alter</span><span class="done">④ Adjustierung</span><span class="on">⑤ Kreis-Faktor</span><span class="on">⑥ θ je Altersgruppe</span></div>
+<div class="hm-steps"><span class="done">① Offset</span><span class="done">② NB2</span><span class="done">③ Kreistyp × Alter</span><span class="done">④ Adjustierung</span><span class="on">⑤ Kreis-Intercept</span><span class="on">⑥ θ je Altersgruppe</span></div>
 ```
 
 :::: {.hm-two .hm-wide-left}
 ::: {}
 ```{=html}
-<div class="hm-svg"><svg viewBox="0 0 880 340" role="img" aria-label="Ein Kreis-Faktor wirkt mit altersspezifischer Ladung auf alle sieben Altersgruppen eines Kreises"><line x1="450" y1="92" x2="66" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="190" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="314" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="438" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="562" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="686" y2="236" stroke="#276a53" stroke-width="2.2"/><line x1="450" y1="92" x2="810" y2="236" stroke="#276a53" stroke-width="2.2"/><rect x="200" y="10" width="500" height="82" rx="12" fill="#e3f1ec" stroke="#276a53" stroke-width="2.4"/><text x="450" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#276a53">Kreis-Faktor γ<tspan baseline-shift="sub" font-size="20">i</tspan> ~ N(0, 1)</text><text x="450" y="76" text-anchor="middle" font-size="20" fill="#276a53">Kreis insgesamt über / unter dem Erwarteten</text><rect x="130" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="174" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="219" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="263" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="308" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="352" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,07</text><rect x="397" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="441" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,08</text><rect x="487" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="531" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,10</text><rect x="576" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="620" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,11</text><rect x="665" y="182" width="88" height="26" rx="5" fill="#FAFCFC"/><text x="709" y="202" text-anchor="middle" font-size="19" fill="#276a53" font-weight="700">λ = 0,09</text><rect x="12" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="66" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">0–5</text><text x="66" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="136" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="190" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">6–17</text><text x="190" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="260" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="314" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">18–39</text><text x="314" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="384" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="438" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">40–59</text><text x="438" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="508" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="562" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">60–69</text><text x="562" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="632" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="686" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">70–79</text><text x="686" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text><rect x="756" y="238" width="108" height="86" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/><text x="810" y="272" text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">80+</text><text x="810" y="302" text-anchor="middle" font-size="18" fill="#50626b">Fälle Kreis i</text></svg></div>
+<div class="hm-svg">
+  <svg viewBox="0 0 880 270" role="img" aria-labelledby="kreis-intercept-titel">
+    <title id="kreis-intercept-titel">Der zufällige Achsenabschnitt eines Kreises wirkt gleich auf alle sieben Altersgruppen.</title>
+    <g stroke="#276a53" stroke-width="2.2">
+      <line x1="440" y1="96" x2="68" y2="191"/>
+      <line x1="440" y1="96" x2="192" y2="191"/>
+      <line x1="440" y1="96" x2="316" y2="191"/>
+      <line x1="440" y1="96" x2="440" y2="191"/>
+      <line x1="440" y1="96" x2="564" y2="191"/>
+      <line x1="440" y1="96" x2="688" y2="191"/>
+      <line x1="440" y1="96" x2="812" y2="191"/>
+    </g>
+    <rect x="162" y="12" width="556" height="84" rx="12" fill="#e3f1ec" stroke="#276a53" stroke-width="2.4"/>
+    <text x="440" y="48" text-anchor="middle" font-size="27" font-weight="800" fill="#276a53">Kreis-Intercept γ<tspan baseline-shift="sub" font-size="19">k</tspan></text>
+    <text x="440" y="78" text-anchor="middle" font-size="20" fill="#276a53">Gleicher Beitrag im linearen Prädiktor</text>
+    <g text-anchor="middle" font-size="25" font-weight="800" fill="#13242e">
+      <rect x="14" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="68" y="230">0–5</text>
+      <rect x="138" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="192" y="230">6–17</text>
+      <rect x="262" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="316" y="230">18–39</text>
+      <rect x="386" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="440" y="230">40–59</text>
+      <rect x="510" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="564" y="230">60–69</text>
+      <rect x="634" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="688" y="230">70–79</text>
+      <rect x="758" y="191" width="108" height="62" rx="8" fill="#eaf3f6" stroke="#9fb7c0"/>
+      <text x="812" y="230">80+</text>
+    </g>
+  </svg>
+</div>
 ```
 :::
 ::: {.hm-text}
-[⑤ Kreis-Faktor $\lambda_j\, \gamma_i$ (Random Effect)]{.hm-tag}
+[⑤ Zufälliger Achsenabschnitt $\gamma_k$]{.hm-tag}
 
-Die 7 Altersgruppen eines Kreises hängen zusammen: ein Random Intercept $\gamma_i$ je Kreis, in Altersgruppe $j$ mit Gewicht $\lambda_j$. Erst das erlaubt einen **gemeinsamen Test** über die Altersgruppen.
+Alle sieben Altersgruppen eines Kreises teilen sich denselben $\gamma_k$. Er verschiebt ihre geschätzten Fälle gemeinsam nach oben oder unten.
 
-[⑥ Eigene Dispersion $\theta_j$]{.hm-tag}
+[⑥ Eigene Dispersion $\theta_a$]{.hm-tag}
 
 Pearson-Dispersion mit gemeinsamem $\theta$ → A1:
 
@@ -113,7 +153,7 @@ Pearson-Dispersion mit gemeinsamem $\theta$ → A1:
 ::::
 
 ::: {.hm-strip .hm-final}
-$\text{Fälle}_{ij} \mid \gamma_i \sim \text{NB2}(\mu_{ij},$ [$\theta_j$]{.hm-new}$),$ [$\gamma_i \sim \mathcal{N}(0, 1)$]{.hm-new}
+$Y_{ka}\mid\gamma_k \sim \mathrm{NB2}(\mu_{ka},\theta_a),\qquad \gamma_k \overset{\mathrm{iid}}{\sim}\mathcal N(0,\sigma_\gamma^2)$
 
-$\log \mu_{ij} = \log \text{Einwohner}_{ij} + \beta_{0j} + \beta_{1j}\, \text{Kreistyp}_i + \beta_{2j}\, \text{Bundesland}_i + \beta_{3j}\, \text{Struktur}_i$ $+$ [$\lambda_j\, \gamma_i$]{.hm-new}
+$\log\mu_{ka} =$ [$\log\!\bigl(\text{Bevölkerung}_{ka}\bigr)$]{.hm-c-offset} $+ \beta_{0a} +$ [$\boldsymbol{\beta}_{1a}^{\top}\mathbf{Kreistyp}_k$]{.hm-c-kt} $+ \boldsymbol{\beta}_{2a}^{\top}\mathbf{Bundesland}_k + \boldsymbol{\beta}_{3a}^{\top}\mathbf{Strukturmerkmale}_k +$ [$\gamma_k$]{.hm-new}
 :::

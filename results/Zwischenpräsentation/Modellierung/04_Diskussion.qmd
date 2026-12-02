@@ -6,9 +6,9 @@
 01 · Modellwahl
 :::
 
-**A1 oder Rang 2?**
+**Bestätigen wir A1 für die Hauptanalyse?**
 
-Modellgüte, Stabilität und Interpretierbarkeit abwägen.
+Zufälliger Achsenabschnitt $\gamma_k$ je Kreis, eigene Dispersion $\theta_a$ je Altersgruppe und LR-Test mit Holm-Korrektur.
 :::
 
 ::: {.diskussion-bereich}

@@ -1,51 +1,51 @@
 # Sprechtext · Modellteil A1
 
-Vortrag zu den 6 Folien des Modellteils (`Modellierung.html`, Folie 1–6). Geplant ≈ 4:25 min, 527 Wörter (bei 130 Wörtern pro Minute 4,1 min).
+Vortrag zu den sechs Folien des Modellteils (`Modellierung.html`, Folie 1–6), etwa 4:25 Minuten.
 
 Fragen nach dem Vortrag: `Rueckfragen.md`.
 
 ## 1 · Modell A1 erklärt die Fälle je Kreis und Altersgruppe – ein Modell je Welle
 
-*≈ 45 s · 92 Wörter*
+*≈ 45 s*
 
-Nach der Beschreibung jetzt das Modell. Oben steht das ganze Modell A1: i ist der Kreis, j die Altersgruppe. Eine Beobachtung ist also ein Kreis in einer Altersgruppe, 2.800 je Welle, und für jede Welle schätzen wir ein eigenes Modell.
+Für jede Welle schätzen wir ein eigenes Modell mit 2.800 Beobachtungen. Der Index $k$ steht für den Kreis, $a$ für die Altersgruppe. Die Zielgröße $Y_{ka}$ sind die gemeldeten Fälle.
 
-Zielgröße sind die gemeldeten Fälle, die Einwohnerzahl geht als Offset ein. Im Zentrum steht der rote Term Beta eins j: der Kreistyp-Effekt in Altersgruppe j, mit der Großstadt als Referenz. Bundesland und drei Strukturmerkmale sind Kontrollvariablen. Die Nummern rechts zeigen, in welchem der sechs Schritte ich jeden Teil gleich erkläre.
+Die Bevölkerung geht als Offset ein. Im roten Term stehen die Kreistyp-Koeffizienten $\boldsymbol{\beta}_{1a}$ für Altersgruppe $a$, mit der Großstadt als Referenz. Bundesland und drei weitere Strukturmerkmale berücksichtigen wir ebenfalls je Altersgruppe.
 
 ## 2 · Fallzahlen als Inzidenz modellieren und Überdispersion zulassen
 
-*≈ 40 s · 84 Wörter*
+*≈ 40 s*
 
-Erster Schritt: Wir modellieren Fallzahlen. Damit große Kreise nicht automatisch mehr Fälle haben, steht die Bevölkerung als Offset im Modell, so wird die Inzidenz modelliert. München hat in Welle 5 bei den Kleinkindern über zehnmal so viele Fälle wie Eichsfeld, Eichsfeld aber die höhere Inzidenz.
+Der Offset setzt die Fallzahlen ins Verhältnis zur Bevölkerung. München hat in Welle 5 bei den Kleinkindern über zehnmal so viele Fälle wie Eichsfeld. Bezogen auf 100.000 Einwohner liegt Eichsfeld höher.
 
 Zweiter Schritt: Die Fälle streuen viel stärker, als Poisson erlaubt. Die Pearson-Dispersion liegt im Median bei 28 statt bei 1. Mit der negativ-binomialen Verteilung sinkt sie auf 1,1. Sonst wären die Standardfehler etwa fünfmal zu klein.
 
 ## 3 · Jede Altersgruppe bekommt ihren eigenen Kreistyp-Effekt
 
-*≈ 50 s · 98 Wörter*
+*≈ 50 s*
 
-Dritter Schritt, der Kern der Forschungsfrage: Jede Altersgruppe bekommt ihren eigenen Kreistyp-Effekt Beta eins j. In der Tabelle steht er als IRR, das Inzidenzratenverhältnis: Inzidenz im Kreistyp geteilt durch Inzidenz in der Großstadt, in derselben Altersgruppe. In Welle 5 liegen die 0- bis 5-Jährigen in dünn besiedelten Kreisen 10 % unter der Großstadt, die über 80-Jährigen 15 % darüber. Achtung: Das ist Land durch Großstadt, der Kehrwert der Einführung.
+Jede Altersgruppe bekommt ihre eigenen drei Kreistyp-Koeffizienten $\boldsymbol{\beta}_{1a}$. In der Tabelle steht das IRR, also die Inzidenz im jeweiligen Kreistyp geteilt durch die Inzidenz in der Großstadt, jeweils in derselben Altersgruppe. In Welle 5 liegen die 0- bis 5-Jährigen in dünn besiedelten Kreisen rund 10 % unter der Großstadt, die Menschen ab 80 Jahren rund 15 % darüber. Die Richtung ist Land durch Großstadt.
 
 Vierter Schritt: Wir adjustieren für Bundesland und drei Strukturmerkmale, jeweils altersspezifisch. Das ist nötig: Im Lehrbeispiel schrumpft der Stadt–Land-Effekt von plus 18 auf plus 8 Prozent.
 
-## 4 · Kreis-Faktor und eigene Dispersion machen die Unsicherheit verlässlich
+## 4 · Ein Kreis-Intercept verbindet die Altersgruppen
 
-*≈ 45 s · 86 Wörter*
+*≈ 45 s*
 
-Fünfter Schritt: Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über dem Erwarteten. Das fängt der Kreis-Faktor Gamma i auf: ein Random Intercept je Kreis, der in jeder Altersgruppe mit eigenem Gewicht Lambda j wirkt. Erst damit können wir die Altersgruppen gemeinsam testen.
+Ein Kreis mit vielen Ausbrüchen liegt oft in mehreren Altersgruppen über dem Erwarteten. Das bildet der zufällige Achsenabschnitt $\gamma_k$ ab. Alle sieben Altersgruppen eines Kreises teilen sich diesen Wert.
 
-Sechstens bekommt jede Altersgruppe ihre eigene Dispersion. Mit einem gemeinsamen Wert war die Streuung bei Kleinkindern und Hochbetagten deutlich zu hoch, jetzt liegt sie nahe 1. Unten steht das vollständige Modell A1.
+Jede Altersgruppe hat einen eigenen Dispersionsparameter $\theta_a$. In W5 sinkt die Pearson-Dispersion der 0- bis 5-Jährigen gegenüber dem Vorgängermodell von 3,41 auf rund 1,00. Unten steht das vollständige Modell.
 
-## 5 · In den Wellen 2 bis 6 hängt der Stadt–Land-Unterschied deutlich vom Alter ab
+## 5 · In W3–W6 hängt der Stadt–Land-Unterschied am deutlichsten vom Alter ab
 
-*≈ 55 s · 116 Wörter*
+*≈ 55 s*
 
-Das Ergebnis. In der oberen Zeile steht der Haupttest je Welle. Er prüft, ob der Kreistyp-Effekt Beta eins j in allen Altersgruppen gleich ist, über 18 Kontraste und mit Holm-Korrektur über die acht Wellen. In den Wellen 2 bis 6 wird das deutlich verworfen, in W8 nur knapp und abhängig von der Modellvariante, in W1 und W7 nicht.
+In der oberen Zeile steht der Haupttest je Welle. Der Likelihood-Ratio-Test prüft mit 18 Freiheitsgraden, ob alle Altersgruppen dieselben drei Kreistyp-Koeffizienten haben. Wir korrigieren über die acht Wellen nach Holm. Die Evidenz für Altersunterschiede ist in W3 bis W6 am stabilsten. W2 und W8 liefern in den Sensitivitätsanalysen weniger stabile Hinweise. In W1 und W7 liegt der korrigierte p-Wert über 0,05.
 
-Darunter die Effekte für dünn besiedelte Kreise, in denselben Farben wie in der Einführung: Blau heißt höhere Inzidenz als in der Großstadt. In W2 bis W5 liegen Erwachsene und Ältere auf dem Land höher, die über 80-Jährigen um etwa 30 Prozent. Die Kleinkinder liegen dagegen ab Welle 5 deutlich niedriger, in W6 um 31 Prozent.
+Darunter stehen die Effekte für dünn besiedelte Kreise. Blau steht für höhere Inzidenz als in der Großstadt. Bei Menschen ab 80 liegt sie in W2 und W3 um rund 30 % höher. Bei Kleinkindern liegt sie ab W5 niedriger, in W6 um 31 %.
 
 ## 6 · Fazit: Der Kreistyp-Zusammenhang ist moderat und hängt von Alter und Welle ab
 
-*≈ 30 s · 51 Wörter*
+*≈ 30 s*
 
-Zusammengefasst: Der Stadt–Land-Unterschied hängt vom Alter ab, deutlich in den Wellen 2 bis 6. Die Effekte sind moderat, und es gibt keinen durchgängigen Gradienten von der Großstadt zum dünn besiedelten Kreis. Und das Muster wechselt: erst höhere Werte bei Erwachsenen und Älteren auf dem Land, später niedrigere bei Kleinkindern.
+Der Stadt–Land-Unterschied hängt vom Alter ab, am deutlichsten in W3 bis W6. Die Effekte sind meist moderat. Im Vergleich der acht Modelle verschiebt sich das Muster von höheren Werten auf dem Land bei Erwachsenen und Älteren hin zu niedrigeren Werten bei Kleinkindern.

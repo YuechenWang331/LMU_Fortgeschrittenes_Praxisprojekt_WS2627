@@ -85,7 +85,7 @@ Alle gerechneten Ansätze und Sackgassen im Detail: [Abschnitt 8](#8-der-weg-zum
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Holm-p | 0,62 | 0,0044 | 3,1·10⁻⁸ | 1,1·10⁻⁴ | 0,0020 | 2,9·10⁻¹¹ | 0,097 | 0,025 |
 
-- **W3–W6:** deutlich (Holm-p höchstens 1,1·10⁻⁴).
+- **W3–W6:** deutlich (alle Holm-p < 0,003).
 - **W2 und W8:** unter 5 %, in weiterführenden Prüfungen über dem Kursniveau aber nicht stabil ([11.3](#113-im-archiv-analysen-über-dem-kursniveau)); W8 ist mit Bonferroni nicht signifikant (0,066). Vorschlag: „deutlich in W3–W6, Hinweise in W2 und W8“.
 - **W1 und W7:** nicht signifikant.
 
@@ -806,7 +806,7 @@ Die Schritte 1–4 erklären die Bausteine an einem **Lehrbeispiel** (nur W5, nu
 
 ### Eine Zeile der Daten
 
-Eine Zeile = **ein Kreis × eine Altersgruppe × eine Welle** ([`covid_wave_kreis.rds`](../../data_processed/modellauswahl/covid_wave_kreis.rds)). Beispiel W5:
+Eine Zeile entspricht **einem Kreis $k$, einer Altersgruppe $a$ und einer Welle**. Die Zielgröße $Y_{ka}$ ist die Zahl der in dieser Welle gemeldeten Fälle. $\text{Bevölkerung}_{ka}$ ist die mittlere RKI-Wochenbevölkerung derselben Gruppe in der Welle. Die Modellgleichung gilt jeweils für eine Welle. Die Beispieldaten stammen aus W5. [`covid_wave_kreis.rds`](../../data_processed/modellauswahl/covid_wave_kreis.rds)
 
 | Kreis | Kreistyp | Altersgruppe | Fälle | Bevölkerung | Inzidenz je 100.000 |
 |---|---|---|---:|---:|---:|
@@ -819,14 +819,19 @@ Zwei Probleme, die das Modell lösen muss: (1) **sehr unterschiedliche Größen*
 
 ### Schritt 1: Zählmodell mit Offset
 
-```
-y ~ Poisson(μ)                          Var(y) = μ
-log(μ) = log(Bevölkerung) + β0 + β1·x
-```
+$$
+\begin{aligned}
+Y_{ka}&\sim\operatorname{Poisson}(\mu_{ka}),
+&\operatorname{Var}(Y_{ka})&=\mu_{ka},\\
+\log\mu_{ka}
+&=\log(\text{Bevölkerung}_{ka})+\beta_{0a}
++\boldsymbol{\beta}_{1a}^{\top}\mathbf{Kreistyp}_k.
+\end{aligned}
+$$
 
-- **Offset `log(Bevölkerung)`** mit festem Koeffizienten 1: umgestellt `log(μ / Bevölkerung) = β0 + β1·x` → modelliert wird die **Inzidenz**, große Kreise tragen mehr Information bei. Eine lineare Regression auf die Inzidenz würde einen Kreis mit 5.000 und einen mit 500.000 Einwohnern gleich behandeln.
-- **Log-Link:** Effekte wirken multiplikativ; `exp(β)` ist das **Inzidenzverhältnis (IRR)**: 1 = kein Unterschied, > 1 höher, < 1 niedriger als die Referenz.
-- Lehrbeispiel (nur Kreistyp): `exp(β0)` = 0,282 → Großstädte hatten in W5 bei 18–39 rund 28.200 Fälle je 100.000; Typ 4 hat IRR 1,20 (noch ohne Adjustierung).
+- Der **Offset** $\log(\text{Bevölkerung}_{ka})$ hat den festen Koeffizienten 1. Ziehen wir ihn auf beiden Seiten ab, erhalten wir links $\log(\mu_{ka}/\text{Bevölkerung}_{ka})$, also die logarithmierte erwartete Inzidenz.
+- Durch den **Log-Link** entspricht $\exp(\beta_{1a,t})$ dem Inzidenzverhältnis (IRR) für Kreistyp $t$ gegenüber T1. Ein IRR über 1 bedeutet eine höhere Inzidenz, eines unter 1 eine niedrigere.
+- Für W5 und die Altersgruppe 18–39 ergibt $\exp(\beta_{0a})=0{,}282$ im Lehrbeispiel etwa 28.200 Fälle je 100.000 Einwohner in Großstädten. Das unadjustierte IRR für T4 beträgt 1,20.
 
 ### Schritt 2: Überdispersion → negativ-binomial
 
@@ -837,7 +842,7 @@ Poisson verlangt Varianz = Mittelwert. Prüfgröße: **Pearson-Dispersion** = Σ
 | Poisson | 0,001 |
 | negativ-binomial | 0,017 |
 
-Faktor ≈ 14 ≈ √192 – mit Poisson wäre fast alles „signifikant“. **NB2:** `Var(y) = μ + μ²/θ`; θ groß → fast Poisson, θ klein → starke Zusatzstreuung (jede Zeile schwankt um etwa ±√(1/θ) um die Vorhersage). Lehrbeispiel: θ = 84, Pearson-Dispersion **1,02**, also etwa ±11 % Schwankung je Kreis.
+Das Verhältnis der Standardfehler beträgt etwa 14 und liegt damit in der Größenordnung von $\sqrt{192}$. **NB2** setzt $\operatorname{Var}(Y_{ka})=\mu_{ka}+\mu_{ka}^2/\theta$. Bei gleichem Mittelwert nimmt die Zusatzstreuung mit kleinerem $\theta$ zu. Im Lehrbeispiel beträgt $\hat\theta$ rund 84 und die Pearson-Dispersion **1,02**.
 
 **Für alle 56 Zellen von m1 nachgerechnet** ([`27_poisson_nb2_m1.R`](../../Scripts/modellauswahl/27_poisson_nb2_m1.R), Bericht [`Poisson_vs_NB2_m1.md`](Poisson_vs_NB2_m1.md), fig35): Poisson und NB2 mit der vollständigen m1-Spezifikation (Kreistyp, Bundesland, drei Kovariaten; Freiheitsgrade 378).
 
@@ -859,7 +864,7 @@ Faktor ≈ 14 ≈ √192 – mit Poisson wäre fast alles „signifikant“. **N
 **Konfundierung:** Von den 75 östlichen Kreisen sind 48 % dünn besiedelt (Typ 4), von den 325 westlichen nur 20 %; gleichzeitig unterscheidet sich die Inzidenz zwischen Ost und West je Welle stark.
 
 - **Bundesland als fester Effekt** (16 Stufen): Der Kreistyp-Effekt wird **nur innerhalb der Länder** geschätzt. Nebenwirkung: In Hamburg, Bremen, Berlin (nur Typ 1) und im Saarland (nur Typ 2) gibt es innerhalb des Landes keinen Kreistyp-Kontrast – diese 10 Kreise (25 % der Großstadtbevölkerung) tragen nichts zum Kreistyp-Effekt bei.
-- **Kovariaten (vorläufig, Satz K1),** Mittelwerte 2020–2023, z-standardisiert (`exp(δ)` = IRR je +1 SD): `z_sgb2` (SGB-II-Empfänger je 1.000, soziale Lage), `z_p65` (Anteil 65+, Altersstruktur), `z_ltour` (log Übernachtungen je Einwohner, Tourismus; die fehlenden Werte 2020 sind ohne Bedeutung, [12](#12-kovariaten-auswahl-und-sensitivität)). Andere Sätze: [12](#12-kovariaten-auswahl-und-sensitivität).
+- **Weitere Strukturmerkmale (vorläufiger Satz K1)** sind SGB-II-Bezug je 1.000 Einwohner (`z_sgb2`), der Bevölkerungsanteil ab 65 Jahren (`z_p65`) und der Logarithmus der Übernachtungen je Einwohner (`z_ltour`). Die Mittelwerte für 2020–2023 werden z-standardisiert. $\exp(\beta_{3a,r})$ ist das IRR je zusätzlicher Standardabweichung des Merkmals $r$ in Altersgruppe $a$, bei gleichen übrigen Prädiktoren. [Abschnitt 12](#12-kovariaten-auswahl-und-sensitivität)
 
 **Die Adjustierung verändert den Effekt deutlich** (Lehrbeispiel, NB):
 
@@ -872,7 +877,7 @@ Faktor ≈ 14 ≈ √192 – mit Poisson wäre fast alles „signifikant“. **N
 Mehr Adjustierung ist aber nicht automatisch besser (Mediatoren → Überadjustierung, Abschnitt 12).
 ### Schritt 5: alles altersspezifisch (Interaktionen)
 
-Die Frage „unterscheidet sich der Zusammenhang zwischen Altersgruppen?“ verlangt, dass **jede Altersgruppe ihre eigenen Kreistyp-Effekte** hat: `grp:kt` → β_{a,t}, 7 × 3 = **21 Kreistyp-Koeffizienten je Welle**. Auch Bundesland und Kovariaten wirken je Altersgruppe verschieden (`grp:state`, `grp:(z_sgb2 + z_p65 + z_ltour)`): Wäre der Bundesland-Effekt für alle Altersgruppen gleich, eine landesweite Schultest-Strategie wirkte aber nur bei Kindern, würde der Rest in die Kreistyp × Alter-Interaktion „durchsickern“ (genau das ist im GAM passiert, Stufe 2).
+Für jede Altersgruppe enthält $\boldsymbol{\beta}_{1a}$ die drei Kreistyp-Koeffizienten $\beta_{1a,t}$ für T2–T4 gegenüber T1 (`grp:kt`). Damit hat jede Welle **21 Kreistyp-Koeffizienten**. Auch die Koeffizienten für das Bundesland ($\boldsymbol{\beta}_{2a}$) und die weiteren Strukturmerkmale ($\boldsymbol{\beta}_{3a}$) dürfen je Altersgruppe variieren (`grp:state`, `grp:(z_sgb2 + z_p65 + z_ltour)`). So kann das Modell beispielsweise Unterschiede zwischen Bundesländern abbilden, die aufgrund von Schultests vor allem Kinder betreffen.
 
 Feste Koeffizienten je Welle: 7 (Altersgruppe) + 21 (Kreistyp) + 105 (Bundesland) + 21 (Kovariaten) = **154**.
 
@@ -881,12 +886,12 @@ Feste Koeffizienten je Welle: 7 (Altersgruppe) + 21 (Kreistyp) + 105 (Bundesland
 
 Die 7 Zeilen eines Kreises sind **nicht unabhängig**: Ein Kreis mit vielen Ausbrüchen oder viel Testen liegt meist in mehreren Altersgruppen über dem Erwarteten. Die getrennten Fits liefern deshalb keine Kovarianz zwischen den Altersgruppen, mit der man direkt testen könnte, ob z. B. 0,90 (0–5) und 1,15 (80+) verschieden sind. A1 modelliert die Abhängigkeit mit einem **zufälligen Achsenabschnitt je Kreis** (Random Intercept, wie im Kurs):
 
-```
-Kreis-Anteil im linearen Prädiktor:   b_k        b_k ~ N(0, σ_b²)
-```
+$$
+\gamma_k \overset{\mathrm{iid}}{\sim} \mathcal{N}(0,\sigma_\gamma^2).
+$$
 
-- `b_k`: wie stark Kreis k insgesamt über (> 0) oder unter (< 0) dem Erwarteten liegt, gleich in allen Altersgruppen; in R `(1 | ags)`.
-- Geschätzte SD σ_b: W1 0,42, W2 0,24, W3 0,26, W4 0,25, W5 0,08, W6 0,14, W7 0,14, W8 0,20 ([`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv), Spalte `sd_kreis`). In W1 unterscheiden sich die Kreise am stärksten.
+- $\gamma_k$ verschiebt den linearen Prädiktor aller sieben Altersgruppen in Kreis $k$ um denselben Betrag. In R entspricht das `(1 | ags)`.
+- Die geschätzte Standardabweichung $\sigma_\gamma$ liegt in W1 bei 0,42, in W2 bei 0,24, in W3 bei 0,26, in W4 bei 0,25, in W5 bei 0,08, in W6 und W7 bei 0,14 und in W8 bei 0,20. [`main_dispersion.csv`](../../results/modellauswahl/tables/main_dispersion.csv) (Spalte `sd_kreis`)
 
 | Variante | Bewertung |
 |---|---|
@@ -907,16 +912,40 @@ Diagnose am Vorgängermodell: siehe Tabelle in Stufe 4 (0–5 bis 3,41, 80+ bis 
 
 ### Das vollständige Modell
 
-```
-y_ka | b_k ~ NB(μ_ka, θ_a)            Var = μ_ka + μ_ka² / θ_a
+$$
+Y_{ka}\mid\gamma_k \sim \mathrm{NB2}(\mu_{ka},\theta_a),
+\qquad
+\gamma_k \overset{\mathrm{iid}}{\sim}\mathcal N(0,\sigma_\gamma^2).
+$$
 
-log μ_ka = log Bev_ka                 Offset
-         + α_a                        Niveau der Altersgruppe
-         + β_{a,Typ(k)}               Kreistyp-Effekt je Altersgruppe (Referenz Großstadt)
-         + γ_{a,Land(k)}              Bundesland je Altersgruppe
-         + δ_a' x_k                   SGB-II, 65+, Tourismus je Altersgruppe
-         + b_k                        Kreis-Effekt, b_k ~ N(0, σ_b²)
-```
+$$
+\begin{aligned}
+\log\mu_{ka}
+={}&\log\!\bigl(\text{Bevölkerung}_{ka}\bigr)
++\beta_{0a}
++\boldsymbol{\beta}_{1a}^{\top}\mathbf{Kreistyp}_{k}\\
+&+\boldsymbol{\beta}_{2a}^{\top}\mathbf{Bundesland}_{k}
++\boldsymbol{\beta}_{3a}^{\top}\mathbf{Strukturmerkmale}_k
++\gamma_k.
+\end{aligned}
+$$
+
+| Term | Bedeutung in der jeweiligen Welle |
+|---|---|
+| $\log(\text{Bevölkerung}_{ka})$ | Offset mit festem Koeffizienten 1 |
+| $\beta_{0a}$ | Achsenabschnitt der Altersgruppe $a$ |
+| $\boldsymbol{\beta}_{1a}^{\top}\mathbf{Kreistyp}_{k}$ | Drei Kreistyp-Dummys für T2–T4 gegenüber T1, mit eigenen Koeffizienten je Altersgruppe |
+| $\boldsymbol{\beta}_{2a}^{\top}\mathbf{Bundesland}_{k}$ | 15 Bundesland-Dummys gegenüber einem Referenzland, mit eigenen Koeffizienten je Altersgruppe |
+| $\boldsymbol{\beta}_{3a}^{\top}\mathbf{Strukturmerkmale}_k$ | Drei z-standardisierte regionale Strukturmerkmale mit eigenen Koeffizienten je Altersgruppe |
+| $\gamma_k$ | Zufälliger Achsenabschnitt des Kreises $k$, gemeinsam für alle Altersgruppen |
+| $\theta_a$ | Dispersionsparameter der Altersgruppe $a$ |
+
+$$
+\mathbb{E}(Y_{ka}\mid\gamma_k)=\mu_{ka},
+\qquad
+\operatorname{Var}(Y_{ka}\mid\gamma_k)
+=\mu_{ka}+\frac{\mu_{ka}^2}{\theta_a}.
+$$
 
 ```r
 mod <- glmmTMB(cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour)
@@ -933,9 +962,9 @@ anova(mod0, mod)                            # LR-Test, df 18
 
 ### Der Haupttest
 
-- H₀: β_{a,t} = β_t für alle 7 Altersgruppen a und alle 3 Typen t (der Kreistyp-Effekt ist in allen Altersgruppen gleich).
+- Unter der Nullhypothese $H_0$ gilt $\boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle sieben Altersgruppen $a$. Die drei Kreistyp-Kontraste gegenüber T1 gelten dann jeweils für alle Altersgruppen.
 - **LR-Test:** A1 gegen das Modell, in dem der Kreistyp nur einen gemeinsamen Effekt hat (`grp:kt` → `kt`); 21 − 3 = **18 Freiheitsgrade**.
-- Zum Vergleich der **Wald-Test** derselben Hypothese (18 Kontraste β_{a,t} − β_{0–5,t}; je Typ einzeln df 6): gleiche Schlüsse ([`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv), Spalten `chi2`, `p`, `p_holm`).
+- Der ergänzende **Wald-Test** prüft dieselbe Hypothese anhand der 18 Kontraste $\beta_{1a,t}-\beta_{1,(0\text{–}5),t}$ und führt zu denselben Testentscheidungen. Die Einzeltests je Typ haben sechs Freiheitsgrade. [`main_tests.csv`](../../results/modellauswahl/tables/main_tests.csv) (Spalten `chi2`, `p`, `p_holm`)
 - **Holm-Korrektur** über die 8 Wellen (8 globale Tests).
 - Er prüft **nicht**, ob der Kreistyp überhaupt mit der Inzidenz zusammenhängt, sondern nur, ob der Effekt **zwischen den Altersgruppen verschieden** ist.
 
@@ -1190,11 +1219,11 @@ Damit niemand dieselben Wege noch einmal geht:
 | **IRR** (Inzidenzverhältnis) | exp(Koeffizient); Faktor gegenüber der Referenz (Großstadt) |
 | **Überdispersion** | Varianz größer als bei Poisson (Varianz = Mittelwert) |
 | **θ** (NB-Dispersionsparameter) | Var = μ + μ²/θ; groß = fast Poisson, klein = viel Zusatzstreuung |
-| **Pearson-Dispersion** | Σ(Pearson-Residuen²)/Freiheitsgrade; ≈ 1 bei passender Varianzannahme |
+| **Pearson-Dispersion** | In A1 das Mittel der quadrierten bedingten Pearson-Residuen je Altersgruppe und Welle. Die geschätzten Kreis-Effekte beeinflussen den Referenzwert. |
 | **fester Effekt** | Parameter, der für jede Stufe einzeln geschätzt wird (z. B. 16 Bundesländer) |
 | **Zufallseffekt** | Abweichung je Einheit (Kreis), als Zufallsvariable modelliert; geschätzt wird ihre Streuung |
 | **GLMM** | generalisiertes lineares gemischtes Modell = GLM + Zufallseffekte |
-| **zufälliger Achsenabschnitt (Random Intercept)** | Kreis-Effekt b_k ~ N(0, σ²): ein Kreis liegt in allen Altersgruppen gleich stark über oder unter dem Erwarteten |
+| **zufälliger Achsenabschnitt (Random Intercept)** | $\gamma_k \sim \mathcal{N}(0,\sigma_\gamma^2)$ verschiebt den linearen Prädiktor aller Altersgruppen eines Kreises um denselben Betrag |
 | **bedingte Residuen** | Residuen gegeben den geschätzten Kreis-Effekt |
 | **GAM** | generalisiertes additives Modell; Effekte als glatte Funktionen (hier des Alters) |
 | **Konfundierung / Confounder** | Variable, die mit Kreistyp und Inzidenz zusammenhängt und den Vergleich verzerrt |

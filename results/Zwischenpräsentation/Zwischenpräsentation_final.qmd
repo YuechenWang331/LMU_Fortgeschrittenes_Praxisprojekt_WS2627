@@ -13,6 +13,7 @@ format:
     background-transition: none
     html-math-method: mathml
     css: modellierung.css
+    resource-path: [".", Modellierung]
     embed-resources: true
 ---
 ## Zusammenhang zwischen Strukturmerkmalen und Inzidenzverläufen in den Altersgruppen {style="text-align: center;font-size:60px;"}
@@ -29,27 +30,27 @@ format:
 
 ## Entwicklung der Fallzahlen in allen Altersgruppen
 
-![](..\Altsgruppen_ZeitlicheEntwicklung\02_facets_7_groups.png){width="80%" fig-align="center"}
+![](../Altsgruppen_ZeitlicheEntwicklung/02_facets_7_groups.png){width="80%" fig-align="center"}
 
 ## Darstellung Kreistypen
 
-![](Einführung\abbildungen\E01_karte_kreistyp.png){width="80%" fig-align="center"}
+![](Einführung/abbildungen/E01_karte_kreistyp.png){width="80%" fig-align="center"}
 
 ## Inzidenz Kreistypen
 
-![](Einführung\abbildungen\E03_inzidenz_kreistyp.png){width="80%" fig-align="center"}
+![](Einführung/abbildungen/E03_inzidenz_kreistyp.png){width="80%" fig-align="center"}
 
 ## Aufteilung in Wellen
 
-![](..\modellauswahl\figures\fig08_rki_phasen.png){width="80%" fig-align="center"} 
+![](../modellauswahl/figures/fig08_rki_phasen.png){width="80%" fig-align="center"}
 
 ## Altersprofil in verschiedenen Wellen
 
-![](..\modellauswahl\figures\fig04_altersprofil_je_welle.png){width="80%" fig-align="center"}
+![](../modellauswahl/figures/fig04_altersprofil_je_welle.png){width="80%" fig-align="center"}
 
 ## Heatmap zum Vergleich der Wellen mit dem Alter
 
-![](Einführung\abbildungen\E10_Heatmap_welle_alter.png){width="80%" fig-align="center"}
+![](Einführung/abbildungen/E10_heatmap_welle_alter.png){width="80%" fig-align="center"}
 
 
 {{< include Modellierung/01_Variablen.qmd >}}

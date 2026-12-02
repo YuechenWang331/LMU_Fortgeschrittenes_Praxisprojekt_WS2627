@@ -32,15 +32,15 @@ save <- function(p, f, w, h) {
   stopifnot(file.copy(tmp, file.path(OUT, f), overwrite = TRUE))
 }
 
-k <- fread(file.path("results/modellauswahl/archiv/tables", "a1faktor_kt_coef.csv"))                       # A1_Faktor (bis 30.11.2026 "A1"): Kreistyp-Koeffizienten
+k <- fread(file.path(TAB, "main_kt_coef.csv"))
 k[, `:=`(grp = factor(grp, GR, GRL), sig = lo > 1 | hi < 1)]
-tt <- fread(file.path("results/modellauswahl/archiv/tables", "a1faktor_tests.csv"))[test == "alle Typen"]  # A1_Faktor (bis 30.11.2026 "A1"): Haupttest je Welle
+tt <- fread(file.path(TAB, "main_tests.csv"))[test == "alle Typen"]
 
 # --- 1. Ergebnis: Haupttest (Holm-p) über der IRR-Heatmap für T4 --------------------------------
 d <- k[term == "T4"][, `:=`(x = as.integer(sub("W", "", wave)), y = 8 - as.integer(grp),
                            lab = paste0(dez(irr), fifelse(sig, "*", "")))]
-tt[, `:=`(x = as.integer(sub("W", "", wave)), sigH = p_holm < .05,
-          lab = paste0(fifelse(p_holm < .001, "< 0,001", dez(p_holm, 3)), fifelse(wave == "W8", "*", "")))]
+tt[, `:=`(x = as.integer(sub("W", "", wave)), sigH = p_holm_LR < .05,
+          lab = fifelse(p_holm_LR < .001, "< 0,001", dez(p_holm_LR, 3)))]
 YP <- 8.32                                                           # Zeile des Haupttests
 p1 <- ggplot() +
   geom_tile(data = d, aes(x, y, fill = irr), colour = "white", linewidth = 1.2) +

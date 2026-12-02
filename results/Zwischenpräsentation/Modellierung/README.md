@@ -25,32 +25,32 @@ Sprechtext und Rückfragen stehen nicht in den qmd-Dateien. Wer eine Folie ände
 | 1 | Modell A1 im Überblick + Variablen (mit Schritt ①–⑥ je Variable) | `01_Variablen.qmd` | ≈ 45 s |
 | 2 | ① Offset + ② NB2 | `02_Modellaufbau.qmd` | ≈ 40 s |
 | 3 | ③ Kreistyp × Altersgruppe + ④ Adjustierung | `02_Modellaufbau.qmd` | ≈ 50 s |
-| 4 | ⑤ Kreis-Faktor + ⑥ θ je Altersgruppe = Modell A1 | `02_Modellaufbau.qmd` | ≈ 45 s |
+| 4 | ⑤ Kreis-Intercept + ⑥ θ je Altersgruppe = Modell A1 | `02_Modellaufbau.qmd` | ≈ 45 s |
 | 5 | Ergebnis: Haupttest je Welle + IRR dünn besiedelt ÷ Großstadt | `03_Ergebnisse.qmd` | ≈ 55 s |
 | 6 | Fazit | `03_Ergebnisse.qmd` | ≈ 30 s |
 
-Summe ≈ 4:25. `Sprechtext.md` hat 527 Wörter, bei 130 Wörtern pro Minute 4,1 min.
+Summe ≈ 4:25. Der Vortragstext steht in `Sprechtext.md`.
 
 Die Folien 2–4 bauen das Modell schrittweise auf: oben die Schrittleiste ①–⑥, unten die Gleichung,
 die von Folie zu Folie wächst (neuer Teil orange). Folie 1 zeigt das vollständige Modell A1 als Überblick, Folie 4 kommt wieder dort an.
 
 ## Notation
 
-Angelehnt an die Vorlesung (Rückmeldung aus der Gruppe, 30.11.2026): Variablen stehen als Wörter in der Formel,
-$\beta$ sind feste Effekte, $\gamma_i$ ist der Random Effect.
+Die Folien verwenden die Notation des [Gesamtberichts](../../../reports/modellauswahl/Modellauswahl_Gesamtbericht.md). Die feste Komponente enthält $\beta_{0a}$ und drei altersgruppenspezifische Koeffizientenvektoren.
 
 | Symbol | Bedeutung |
 |---|---|
-| $i$, $j$ | Kreis (400), Altersgruppe (7) |
-| $\text{Fälle}_{ij}$, $\text{Einwohner}_{ij}$ | Zielgröße, Offset |
-| $\beta_{0j}$ | Grundniveau je Altersgruppe |
-| $\beta_{1j}$ | Kreistyp-Effekt je Altersgruppe (3 Einträge T2–T4, Referenz Großstadt); IRR $= \exp(\beta_{1j})$ |
-| $\beta_{2j}$, $\beta_{3j}$ | Bundesland (dummy-kodiert), drei Strukturmerkmale |
-| $\lambda_j \gamma_i$ | Kreis-Faktor: $\gamma_i \sim \mathcal{N}(0,1)$ je Kreis, Gewicht $\lambda_j$ je Altersgruppe |
-| $\theta_j$ | Dispersion je Altersgruppe |
+| $k$, $a$ | Kreis (400), Altersgruppe (7) |
+| $Y_{ka}$ | Gemeldete Fälle je Kreis und Altersgruppe in der Welle |
+| $\log(\text{Bevölkerung}_{ka})$ | Offset mit festem Koeffizienten 1 |
+| $\beta_{0a}$ | Achsenabschnitt je Altersgruppe |
+| $\boldsymbol{\beta}_{1a}$ | Kreistyp-Koeffizienten für T2–T4 gegenüber T1. Für Typ $t$ gilt $\mathrm{IRR}_{a,t}=\exp(\beta_{1a,t})$. |
+| $\boldsymbol{\beta}_{2a}$ | Koeffizienten der 15 Bundesland-Dummys je Altersgruppe |
+| $\boldsymbol{\beta}_{3a}$ | Koeffizienten der drei weiteren Strukturmerkmale je Altersgruppe |
+| $\gamma_k$ | Gemeinsamer zufälliger Achsenabschnitt eines Kreises mit $\gamma_k\sim\mathcal N(0,\sigma_\gamma^2)$ |
+| $\theta_a$ | Dispersionsparameter je Altersgruppe |
 
-Haupttest: $H_0: \beta_{11} = \dots = \beta_{17}$. Frühere Fassung: $Y_{ka}$, $N_{ka}$, $\alpha_a$, $\beta_{a,T(k)}$,
-$\gamma_{a,B(k)}$ (Bundesland), $\delta_a$, $\lambda_a u_k$, $\theta_a$ (dieselben Größen in derselben Reihenfolge).
+Unter $H_0$ gilt $\boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle sieben Altersgruppen. Der LR-Test hat 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert.
 
 ## Backup (nur bei Rückfragen)
 
@@ -58,7 +58,7 @@ $\gamma_{a,B(k)}$ (Bundesland), $\delta_a$, $\lambda_a u_k$, $\theta_a$ (dieselb
 |---|---|---|
 | Kreistyp-Effekte aller drei Kreistypen (fig27) | `B1_Alle_Kreistypen.qmd` | „Und T2, T3?“ – die Ergebnisfolie zeigt nur T4 |
 | Modelldiagnostik (Dispersion, Residualkorrelation, Moran's I) | `B2_Modelldiagnostik.qmd` | Fragen zu Restkorrelation, Dispersion 40–59, räumlicher Abhängigkeit |
-| Kovariatenwahl (A1 mit sieben Kovariatensätzen) | `B3_Kovariaten.qmd` | Fragen zur Kovariatenwahl und zur Robustheit des Haupttests |
+| Kovariatenwahl (Sensitivitätsanalyse aus A1_Faktor) | `B3_Kovariaten.qmd` | Fragen zur Kovariatenwahl und zum Einfluss auf die Kreistyp-Kontraste |
 
 Was zu jeder Backup-Folie gesagt wird, steht in `Rueckfragen.md`.
 
@@ -83,29 +83,25 @@ mit der Klasse `.hm-slide`.
 Rscript "results/Zwischenpräsentation/Modellierung/R/abbildungen.R"
 ```
 
-Aus dem Wurzelordner des Repos ausführen. Das Skript liest nur fertige Tabellen aus `results/modellauswahl/archiv/tables/`
-(`a1faktor_kt_coef.csv`, `a1faktor_tests.csv`) und schreibt `abb/ergebnis_heatmap_T4.png` (Folie 5).
-Übernommen aus dem Modellteil: `archiv/figures/fig27_a1faktor_kreistyp_alter.png` (Backup B1; frühere fig27).
+Aus dem Wurzelordner des Repos ausführen. Das Skript liest `main_kt_coef.csv` und `main_tests.csv` aus `results/modellauswahl/tables/` und schreibt `abb/ergebnis_heatmap_T4.png` für Folie 5. Backup B1 verwendet `results/modellauswahl/figures/fig27_hauptmodell_kreistyp_alter.png`.
 
 ## Woher die Zahlen kommen
 
 | Aussage | Quelle |
 |---|---|
-| IRR, 95-%-Intervalle (W5-Tabelle, Heatmap) | `results/modellauswahl/archiv/tables/a1faktor_kt_coef.csv` |
-| Haupttest, Holm-p, Moran's I | `results/modellauswahl/archiv/tables/a1faktor_tests.csv` |
-| Ladungen, Pearson-Dispersion A1 | `results/modellauswahl/archiv/tables/a1faktor_dispersion.csv` |
+| IRR, 95-%-Intervalle (W5-Tabelle, Heatmap) | `results/modellauswahl/tables/main_kt_coef.csv` |
+| LR-Haupttest, Holm-p, Moran's I | `results/modellauswahl/tables/main_tests.csv` (Holm-p in `p_holm_LR`) |
+| Standardabweichung $\sigma_\gamma$ und bedingte Pearson-Dispersion von A1 | `results/modellauswahl/tables/main_dispersion.csv` |
 | Poisson gegen NB2 (28,04 → 1,10) | `poisson_nb2_m1_dispersion_summary.csv` |
-| 80+ ÷ 0–5 (Rückfragen) | `rank2_alt_jung.csv` (Zeilen A1) |
-| Bootstrap-Referenz 40–59, Residualkorrelation 0,71 | `a1diag_boot_dispersion.csv`, `a1diag_boot_residkorrelation.csv` |
-| Kovariatensätze K0–K5 (B3) | `a1kov_vergleich.csv`, `a1kov_zerlegung.csv`, `a1kov_tests_holm.csv`; Bericht `reports/modellauswahl/A1_Kovariatensaetze.md` |
+| 80+ ÷ 0–5 (Rückfragen) | `results/modellauswahl/tables/main_alt_jung.csv` |
+| Residualkorrelation 0,71 in der früheren Variante A1_Faktor | `results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv` |
+| Kovariatensätze K0–K5 (B3, frühere Variante A1_Faktor) | `results/modellauswahl/archiv/tables/a1kov_*.csv`, [Sensitivitätsbericht](../../../reports/modellauswahl/archiv/A1_Kovariatensaetze.md) |
 | Lehrbeispiel Adjustierung (+18 → +15 → +8 %) | `reports/modellauswahl/Modellauswahl_Gesamtbericht.md`, Abschnitt 9, Schritt 4 (nicht in den Projekttabellen) |
 
-## Ins Gruppen-Deck übernehmen
+## Gruppen-Deck
 
-In `../Zwischenpräsentation.qmd` (Folie „Modellwahl“):
+`../Zwischenpräsentation_final.qmd` bindet dieselben Modellfolien ein und enthält die Backup-Folien am Ende.
 
-1. Im YAML-Kopf die CSS-Datei ergänzen: `css: [Modellierung/modellierung.css]` (bei mehreren Dateien als Liste).
-2. Die Folien mit Pfad einbinden, z. B. `{{< include Modellierung/01_Variablen.qmd >}}` usw.
-   Die Backup-Folien (`B1`–`B3`) ans Ende des Gruppen-Decks setzen, nicht direkt hinter den Modellteil.
-   Die Bildpfade in den Folien sind relativ zu diesem Ordner (`abb/…`, `../../modellauswahl/figures/…`) und
-   müssen im Gruppen-Deck um `Modellierung/` ergänzt werden.
+```bash
+quarto render "results/Zwischenpräsentation/Zwischenpräsentation_final.qmd"
+```
