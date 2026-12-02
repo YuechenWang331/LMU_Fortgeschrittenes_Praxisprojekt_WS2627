@@ -19,8 +19,23 @@ Meist IRR 0,6–1,3, also moderat. 56 von 168 Koeffizienten sind unkorrigiert si
 Bundesland: Der Osten hat mehr dünn besiedelte Kreise (48 % gegen 20 %), Ost–West stecke sonst im Kreistyp-Effekt. Begründung ausführlich in `reports/modellauswahl/Kovariaten_Stellungnahme.md`.
 Das Altersprofil wechselt von Welle zu Welle stark; ein gemeinsamer Koeffizient wäre eine starke Annahme. Folge sind 154 feste Koeffizienten je Welle bei 2.800 Beobachtungen.
 
+**Was ist mit den Stadtstaaten, wenn Bundesland im Modell ist?**
+Berlin und Hamburg (je ein Kreis), Bremen (Bremen und Bremerhaven) sind nur Großstadt (k₀), das Saarland hat nur städtische Kreise (6 × k₁). In diesen vier Ländern gibt es keinen Vergleich zwischen Kreistypen; ihr Bundesland-Koeffizient nimmt sie ganz auf. Der Kreistyp-Effekt kommt also aus den übrigen 12 Ländern mit 390 Kreisen. Das ist gewollt: Wir vergleichen nur Kreise im selben Land (`struct_kreis_const.rds`, `kreistyp_code`).
+
+**Was bedeuten die Pfeile im Schema auf Folie 6 und 7?**
+Die Schemata sind Annahmen, keine Ergebnisse. Bundesland → Kreistyp heißt: Die Länder unterscheiden sich in der Siedlungsstruktur (Ost 48 % dünn besiedelte Kreise, West 20 %); der Kreistyp ist eine BBSR-Einteilung, die das Bundesland nicht „verursacht“, aber die Verteilung hängt am Bundesland. Bundesland → Inzidenz: Maßnahmen und Testregeln der Länder. Auf Folie 7 ist Kreistyp → Strukturmerkmale die Mediator-Annahme (Querschnitt, keine zeitliche Ordnung). Unbeobachtete Größen (Testverhalten, Impfquote, Einkommen, Grenznähe) fehlen im Schema und sind eine Einschränkung.
+
+**Sind SGB-II-Quote, Anteil 65+ und Tourismus nicht Mediatoren? Dann dürften sie nicht ins Modell.** (Folie 7)
+Möglich, und das ist eine Annahme: Kreistyp und Merkmale liegen nur als Querschnitt vor, es gibt keine zeitliche Ordnung. Wenn die Merkmale überwiegend Folgen des Kreistyps sind, nimmt ihre Adjustierung dem Kreistyp einen Teil seines Effekts (Überadjustierung); dann wäre „nur Bundesland“ die Hauptspezifikation und A1 die Sensitivität. Die SGB-II-Quote lässt sich auch als Störgröße sehen (soziale Lage beeinflusst Wohnort und Kontakte zugleich), dann gehört sie ins Hauptmodell. Deshalb zeigt Folie 7 beides, die Veränderung der Zahlen und das Mediator-Schema, und Folie 12 stellt die Frage. Beispiel W6, 0–5 Jahre, k₃: 0,84 nur mit Bundesland, 0,69 mit allen drei; die SGB-II-Quote trägt am meisten bei (11,4 von 15,1 Prozentpunkten), das gilt nur für diese Zelle. Ausführlich: `reports/modellauswahl/Kovariaten_DAG.md`, `Kovariaten_Stellungnahme.md`.
+
 **Warum ein zufälliger Intercept?**
-Ohne ihn wären die sieben Zeilen eines Kreises unabhängig angenommen. Der Haupttest vergleicht Koeffizienten aus denselben Kreisen; ohne den gemeinsamen Kreis-Effekt wäre der Test nicht korrekt. Ein einfacher Intercept `(1 | ags)` ist Kursstoff (Lineare Modelle, GLMM).
+Ohne ihn wären die sieben Altersgruppen eines Kreises unabhängig angenommen. Der Haupttest vergleicht Koeffizienten aus denselben Kreisen; ohne den gemeinsamen Kreis-Effekt wäre der Test nicht korrekt. Ein einfacher Intercept `(1 | ags)` ist Kursstoff (Lineare Modelle, GLMM).
+
+**Was ist der Unterschied zwischen NB2 (②) und γᵢ (⑦)?**
+NB2 gibt jeder Altersgruppe in jedem Kreis (Kreis × Altersgruppe) einen eigenen, unabhängigen Gamma-Faktor. γᵢ ist ein Faktor je Kreis, den alle sieben Altersgruppen des Kreises teilen; er erzeugt die Korrelation innerhalb des Kreises. NB2 allein würde diese Korrelation nicht abbilden.
+
+**In welche Richtung wäre der Test ohne γᵢ falsch?**
+Erwartung nach der Logik der Split-Plot-Anlage (nicht nachgerechnet): Der Kreistyp ist ein Merkmal des Kreises, die Altersgruppe variiert innerhalb des Kreises. Der Haupttest vergleicht Altersgruppen innerhalb desselben Kreises, dabei fällt γᵢ heraus. Ohne γᵢ stünde die Streuung zwischen Kreisen als unabhängiges Rauschen in jeder Altersgruppe jedes Kreises; der Haupttest wäre dann eher zu konservativ. Die einzelnen IRR (Kreistyp k gegen k₀) sind dagegen Vergleiche zwischen Kreisen; ohne γᵢ wären ihre Intervalle eher zu schmal, die Sterne zu optimistisch.
 
 **Was ist die SGB-II-Quote?**
 Bürgergeld-Empfänger (SGB II, bis 2022 Hartz IV bzw. ALG II) je 1.000 Einwohner des Kreises. Quelle GENESIS 22811 „Sozialberichterstattung“, Merkmal „Gesamtregelleistung (Bürgergeld) n. d. SGB II“, Stichtag 31.12.; Mittel 2020–2023, z-standardisiert (Skript `04_clean_structural.R`, Variable `sgb2_je1000`). Sie dient als Indikator für die soziale Lage des Kreises. Anteil 65+ ist der Anteil der Einwohner ab 65 Jahren.
@@ -31,23 +46,29 @@ LR-Test (6 Freiheitsgrade): 621–1.614 je Welle. In W4–W6 ist θ bei 40–59 
 ## Zum Test
 
 **Was testet der Haupttest genau?**
-Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ,ₖ = β₁,ₖ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen.
+Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ,ₖ = β₁,ₖ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen. Der Test umfasst k₁–k₃; die Tabelle auf Folie 11 zeigt nur k₃.
 
 **Warum Holm?**
-Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist nie schlechter als Bonferroni. W8: Holm 0,025, Bonferroni 0,066.
+Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist nie schlechter als Bonferroni. W8: Holm 0,025, Bonferroni 0,066; deshalb steht W8 auf Folie 11 als „knapp“.
+
+**Im Gesamtbericht steht „deutlich in W3–W6, Hinweis in W2 und W8“. Warum auf den Folien „signifikant in W2–W6 und W8“?**
+Der Gesamtbericht nennt „deutlich“, wenn Holm-p < 0,003. W2 liegt mit 0,004 knapp darüber, W5 mit 0,002 knapp darunter; eine zweite Grenze neben 5 % wirkt willkürlich. Die Folien nutzen deshalb nur die 5-%-Grenze und markieren W8 als knapp, weil es mit Bonferroni nicht mehr signifikant wäre. Holm-p (LR): W1 0,62 · W2 0,004 · W3 < 0,001 · W4 < 0,001 · W5 0,002 · W6 < 0,001 · W7 0,097 · W8 0,025.
+
+**Welche Effekte sind robust gegenüber den Strukturmerkmalen?**
+Zellen (k₃ ÷ k₀) mit Stern in A1 und ohne Strukturmerkmale, in derselben Richtung: 0–5 Jahre in W1, W6, W8 (Großstadt höher); 18–39 in W1 (Großstadt höher); 80+ in W3 (Land, 1,31 bzw. 1,30); W4 18–39 und 70–79 (Land); W5 alle Gruppen ab 6 Jahren (Land, 1,05–1,15). Nicht robust ist z. B. 80+ in W2 (1,30 in A1, 1,06 ohne). Auf Folie 11 stehen nur die ersten, dritten und letzten Punkte.
 
 **Die Sterne in der Tabelle?**
 Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist für mehrfaches Testen korrigiert.
 
 ## Zu den offenen Punkten (auf Folie 12 nur der Punkt Kovariaten)
 
-**Kovariaten (Folie 12).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W3–W6 deutlich, W2 0,004, W8 0,025, W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
+**Kovariaten (Folie 12).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W2–W6 und W8 signifikant (W2 0,004, W8 0,025), W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
 
 **Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, k₃ ÷ k₀ (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
 
 **Raum (Frage 2).** Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8. A1 hat keinen Raumeffekt. Die Variante mit räumlichem Effekt (MRF) gibt ähnliche Kreistyp-Effekte (r = 0,97). Standardfehler können etwas zu klein sein.
 
-**Ein Intercept für alle Altersgruppen (Frage 3).** Benachbarte Altersgruppen hängen vermutlich stärker zusammen, der Test kann etwas zu liberal sein. Deshalb W2 und W8 vorsichtig berichten.
+**Ein Intercept für alle Altersgruppen (Frage 3).** Benachbarte Altersgruppen hängen vermutlich stärker zusammen, der Test kann etwas zu liberal sein. Deshalb W8 (Holm 0,025, Bonferroni 0,066) vorsichtig berichten.
 
 **Wellen (Frage 4).** Acht getrennte Modelle; Unterschiede zwischen Wellen werden beschrieben, nicht getestet. Ein gemeinsames Modell über die Wellen („Option D“) ist nicht Teil von A1.
 
@@ -62,15 +83,15 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 
 | Folie | Zahl | Quelle |
 |---|---|---|
-| 2 | München 18.046 / 92.822, Eichsfeld 1.481 / 5.591 (W5, 0–5) | aus der bisherigen Modellfolie übernommen, nicht neu geprüft |
+| 2 | München 18.046 / 92.822, Eichsfeld 1.481 / 5.591 (W5, 0–5) | fest im Skript; am 2026-12-02 geprüft gegen `data_processed/modellauswahl/covid_wave_kreis.rds` (München 18.045,7 Fälle, Inzidenz 19.441; Eichsfeld 1.481,0 Fälle, 26.492) |
 | 3 | Dispersion 28,04 → 1,10; Standardfehler 4,9× | `poisson_nb2_m1_dispersion_summary.csv`, `poisson_nb2_m1_kreistyp_se.csv` |
 | 4 | Fälle je 100.000 in W5, Großstädte (kumulativ, roh); 6–17 gegen 0–5 etwa 2,0× | `urban_kreistyp_wave_age.csv` |
 | 5 | W5, k₃ ÷ k₀, nur Kreistyp: 1,05 bis 1,18 | `a1_aufbau_nur_kreistyp_kt_coef.csv` (Skript 34) |
-| 6 | 0–5: 1,12 → 0,99; 18–39: 1,18 → 1,14; 48 % gegen 20 % dünn besiedelt | `a1_aufbau_nur_kreistyp_kt_coef.csv`, `a1_ohne_strukturmerkmale_kt_coef.csv` |
-| 7 | 0–5: 0,99 → 0,90; 80+: 1,09 → 1,15 | `a1_ohne_strukturmerkmale_kt_coef.csv`, `main_kt_coef.csv` |
+| 6 | 0–5: 1,12 → 0,99; 18–39: 1,18 → 1,14; 48 % gegen 20 % dünn besiedelt; Schema Bundesland als Confounder (Annahme, `Kovariaten_DAG.md`) | `a1_aufbau_nur_kreistyp_kt_coef.csv`, `a1_ohne_strukturmerkmale_kt_coef.csv` |
+| 7 | 0–5: 0,99 → 0,90; 80+: 1,09 → 1,15; Beispiel W6, 0–5 Jahre: 0,84 → 0,69 (SGB-II allein 0,74, 65+ 0,82, Tourismus 0,85) | `a1_ohne_strukturmerkmale_kt_coef.csv`, `main_kt_coef.csv`, `a1_kovariaten_zerlegung_w6.csv` (Skript 33) |
 | 8 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |
 | 9 | Relative Streuung bei μ = 1.000: √(1/μ + 1/θₐ); θₐ aus W5 | `main_dispersion.csv` |
-| 11 | Heatmap, Holm-p | `main_kt_coef.csv`, `main_tests.csv` |
+| 11 | Heatmap, Holm-p; „knapp“ = Holm < 0,05, Bonferroni (8 × p_LR) ≥ 0,05; Satz zu robusten Effekten | `main_kt_coef.csv`, `main_tests.csv`; robust: zusätzlich `a1_ohne_strukturmerkmale_kt_coef.csv` |
 | 12 | Heatmap ohne Strukturmerkmale, Holm-p, r = 0,58, 63 gegen 56 | `a1_ohne_strukturmerkmale_*.csv` (Skript 32) |
 
-Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen. Die Schrittfolge der Folien 5–7 (nur Kreistyp, + Bundesland, + Strukturmerkmale = A1) ist eine Beschreibung der Veränderung, keine Aussage, welche Variante richtig ist.
+Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen. Der Satz zu robusten Effekten auf Folie 11 ist von Hand formuliert; `assert`-Zeilen im Skript prüfen ihn bei jedem Neubau und brechen ab, wenn er nicht mehr stimmt. Die Schrittfolge der Folien 5–7 (nur Kreistyp, + Bundesland, + Strukturmerkmale = A1) ist eine Beschreibung der Veränderung, keine Aussage, welche Variante richtig ist.

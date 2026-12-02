@@ -44,6 +44,7 @@ theta_w5 = {a: float(disp[("W5", a)]["theta"]) for a in AGES}
 sigma = {w: float(disp[(w, "0-5")]["sd_kreis"]) for w in WAVES}
 oc = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_ohne_strukturmerkmale_kt_coef.csv")}   # + Bundesland
 ok = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_aufbau_nur_kreistyp_kt_coef.csv")}      # nur Kreistyp
+zl = {r["merkmale"]: float(r["irr"]) for r in rd("a1_kovariaten_zerlegung_w6.csv")}                # W6, 0-5, k3: Merkmale einzeln hinzugefügt
 ot = {r["wave"]: r for r in rd("a1_ohne_strukturmerkmale_tests.csv")}
 vg = rd("a1_ohne_strukturmerkmale_vergleich.csv")
 _x = [float(r["est"]) for r in vg]; _y = [float(r["est_a1"]) for r in vg]
@@ -52,6 +53,37 @@ r_ohne = sum((a - _mx) * (b - _my) for a, b in zip(_x, _y)) / math.sqrt(sum((a -
 sig_ohne = sum(r["sig_ohne"] == "TRUE" for r in vg)
 sig_a1 = sum(r["sig_a1"] == "TRUE" for r in vg)
 pois_med, nb2_med = float(dsum["Poisson"]["median"]), float(dsum["NB2"]["median"])
+
+# Haupttest: signifikant nach Holm (5 %); "knapp" = nach Holm signifikant, nach Bonferroni nicht
+holm = {w: float(tests[w]["p_holm_LR"]) for w in WAVES}
+bonf = {w: min(1.0, 8 * float(tests[w]["p_LR"])) for w in WAVES}
+sig_w = [w for w in WAVES if holm[w] < 0.05]
+nsig_w = [w for w in WAVES if holm[w] >= 0.05]
+knapp_w = [w for w in sig_w if bonf[w] >= 0.05]
+
+
+def wlist(ws):
+    """['W2','W3','W4','W5','W6','W8'] -> 'W2–W6 und W8'"""
+    n = [int(w[1:]) for w in ws]
+    runs, s = [], n[0]
+    for a, b in zip(n, n[1:] + [None]):
+        if b != a + 1:
+            runs.append(f"W{s}" if s == a else f"W{s}–W{a}")
+            s = b
+    return runs[0] if len(runs) == 1 else ", ".join(runs[:-1]) + " und " + runs[-1]
+
+
+# k3-Effekte, die in A1 UND ohne Strukturmerkmale signifikant sind, in derselben Richtung.
+# Der Satz auf der Ergebnisfolie ist von Hand formuliert; die asserts prüfen ihn bei jedem Neubau.
+_sig = lambda r: float(r["lo"]) > 1 or float(r["hi"]) < 1
+robust = {(w, a): ("Land" if float(kt[(w, a, "T4")]["irr"]) > 1 else "Großstadt") for w in WAVES for a in AGES
+          if _sig(kt[(w, a, "T4")]) and _sig(oc[(w, a, "T4")])
+          and (float(kt[(w, a, "T4")]["irr"]) > 1) == (float(oc[(w, a, "T4")]["irr"]) > 1)}
+assert all(robust.get((w, "0-5")) == "Großstadt" for w in ("W1", "W6", "W8")), "Satz 0–5 Jahre prüfen"
+assert all(robust.get(("W5", a)) == "Land" for a in AGES[1:]), "Satz W5 prüfen"
+assert robust.get(("W3", "80+")) == "Land" and all(
+    1.25 <= float(d[("W3", "80+", "T4")]["irr"]) <= 1.35 for d in (kt, oc)), "Satz 80+ W3 prüfen"
+irr_a1 = [float(kt[(w, a, "T4")]["irr"]) for w in WAVES for a in AGES]
 
 # ------------------------------------------------------------------ Bausteine
 STEPS = ["Offset", "NB2", "Altersgruppe", "Kreistyp × Alter", "Bundesland", "Strukturmerkmale", "Kreis-Intercept", "θ je Altersgruppe"]
@@ -111,9 +143,66 @@ def dotchart(cur, prev=None):
     return "".join(s)
 
 
+def _arrow(x1, y1, x2, y2, col, mid, dash=False, w=4):
+    d = ' stroke-dasharray="9 6"' if dash else ""
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{w}"{d} marker-end="url(#{mid})"/>')
+
+
+def _markers(spec):
+    return "<defs>" + "".join(
+        f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+        f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for i, c in spec) + "</defs>"
+
+
+def _box(x, y, w, h, fill, stroke, lines):
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="3"/>']
+    n = len(lines)
+    for k, (t, fs, bold) in enumerate(lines):
+        yy = y + h / 2 + (k - (n - 1) / 2) * 24 + fs * 0.35
+        out.append(f'<text x="{x + w / 2}" y="{yy:.0f}" text-anchor="middle" font-size="{fs}" font-weight="{700 if bold else 400}">{t}</text>')
+    return "".join(out)
+
+
+def dag_bundesland():
+    """Bundesland als Confounder: Bundesland -> Kreistyp, Bundesland -> Inzidenz, Kreistyp -> Inzidenz (gesucht)."""
+    G = "#7f98a0"
+    s = [f'<svg viewBox="0 0 720 270" role="img" aria-label="Bundesland beeinflusst Kreistyp und Inzidenz">', _markers([("mo", ORANGE), ("mg", G)])]
+    s.append(_arrow(300, 76, 160, 184, ORANGE, "mo"))
+    s.append(_arrow(420, 76, 560, 184, ORANGE, "mo"))
+    s.append(_arrow(206, 222, 514, 222, G, "mg", dash=True))
+    s.append(_box(250, 8, 220, 66, "#faf5eb", ORANGE, [("Bundesland", 26, True)]))
+    s.append(_box(8, 190, 196, 64, "#edf4f4", TEAL, [("Kreistyp", 26, True)]))
+    s.append(_box(516, 190, 196, 64, "#edf4f4", TEAL, [("Inzidenz", 26, True)]))
+    s.append('<text x="214" y="102" text-anchor="end" font-size="17" fill="#8a6128">Siedlungsstruktur:</text>'
+             '<text x="214" y="124" text-anchor="end" font-size="17" fill="#8a6128">Ost 48 % dünn besiedelt,</text>'
+             '<text x="214" y="146" text-anchor="end" font-size="17" fill="#8a6128">West 20 %</text>')
+    s.append('<text x="506" y="108" font-size="17" fill="#8a6128">Maßnahmen,</text><text x="506" y="130" font-size="17" fill="#8a6128">Testregeln</text>')
+    s.append(f'<text x="360" y="212" text-anchor="middle" font-size="17" fill="{BLUE}" font-weight="700">gesucht: Kreistyp-Effekt</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def dag_struktur():
+    """Strukturmerkmale als möglicher Mediator zwischen Kreistyp und Inzidenz."""
+    G, P = "#7f98a0", "#7e4f9a"
+    s = [f'<svg viewBox="0 0 720 270" role="img" aria-label="Strukturmerkmale als möglicher Mediator zwischen Kreistyp und Inzidenz">', _markers([("mp", P), ("mg2", G)])]
+    s.append(_arrow(120, 186, 262, 90, P, "mp"))
+    s.append(_arrow(458, 90, 600, 186, P, "mp"))
+    s.append(_arrow(206, 222, 514, 222, G, "mg2", dash=True))
+    s.append(_box(226, 8, 268, 80, "#f3edf7", P, [("Strukturmerkmale", 24, True), ("SGB-II · Anteil 65+ · Tourismus", 16, False)]))
+    s.append(_box(8, 190, 196, 64, "#edf4f4", TEAL, [("Kreistyp", 26, True)]))
+    s.append(_box(516, 190, 196, 64, "#edf4f4", TEAL, [("Inzidenz", 26, True)]))
+    s.append(f'<text x="116" y="118" text-anchor="end" font-size="17" fill="{P}">Folge des</text><text x="116" y="140" text-anchor="end" font-size="17" fill="{P}">Kreistyps?</text>')
+    s.append(f'<text x="604" y="118" font-size="17" fill="{P}">wirken auf die</text><text x="604" y="140" font-size="17" fill="{P}">Inzidenz</text>')
+    s.append(f'<text x="360" y="212" text-anchor="middle" font-size="17" fill="{BLUE}" font-weight="700">direkter Kreistyp-Effekt</text>')
+    s.append(f'<text x="500" y="30" font-size="18" font-style="italic" fill="{P}" font-weight="700">Mediator?</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
 def sd_curve():
     """Relative Streuung Poisson (1/√μ) gegen NB2 (√(1/μ+1/θ)), θ = 37 (0–5 Jahre, W5)."""
-    W, H, L, R, T, B = 600, 330, 62, 20, 20, 54
+    W, H, L, R, T, B = 600, 330, 62, 38, 20, 54
     th = theta_w5["0-5"]
     X = lambda m: L + (math.log10(m) - 1) / 4 * (W - L - R)
     ymax = 0.36
@@ -239,7 +328,7 @@ S.append(slide(
     stepbar({1}) + f"""<div class="two">
 <div>
 <div class="formula">Poisson: Var(Y) = μ<br>NB2: Var(Y) = μ + μ² / θ</div>
-<p class="muted">NB2 = Poisson-Zählung mit einem zusätzlichen, zufälligen Faktor je Kreis (Gamma-Poisson): Ausbrüche, Testintensität, lokale Regeln. Dieser Teil bleibt auch in großen Kreisen bestehen.</p>
+<p class="muted">NB2 = Poisson-Zählung mit einem zusätzlichen, zufälligen Faktor <b>je Beobachtung</b>, also je Kreis und Altersgruppe (Gamma-Poisson): Ausbrüche, Testintensität, lokale Regeln. Dieser Teil bleibt auch in großen Kreisen bestehen. Ein gemeinsamer Faktor je Kreis folgt in ⑦.</p>
 <div class="cards">
 <article><small>Pearson-Dispersion, Median</small><strong>{de(pois_med)} → {de(nb2_med)}</strong><p>Poisson → NB2 (Sollwert ≈ 1)</p></article>
 <article><small>Standardfehler</small><strong>{de(se_ratio,1)}×</strong><p>größer mit NB2; sonst viel zu optimistisch</p></article>
@@ -259,7 +348,7 @@ S.append(slide(
 <div>
 <div class="formula">log μ<sub>ia</sub> = log(Bev<sub>ia</sub>) + <b>β<sub>0a</sub></b></div>
 <ul>
-<li><b>β<sub>0a</sub></b> ist das Grundniveau der Referenz (Großstadt) in Altersgruppe a. exp(β<sub>0a</sub>) ist die Inzidenz dieser Altersgruppe.</li>
+<li><b>β<sub>0a</sub></b> ist das Grundniveau der Altersgruppe a, exp(β<sub>0a</sub>) ihre Inzidenz. Sobald der Kreistyp dazukommt (④), gilt es für die Referenz, die Großstadt.</li>
 <li>Die Altersgruppen liegen weit auseinander: Die 6–17-Jährigen haben in W5 gut doppelt so viele Fälle je 100.000 wie die 0–5-Jährigen.</li>
 <li>Kreise haben unterschiedliche Altersstrukturen. β<sub>0a</sub> sorgt dafür, dass wir nur gleiche Altersgruppen vergleichen.</li>
 </ul>
@@ -287,7 +376,7 @@ S.append(slide(
 </ul>
 <p class="take">Rechts sieben verschiedene Werte ({de(min(k4v))} bis {de(max(k4v))}). Sind die β<sub>1a,k</sub> gleich? Das prüft der Haupttest (Folie 11).</p>
 </div>
-<div>{dotchart(k4)}<p class="legend">W5, Modell bis hier (nur Kreistyp): k<sub>3</sub> ÷ k<sub>0</sub> je Altersgruppe, 95-%-Intervall</p></div></div>""",
+<div>{dotchart(k4)}<p class="legend">W5, nur Kreistyp (ohne Bundesland und Strukturmerkmale): k<sub>3</sub> ÷ k<sub>0</sub> je Altersgruppe, 95-%-Intervall</p></div></div>""",
     "Modell mit Offset, NB2, Altersgruppe, Kreistyp × Altersgruppe, Kreis-Intercept und θ je Altersgruppe, ohne Bundesland und Strukturmerkmale (a1_aufbau_nur_kreistyp_kt_coef.csv, Skript 34)."))
 
 # 6 ⑤ Bundesland
@@ -298,32 +387,30 @@ S.append(slide(
     stepbar({4}) + f"""<div class="two">
 <div>
 <div class="formula">… + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>i</sub> + <b>β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>i</sub></b></div>
+{dag_bundesland()}
+<p class="legend">Bundesland = gemeinsame Ursache (Confounder). Ohne es steckt ein Ost–West-Unterschied im Kreistyp-Effekt.</p>
 <ul>
 <li><b>β<sub>2a</sub></b>: eigener Wert je Bundesland und Altersgruppe (15 Dummys).</li>
-<li>Warum: 48 % der östlichen, aber nur 20 % der westlichen Kreise sind dünn besiedelt, und die Länder unterscheiden sich in Maßnahmen und Testregeln.</li>
-<li>Ohne Bundesland steckt ein Ost–West-Unterschied im Kreistyp-Effekt.</li>
 <li><b>0–5 Jahre: {de(float(k4["0-5"]["irr"]))} → {de(float(b5["0-5"]["irr"]))}</b>; 18–39: {de(float(k4["18-39"]["irr"]))} → {de(float(b5["18-39"]["irr"]))}.</li>
 </ul>
 </div>
 <div>{dotchart(b5, k4)}<p class="legend">hohl = nur Kreistyp · gefüllt mit 95-%-KI = + Bundesland</p></div></div>""",
-    "W5, k<sub>3</sub> ÷ k<sub>0</sub>. Nur Kreistyp: a1_aufbau_nur_kreistyp_kt_coef.csv; + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv."))
+    "W5, k<sub>3</sub> ÷ k<sub>0</sub>. Nur Kreistyp: a1_aufbau_nur_kreistyp_kt_coef.csv; + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv. Anteil dünn besiedelter Kreise: Ost 48 %, West 20 %."))
 
 # 7 ⑥ Strukturmerkmale
 S.append(slide(
     "Modell A1 · Schritt ⑥",
-    "Strukturmerkmale: Wir vergleichen Kreise mit ähnlicher Struktur",
-    stepbar({5}) + f"""<div class="two">
-<div>
-<div class="formula">… + β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>i</sub> + <b>β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>i</sub></b></div>
-<ul>
-<li><b>SGB-II-Quote</b> = Bürgergeld-Empfänger je 1.000 Einwohner, sie steht für die soziale Lage des Kreises.</li>
-<li>Dazu <b>Anteil 65+</b> und <b>Tourismus</b>. Alle drei: Mittel 2020–2023, z-standardisiert.</li>
-<li><b>0–5 Jahre: {de(float(b5["0-5"]["irr"]))} → {de(float(a1_w5["0-5"]["irr"]))}</b>, die Großstadt liegt jetzt vorn.<br><b>80+: {de(float(b5["80+"]["irr"]))} → {de(float(a1_w5["80+"]["irr"]))}</b>.</li>
-</ul>
-<p class="take">Das ist A1. Welche Merkmale adjustiert werden, ist noch offen (Folie 12).</p>
+    "Strukturmerkmale: Sie verändern das Ergebnis, aber gehören sie ins Modell?",
+    stepbar({5}) + f"""<div class="formula">… + β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>i</sub> + <b>β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>i</sub></b></div>
+<div class="two">
+<div>{dag_struktur()}<p class="legend">Gesamteffekt = direkter Effekt + Weg über die Strukturmerkmale. Adjustiert man sie, bleibt nur der direkte Effekt.</p></div>
+<div>{dotchart(a1_w5, b5)}<p class="legend">hohl = + Bundesland · gefüllt mit 95-%-KI = + Strukturmerkmale (A1)</p></div></div>
+<div class="cards">
+<article><strong>Sie wirken</strong><p>Die Kreistyp-Effekte ändern sich, nicht einheitlich: <b>0–5 Jahre {de(float(b5["0-5"]["irr"]))} → {de(float(a1_w5["0-5"]["irr"]))}</b>, <b>80+ {de(float(b5["80+"]["irr"]))} → {de(float(a1_w5["80+"]["irr"]))}</b> (W5). Beispiel W6, 0–5 Jahre: {de(zl["nur Bundesland"])} → {de(zl["S+A+T"])}, am meisten durch die SGB-II-Quote (Bürgergeld-Empfänger je 1.000 Einwohner).</p></article>
+<article><strong>Aber: Mediator?</strong><p>Wahrscheinlich überwiegend Folgen des Kreistyps (ältere Bevölkerung auf dem Land, mehr Sozialleistungen in Großstädten). Dann nähme ihre Adjustierung dem Kreistyp einen Teil seines Effekts. Das ist eine Annahme, wir haben nur Querschnittsdaten.</p></article>
 </div>
-<div>{dotchart(a1_w5, b5)}<p class="legend">hohl = + Bundesland · gefüllt mit 95-%-KI = + Strukturmerkmale (A1)</p></div></div>""",
-    "W5, k<sub>3</sub> ÷ k<sub>0</sub>. + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv; A1: main_kt_coef.csv."))
+<p class="take">Offen: Strukturmerkmale ins Hauptmodell (A1) oder nur als Sensitivität? (Folie 12)</p>""",
+    "W5, k<sub>3</sub> ÷ k<sub>0</sub>. + Bundesland: a1_ohne_strukturmerkmale_kt_coef.csv; A1: main_kt_coef.csv. Beispiel W6: a1_kovariaten_zerlegung_w6.csv (Skript 33). SGB-II, Anteil 65+, Tourismus: Mittel 2020–2023, z-standardisiert. Einordnung als Mediator: Kovariaten_DAG.md."))
 
 # 8 ⑦ Kreis-Intercept
 sg = " · ".join(f"{w} {de(sigma[w])}" for w in WAVES)
@@ -334,7 +421,8 @@ S.append(slide(
 <div class="two">
 <div style="align-self:center"><div class="formula">… + <b>γ<sub>i</sub></b>,  γ<sub>i</sub> ~ N(0, σ²)</div></div>
 <div><ul>
-<li>Die sieben Zeilen eines Kreises sind <b>nicht unabhängig</b>. Ohne γ<sub>i</sub> wäre der Test auf Unterschiede zwischen Altersgruppen nicht korrekt.</li>
+<li>Die sieben Altersgruppen eines Kreises sind <b>nicht unabhängig</b>. Ohne γ<sub>i</sub> würden sie als unabhängig behandelt, die Standardfehler und der Haupttest wären nicht korrekt.</li>
+<li>Unterschied zu ②: NB2 gibt <b>jeder Altersgruppe in jedem Kreis</b> einen eigenen Zufallsfaktor, γ<sub>i</sub> ist <b>ein gemeinsamer</b> Faktor für alle sieben Altersgruppen eines Kreises.</li>
 <li>Größe: σ = {de(sigma["W5"])} in W5 bis {de(sigma["W1"])} in W1, ein typischer Kreis weicht um den Faktor exp(σ) von der Vorhersage ab, das sind etwa {de((math.exp(sigma["W5"])-1)*100,0)} % in W5 und {de((math.exp(sigma["W1"])-1)*100,0)} % in W1.</li>
 </ul></div></div>""",
     f"σ je Welle: {sg} (main_dispersion.csv, sd_kreis). Ein gemeinsamer Wert für alle Altersgruppen; benachbarte Altersgruppen hängen vermutlich stärker zusammen."))
@@ -362,30 +450,31 @@ S.append(slide(
 # 8 Gesamtmodell
 S.append(slide(
     "Modell A1 · Zusammenfassung",
-    "Modell A1: Jeder Term beantwortet eine Frage",
+    "Modell A1: Jeder Term hat eine Aufgabe",
     """<div class="formula big">Y<sub>ia</sub> | γ<sub>i</sub> ~ NB2(μ<sub>ia</sub>, <span class="c6">θ<sub>a</sub></span>), γ<sub>i</sub> ~ N(0, σ²)<br>
 log μ<sub>ia</sub> = <span class="c1">log(Bev<sub>ia</sub>)</span> + <span class="c3">β<sub>0a</sub></span> + <span class="c3k">β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>i</sub></span> + <span class="c4">β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>i</sub> + β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>i</sub></span> + <span class="c5">γ<sub>i</sub></span></div>
 <table class="terms">
-<tr><th>Term</th><th>Schritt</th><th>Frage</th></tr>
-<tr><td><span class="c1">log(Bev<sub>ia</sub>)</span></td><td>①</td><td>Vergleichen wir Inzidenzen statt Fallzahlen?</td></tr>
-<tr><td><span class="c3">β<sub>0a</sub></span></td><td>③</td><td>Unterscheiden sich die Altersgruppen im Niveau?</td></tr>
-<tr><td><span class="c3k"><b>β<sub>1a</sub></b></span></td><td>④</td><td><b>Kernfrage: Stadt–Land-Unterschied je Altersgruppe</b></td></tr>
-<tr><td><span class="c4">β<sub>2a</sub></span></td><td>⑤</td><td>Gleiches Bundesland?</td></tr>
-<tr><td><span class="c4">β<sub>3a</sub></span></td><td>⑥</td><td>Ähnliche Struktur (SGB-II-Quote, Anteil 65+, Tourismus)?</td></tr>
-<tr><td><span class="c5">γ<sub>i</sub></span></td><td>⑦</td><td>Hängen die Altersgruppen eines Kreises zusammen?</td></tr>
-<tr><td><span class="c6">θ<sub>a</sub>, NB2</span></td><td>②, ⑧</td><td>Stimmt die Unsicherheit in jeder Altersgruppe?</td></tr>
+<tr><th>Term</th><th>Schritt</th><th>Aufgabe</th></tr>
+<tr><td><span class="c1">log(Bev<sub>ia</sub>)</span></td><td>①</td><td>Inzidenzen statt Fallzahlen vergleichen</td></tr>
+<tr><td><span class="c3">β<sub>0a</sub></span></td><td>③</td><td>eigenes Grundniveau je Altersgruppe</td></tr>
+<tr><td><span class="c3k"><b>β<sub>1a</sub></b></span></td><td>④</td><td><b>Frage 2, der Kern: Stadt–Land-Unterschied je Altersgruppe</b></td></tr>
+<tr><td><span class="c4">β<sub>2a</sub></span></td><td>⑤</td><td>Frage 1: Vergleich im selben Bundesland</td></tr>
+<tr><td><span class="c4">β<sub>3a</sub></span></td><td>⑥</td><td>Frage 1: ähnliche Struktur (SGB-II-Quote, Anteil 65+, Tourismus)</td></tr>
+<tr><td><span class="c5">γ<sub>i</sub></span></td><td>⑦</td><td>Altersgruppen eines Kreises hängen zusammen</td></tr>
+<tr><td><span class="c6">θ<sub>a</sub>, NB2</span></td><td>②, ⑧</td><td>richtige Unsicherheit in jeder Altersgruppe</td></tr>
 </table>
-<p class="muted">Ein Modell je Welle (W1–W8), 2.800 Beobachtungen, 154 feste Koeffizienten je Welle. Hauptparameter: IRR = exp(β<sub>1a,k</sub>).</p>""",
+<p class="muted">Frage 3: ein Modell je Welle (W1–W8), je 2.800 Beobachtungen und 154 feste Koeffizienten. Hauptparameter: IRR = exp(β<sub>1a,k</sub>).</p>""",
     "Modellvorschlag A1 (glmmTMB, nbinom2, dispformula = ~ 0 + Altersgruppe). i = Kreis (400), a = Altersgruppe (7), k = Kreistyp (k<sub>0</sub> = Großstadt)."))
 
 # 9 Ergebnis
 S.append(slide(
     "Ergebnis",
-    "In W3–W6 hängt der Stadt–Land-Unterschied am deutlichsten vom Alter ab",
-    f"""<p class="test"><b>Haupttest</b> H<sub>0</sub>: β<sub>1a,k</sub> = β<sub>1,k</sub> für alle Altersgruppen · Likelihood-Quotienten-Test, 18 Freiheitsgrade je Welle, Holm-Korrektur über acht Wellen</p>
+    f"Der Stadt–Land-Unterschied hängt in {len(sig_w)} von 8 Wellen vom Alter ab",
+    f"""<p class="test"><b>Haupttest</b> H<sub>0</sub>: β<sub>1a,k</sub> = β<sub>1,k</sub> für alle Altersgruppen · Likelihood-Quotienten-Test, 18 Freiheitsgrade je Welle (k<sub>1</sub>–k<sub>3</sub>), Holm-Korrektur über acht Wellen · Die Tabelle zeigt nur k<sub>3</sub>.</p>
 {heatmap()}
 <p class="legend"><span class="sw" style="background:rgb(36,110,121)"></span>Land höher &nbsp; <span class="sw" style="background:rgb(195,139,68)"></span>Großstadt höher &nbsp; · IRR dünn besiedelt (k<sub>3</sub>) ÷ Großstadt (k<sub>0</sub>)</p>
-<p class="take">Deutlich in W3–W6; Hinweis in W2 und W8; nicht in W1 und W7. Effekte meist moderat (IRR 0,6–1,3), kein durchgängiger Stadt–Land-Gradient.</p>""",
+<p class="take">Signifikant (Holm, 5 %) in {wlist(sig_w)}, nicht in {wlist(nsig_w)}{"; " + wlist(knapp_w) + " nur knapp (Bonferroni " + ", ".join(de(bonf[w], 3) for w in knapp_w) + ")" if knapp_w else ""}. Effekte moderat: IRR {de(min(irr_a1), 1)}–{de(max(irr_a1), 1)}.</p>
+<p class="muted">Auch ohne Strukturmerkmale signifikant (Folie 12): 0–5 Jahre in W1, W6 und W8 Großstadt höher · W5 alle Gruppen ab 6 Jahren Land höher · 80+ in W3 Land rund 30 % höher.</p>""",
     "* 95-%-Intervall ohne 1 (unkorrigiert). Quelle: main_kt_coef.csv, main_tests.csv. Ökologische Daten, nur Zusammenhänge, keine Ursachen."))
 
 # 10 Sensitivität: ohne Strukturmerkmale
@@ -397,19 +486,19 @@ S.append(slide(
     f"""<div class="formula sm-f">log μ<sub>ia</sub> = log(Bev<sub>ia</sub>) + β<sub>0a</sub> + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>i</sub> + β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>i</sub> + γ<sub>i</sub> &nbsp; <span class="muted">(ohne <s>β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>i</sub></s>)</span></div>
 {heatmap(oc, cls="sm", prows=[("Holm-<i>p</i> ohne", {w: float(ot[w]["p_holm_LR"]) for w in WAVES}), ("Holm-<i>p</i> A1", {w: float(tests[w]["p_holm_LR"]) for w in WAVES})])}
 <div class="cards sm-cards">
-<article><small>Haupttest</small><strong>W2–W8 deutlich</strong><p>mit A1: W3–W6 deutlich, W2 und W8 Hinweis, W7 nicht</p></article>
+<article><small>Haupttest</small><strong>{wlist([w for w in WAVES if float(ot[w]["p_holm_LR"]) < 0.05])} signifikant</strong><p>mit A1: {wlist(sig_w)}, nicht {wlist(nsig_w)}</p></article>
 <article><small>Höhe der Effekte</small><strong>r = {de(r_ohne)}</strong><p>Korrelation der 168 Kreistyp-Koeffizienten mit A1; signifikant {sig_ohne} statt {sig_a1}</p></article>
-<article><small>Beispiel W5, k<sub>3</sub> ÷ k<sub>0</sub></small><strong>{de(W5_0)} statt {de(W5_0a1)}</strong><p>bei 0–5 Jahren; bei 80+: {de(W5_8)} statt {de(W5_8a1)}</p></article>
+<article><small>Beispiel W5, <span class="nc">k<sub>3</sub> ÷ k<sub>0</sub></span></small><strong>{de(W5_0)} statt {de(W5_0a1)}</strong><p>bei 0–5 Jahren; bei 80+: {de(W5_8)} statt {de(W5_8a1)}</p></article>
 </div>""",
     "IRR dünn besiedelt (k<sub>3</sub>) ÷ Großstadt (k<sub>0</sub>), * = 95-%-Intervall ohne 1 (unkorrigiert). Dasselbe Modell wie A1, nur ohne SGB-II-Quote, Anteil 65+ und Tourismus: a1_ohne_strukturmerkmale_*.csv (Skript 32). Bundesland bleibt im Modell."))
 
-CSS = """*{box-sizing:border-box}body{margin:0;background:#e8eef0;color:#18323c;font:clamp(16px,1.5vw,23px)/1.4 Arial,sans-serif}main{max-width:1400px;margin:auto;padding:20px 30px 90px}
-section{display:none;background:#fff;min-height:min(760px,85vh);padding:30px 48px 24px;border-radius:12px;box-shadow:0 12px 40px #18323c12}section.active,body.all section{display:block}body.all section{margin-bottom:24px}
+CSS = """*{box-sizing:border-box}body{margin:0;background:#e8eef0;color:#18323c;font:21px/1.4 Arial,sans-serif}main{width:100%;margin:0;padding:0}
+section{display:none;background:#fff;min-height:var(--H,810px);padding:30px max(56px,calc((100% - var(--W,1440px) + 112px)/2)) 24px}section.active,body.all section{display:block}
 header{display:flex;justify-content:space-between;font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:#52717a;border-bottom:1px solid #dce5e7;padding-bottom:12px}
-h1{font-size:clamp(26px,3vw,44px);line-height:1.12;letter-spacing:-1.2px;margin:20px 0 18px}h3{font-size:.9em;margin:8px 0 10px;color:#245e69}p{margin:10px 0}ul{margin:8px 0;padding-left:1.1em}li{margin:7px 0}
+h1{font-size:42px;line-height:1.12;letter-spacing:-1.2px;margin:20px 0 18px}h3{font-size:.9em;margin:8px 0 10px;color:#245e69}p{margin:10px 0}ul{margin:8px 0;padding-left:1.1em}li{margin:7px 0}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
 .cards{display:flex;gap:13px;margin:14px 0;flex-wrap:wrap}.cards article{flex:1;min-width:140px}
-article{padding:18px;background:#edf4f4;border-radius:8px}article small{font-size:.65em;text-transform:uppercase;letter-spacing:.6px;color:#52717a}
+article{padding:18px;background:#edf4f4;border-radius:8px}article small{font-size:.65em;text-transform:uppercase;letter-spacing:.6px;color:#52717a}.nc{text-transform:none}
 article strong{display:block;color:#246e79;font-size:1.25em;font-weight:700;line-height:1.2;margin:7px 0}article p{font-size:.76em;margin:6px 0}
 .bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 80px;align-items:center;gap:10px;margin:11px 0;font-size:.76em}
 .track{background:#e8eeee;height:26px;border-radius:3px}.track i{display:block;height:100%;border-radius:3px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
@@ -429,17 +518,28 @@ table{width:100%;border-collapse:collapse;font-size:.8em;margin:10px 0}td,th{pad
 .heat .ptest td{background:#f1f4f5;font-variant-numeric:tabular-nums}.heat .ptest td.sig{background:#18323c;color:#fff;font-weight:700}.heat td{font-variant-numeric:tabular-nums;font-weight:600}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}.test{font-size:.8em;background:#f3f7f8;padding:10px 14px;border-radius:8px}
 .heat.sm td,.heat.sm th{padding:3px 3px;border-width:1px}.heat.sm th:first-child{width:105px;font-size:.9em}.sm-cards{margin:8px 0}.sm-cards article{padding:9px 14px}.sm-cards strong{font-size:1.1em;margin:2px 0}.sm-cards p{margin:2px 0}.sm-f{padding:8px 14px;font-size:.95em;margin:8px 0}.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qs article strong{font-size:1.1em}
-nav{position:fixed;bottom:0;left:0;right:0;background:#18323c;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;z-index:10;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#18323c;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;z-index:10;font-size:14px;transform:translateY(100%);transition:transform .2s}nav.show{transform:none}
 button{border:1px solid #8199a1;background:transparent;color:inherit;border-radius:5px;padding:8px 13px;cursor:pointer;font:inherit}button:hover,button:focus{background:#37616c}
 #progress{height:4px;background:#cf9d5a;position:fixed;top:0;left:0;z-index:20;transition:width .2s}
-@media(max-width:750px){main{padding:8px 8px 95px}section{padding:20px;min-height:0}.two,.qs{grid-template-columns:1fr}.ladder{grid-template-columns:1fr 1fr}.bar{grid-template-columns:100px 1fr 60px}}
-@media print{body{background:#fff}main{padding:0}section,body.all section{display:block!important;page-break-after:always;box-shadow:none;min-height:0;padding:20px}nav,#progress{display:none!important}}"""
+@media print{body{background:#fff}main{padding:0}section{zoom:1!important}section,body.all section{display:block!important;page-break-after:always;box-shadow:none;min-height:0;padding:20px}nav,#progress{display:none!important}}"""
 
 JS = """const slides=[...document.querySelectorAll('section')];let i=0;
 slides.forEach((s,j)=>s.querySelector('.ctr').textContent=(j+1)+' / '+slides.length);
 function show(){slides.forEach((s,j)=>s.classList.toggle('active',i===j));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%'}
 function go(d){document.body.classList.remove('all');i=Math.max(0,Math.min(slides.length-1,i+d));show();window.scrollTo(0,0)}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()}
+const main=document.querySelector('main'),nav=document.querySelector('nav');let navT;
+const WS=[1440,1360,1280,1200,1120],CAP=1.15;
+function fit(){const vw=innerWidth,vh=innerHeight,body=document.body,H=[];
+slides.forEach(x=>{x.style.zoom=1;x.style.setProperty('--H','0px')});body.classList.add('all');
+for(const W of WS){main.style.width=W+'px';slides.forEach(x=>x.style.setProperty('--W',W+'px'));H.push(slides.map(x=>x.getBoundingClientRect().height))}
+body.classList.remove('all');main.style.width='';
+const best=hs=>{let r=null;WS.forEach((W,n)=>{const k=Math.min(vw/W,(vh-8)/hs(n));if(!r||k>r.k)r={W,k}});return r};
+const g=best(n=>Math.max(...H[n]));
+slides.forEach((x,j)=>{const r=best(n=>H[n][j]),k=Math.min(r.k,g.k*CAP),W=WS.find((W,n)=>vw/W>=k-1e-9&&H[n][j]*k<=vh-8+1e-6)||r.W;x.style.zoom=k;x.style.setProperty('--W',W+'px');x.style.setProperty('--H',(vh/k)+'px')})}
+function showNav(ms){nav.classList.add('show');clearTimeout(navT);if(ms)navT=setTimeout(()=>nav.classList.remove('show'),ms)}
+addEventListener('resize',fit);document.addEventListener('mousemove',e=>{if(e.clientY>innerHeight-80)showNav(0);else nav.classList.remove('show')});
+fit();showNav(2500);
 document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}if(e.key.toLowerCase()==='f')full()});show();"""
 
 html = f"""<!DOCTYPE html>
