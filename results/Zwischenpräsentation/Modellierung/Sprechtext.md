@@ -10,7 +10,7 @@ Fragen nach dem Vortrag: `Rueckfragen.md`.
 
 Für jede Welle schätzen wir ein eigenes Modell mit 2.800 Beobachtungen. Der Index $k$ steht für den Kreis, $a$ für die Altersgruppe. Die Zielgröße $Y_{ka}$ sind die gemeldeten Fälle.
 
-Die Bevölkerung geht als Offset ein. Im roten Term stehen die Kreistyp-Koeffizienten $\boldsymbol{\beta}_{1a}$ für Altersgruppe $a$, mit der Großstadt als Referenz. Bundesland und drei weitere Strukturmerkmale berücksichtigen wir ebenfalls je Altersgruppe.
+Die Bevölkerung geht als Offset ein. Im roten Term stehen die Kreistyp-Koeffizienten $\boldsymbol{\beta}_ {1a}$ für Altersgruppe $a$, mit der Großstadt als Referenz. Bundesland und drei weitere Strukturmerkmale berücksichtigen wir ebenfalls je Altersgruppe.
 
 ## 2 · Fallzahlen als Inzidenz modellieren und Überdispersion zulassen
 
@@ -24,7 +24,7 @@ Zweiter Schritt: Die Fälle streuen viel stärker, als Poisson erlaubt. Die Pear
 
 *≈ 50 s*
 
-Jede Altersgruppe bekommt ihre eigenen drei Kreistyp-Koeffizienten $\boldsymbol{\beta}_{1a}$. In der Tabelle steht das IRR, also die Inzidenz im jeweiligen Kreistyp geteilt durch die Inzidenz in der Großstadt, jeweils in derselben Altersgruppe. In Welle 5 liegen die 0- bis 5-Jährigen in dünn besiedelten Kreisen rund 10 % unter der Großstadt, die Menschen ab 80 Jahren rund 15 % darüber. Die Richtung ist Land durch Großstadt.
+Jede Altersgruppe bekommt ihre eigenen drei Kreistyp-Koeffizienten $\boldsymbol{\beta}_ {1a}$. In der Tabelle steht das IRR, also die Inzidenz im jeweiligen Kreistyp geteilt durch die Inzidenz in der Großstadt, jeweils in derselben Altersgruppe. In Welle 5 liegen die 0- bis 5-Jährigen in dünn besiedelten Kreisen rund 10 % unter der Großstadt, die Menschen ab 80 Jahren rund 15 % darüber. Die Richtung ist Land durch Großstadt.
 
 Vierter Schritt: Wir adjustieren für Bundesland und drei Strukturmerkmale, jeweils altersspezifisch. Das ist nötig: Im Lehrbeispiel schrumpft der Stadt–Land-Effekt von plus 18 auf plus 8 Prozent.
 

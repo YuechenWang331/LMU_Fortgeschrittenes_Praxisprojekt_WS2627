@@ -8,7 +8,7 @@ Je Welle und Altersgruppe wurden zwei GLMs mit Log-Link auf denselben 400 Kreisz
 
 Das Skript prüft die Übereinstimmung der Modellmatrizen und Offsets. Alle 56 NB2-Fits reproduzieren die gespeicherten m1-Ergebnisse anhand der Kreiszuordnung, Pearson-Residuen, Kreistyp-Koeffizienten, Standardfehler, Dispersionsparameter und AIC-Werte.
 
-Für beide Familien ist die Pearson-Dispersion die Summe der quadrierten Pearson-Residuen geteilt durch die residualen Freiheitsgrade $n-\operatorname{Rang}(X)=400-22=378$. Die Varianzfunktion im Nenner der einzelnen Residuen ist für Poisson $V(\mu)=\mu$ und für NB2 $V(\mu)=\mu+\mu^2/\theta$ mit zellweise geschätztem $\theta$.
+Für beide Familien ist die Pearson-Dispersion die Summe der quadrierten Pearson-Residuen geteilt durch die residualen Freiheitsgrade $n-\mathrm{Rang}(X)=400-22=378$. Die Varianzfunktion im Nenner der einzelnen Residuen ist für Poisson $V(\mu)=\mu$ und für NB2 $V(\mu)=\mu+\mu^2/\theta$ mit zellweise geschätztem $\theta$.
 
 ## Pearson-Dispersion
 
@@ -34,11 +34,11 @@ $$
 
 `MASS::glm.nb` verwendet bereits die entsprechende Gamma-Fortsetzung der NB2-Log-Likelihood. Die AIC-Penalisierung zählt 22 Regressionsparameter bei Poisson und zusätzlich einen Dispersionsparameter bei NB2. Für nicht ganzzahlige Fallzahlen sind die AIC-Werte als **deskriptiver Vergleich der fortgesetzten Zielfunktionen** zu lesen.
 
-Die Differenz $\mathrm{AIC}_{\mathrm{Poisson}}^* - \mathrm{AIC}_{\mathrm{NB2}}^*$ ist in **56 von 56** Paaren positiv. Sie reicht von **244,74 bis 56.633,64 Punkten**, mit einem Median von **7.833,66**. Dies stützt die bessere Anpassung von NB2 bei gleicher m1-Spezifikation.
+Die Differenz $\mathrm{AIC}_ {\mathrm{Poisson}}^{\ast} - \mathrm{AIC}_ {\mathrm{NB2}}^{\ast}$ ist in **56 von 56** Paaren positiv. Sie reicht von **244,74 bis 56.633,64 Punkten**, mit einem Median von **7.833,66**. Dies stützt die bessere Anpassung von NB2 bei gleicher m1-Spezifikation.
 
 ## Standardfehler und numerische Diagnostik
 
-Verglichen wurden die modellbasierten Standardfehler der drei Kreistyp-Koeffizienten relativ zu T1. Der Quotient $\mathrm{SE}_{\mathrm{NB2}}/\mathrm{SE}_{\mathrm{Poisson}}$ beträgt insgesamt im Median **4,88** und liegt bei allen **168** Koeffizienten über 1.
+Verglichen wurden die modellbasierten Standardfehler der drei Kreistyp-Koeffizienten relativ zu T1. Der Quotient $\mathrm{SE}_ {\mathrm{NB2}}/\mathrm{SE}_ {\mathrm{Poisson}}$ beträgt insgesamt im Median **4,88** und liegt bei allen **168** Koeffizienten über 1.
 
 | Kreistyp gegenüber T1 | Vergleiche | Minimum | Median | Maximum |
 |---|---:|---:|---:|---:|

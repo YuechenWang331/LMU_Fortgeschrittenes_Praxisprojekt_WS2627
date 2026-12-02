@@ -32,7 +32,7 @@ Drei Fragen bleiben offen: Gibt es den Unterschied auch im selben Bundesland und
 
 ## Modell A1 – Variablen (1:00)
 
-Je Welle modelliert A1 2.800 Beobachtungen. $Y_{ka}$ bezeichnet die gemeldeten Fälle je Kreis und Altersgruppe. Mit der Bevölkerung als Offset modellieren wir die Inzidenz. Im Zentrum stehen die altersgruppenspezifischen Kreistyp-Effekte $\boldsymbol{\beta}_{1a}$. Wir vergleichen Kreise im selben Bundesland und mit ähnlichen Strukturmerkmalen. Dazu kommen der gemeinsame zufällige Achsenabschnitt $\gamma_k$ je Kreis und die Dispersion $\theta_a$ je Altersgruppe. Die Nummern rechts zeigen die sechs Schritte auf der nächsten Folie.
+Je Welle modelliert A1 2.800 Beobachtungen. $Y_{ka}$ bezeichnet die gemeldeten Fälle je Kreis und Altersgruppe. Mit der Bevölkerung als Offset modellieren wir die Inzidenz. Im Zentrum stehen die altersgruppenspezifischen Kreistyp-Effekte $\boldsymbol{\beta}_ {1a}$. Wir vergleichen Kreise im selben Bundesland und mit ähnlichen Strukturmerkmalen. Dazu kommen der gemeinsame zufällige Achsenabschnitt $\gamma_k$ je Kreis und die Dispersion $\theta_a$ je Altersgruppe. Die Nummern rechts zeigen die sechs Schritte auf der nächsten Folie.
 
 ## Sechs Schritte (1:15)
 

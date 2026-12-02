@@ -9,7 +9,7 @@ Mit Poisson ist die Pearson-Dispersion in allen 56 getrennten Modellen über 2 (
 Im selben Bundesland und bei gleichen Strukturmerkmalen ist die Inzidenz in dünn besiedelten Kreisen 10 % niedriger als in Großstädten, in dieser Altersgruppe und Welle.
 
 **Was genau prüft der Haupttest?**
-Unter $H_0$ gilt $\boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle sieben Altersgruppen. Der LR-Test vergleicht A1 mit 21 Kreistyp-Koeffizienten mit dem Modell mit drei gemeinsamen Kreistyp-Koeffizienten. Das ergibt 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert. Der ergänzende Wald-Test führt zu denselben Entscheidungen.
+Unter $H_0$ gilt $\boldsymbol{\beta}_ {1a}=\boldsymbol{\beta}_ 1$ für alle sieben Altersgruppen. Der LR-Test vergleicht A1 mit 21 Kreistyp-Koeffizienten mit dem Modell mit drei gemeinsamen Kreistyp-Koeffizienten. Das ergibt 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert. Der ergänzende Wald-Test führt zu denselben Entscheidungen.
 
 **Warum ein zufälliger Effekt je Kreis?**
 Alle sieben Altersgruppen eines Kreises teilen sich denselben zufälligen Achsenabschnitt $\gamma_k\sim\mathcal N(0,\sigma_\gamma^2)$. Er erfasst kreisweite Abweichungen, etwa bei der Testintensität, und erlaubt beim Vergleich der Altersgruppen eine gemeinsame Kovarianzschätzung.

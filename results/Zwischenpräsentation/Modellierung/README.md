@@ -42,15 +42,15 @@ Die Folien verwenden die Notation des [Gesamtberichts](../../../reports/modellau
 |---|---|
 | $k$, $a$ | Kreis (400), Altersgruppe (7) |
 | $Y_{ka}$ | Gemeldete Fälle je Kreis und Altersgruppe in der Welle |
-| $\log(\text{Bevölkerung}_{ka})$ | Offset mit festem Koeffizienten 1 |
+| $\log(\text{Bevölkerung}_ {ka})$ | Offset mit festem Koeffizienten 1 |
 | $\beta_{0a}$ | Achsenabschnitt je Altersgruppe |
-| $\boldsymbol{\beta}_{1a}$ | Kreistyp-Koeffizienten für T2–T4 gegenüber T1. Für Typ $t$ gilt $\mathrm{IRR}_{a,t}=\exp(\beta_{1a,t})$. |
-| $\boldsymbol{\beta}_{2a}$ | Koeffizienten der 15 Bundesland-Dummys je Altersgruppe |
-| $\boldsymbol{\beta}_{3a}$ | Koeffizienten der drei weiteren Strukturmerkmale je Altersgruppe |
+| $\boldsymbol{\beta}_ {1a}$ | Kreistyp-Koeffizienten für T2–T4 gegenüber T1. Für Typ $t$ gilt $\mathrm{IRR}_ {a,t}=\exp(\beta_{1a,t})$. |
+| $\boldsymbol{\beta}_ {2a}$ | Koeffizienten der 15 Bundesland-Dummys je Altersgruppe |
+| $\boldsymbol{\beta}_ {3a}$ | Koeffizienten der drei weiteren Strukturmerkmale je Altersgruppe |
 | $\gamma_k$ | Gemeinsamer zufälliger Achsenabschnitt eines Kreises mit $\gamma_k\sim\mathcal N(0,\sigma_\gamma^2)$ |
 | $\theta_a$ | Dispersionsparameter je Altersgruppe |
 
-Unter $H_0$ gilt $\boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle sieben Altersgruppen. Der LR-Test hat 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert.
+Unter $H_0$ gilt $\boldsymbol{\beta}_ {1a}=\boldsymbol{\beta}_ 1$ für alle sieben Altersgruppen. Der LR-Test hat 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert.
 
 ## Backup (nur bei Rückfragen)
 

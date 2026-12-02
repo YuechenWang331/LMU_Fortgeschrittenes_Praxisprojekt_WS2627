@@ -423,7 +423,7 @@ R 4.5.1 (aarch64-apple-darwin20) · glmmTMB 1.1.15.2 (Hinweis beim Laden: „unt
 
 ## 11. Modellgüte und Modelldiagnostik in Folie 07
 
-Die Heatmap zeigt die beobachtete bedingte Pearson-Dispersion mit einer deskriptiven Farbskala um 1. Die Beurteilung der Dispersion erfolgt anhand der wellenspezifischen Bootstrap-Referenzintervalle von A1. [Folienquelle](../../../results/Zwischenpräsentation/Modellierung/07_Modelldiagnostik.qmd)
+Die Heatmap zeigt die beobachtete bedingte Pearson-Dispersion mit einer deskriptiven Farbskala um 1. Die Beurteilung der Dispersion erfolgt anhand der wellenspezifischen Bootstrap-Referenzintervalle von A1. [Folienquelle](../../../results/Zwischenpräsentation/Modellierung/B2_Modelldiagnostik.qmd)
 
 - **Dispersion bei 40–59.** Die Werte von 0,31 bis 0,56 liegen in allen acht Wellen im jeweiligen 95-%-Bootstrap-Referenzintervall. Der hohe Informationsanteil dieser Altersgruppe am Kreis-Faktor erklärt die niedrigen bedingten Werte unter A1. [Bootstrap-Referenz in Abbildung 1](../../../results/modellauswahl/archiv/figures/fig30_a1_bootstrap_dispersion_40_59.png)
 - **Residualkorrelation innerhalb eines Kreises.** In W2 korrelieren die bedingten Pearson-Residuen der Gruppen 0–5 und 6–17 mit 0,71. Das 95-%-Simulationsreferenzintervall von A1 reicht ungefähr von −0,12 bis 0,09. Moran's I beschreibt räumliche Restautokorrelation zwischen Kreisen. [Residualkorrelationen](../../../results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv)

@@ -24,7 +24,7 @@ Vorbereitung auf Fragen nach dem Vortrag. Oben die wahrscheinlichsten Fragen mit
 
 ### Folie 1 · Modell A1 erklärt die Fälle je Kreis und Altersgruppe – ein Modell je Welle
 
-Der Index $k$ steht für den Kreis, $a$ für die Altersgruppe. $Y_{ka}$ sind die gemeldeten Fälle innerhalb einer Welle. Der Bevölkerungs-Offset hat den festen Koeffizienten 1. Kreistyp und Bundesland sind dummy-kodiert. $\boldsymbol{\beta}_{1a}$ hat drei Einträge für T2–T4 gegenüber T1, $\boldsymbol{\beta}_{2a}$ hat 15 für Bundesland und $\boldsymbol{\beta}_{3a}$ drei für die weiteren Strukturmerkmale. Das ergibt 21 Kreistyp-Koeffizienten je Welle und 168 über acht Wellen.
+Der Index $k$ steht für den Kreis, $a$ für die Altersgruppe. $Y_{ka}$ sind die gemeldeten Fälle innerhalb einer Welle. Der Bevölkerungs-Offset hat den festen Koeffizienten 1. Kreistyp und Bundesland sind dummy-kodiert. $\boldsymbol{\beta}_ {1a}$ hat drei Einträge für T2–T4 gegenüber T1, $\boldsymbol{\beta}_ {2a}$ hat 15 für Bundesland und $\boldsymbol{\beta}_ {3a}$ drei für die weiteren Strukturmerkmale. Das ergibt 21 Kreistyp-Koeffizienten je Welle und 168 über acht Wellen.
 
 Fälle ohne Altersangabe (0,085 %) wurden innerhalb von Kreis und Woche proportional verteilt, deshalb sind die Fallzahlen nicht ganzzahlig. Alle festen Koeffizienten werden je Altersgruppe geschätzt. Die drei Strukturmerkmale sind Mittelwerte für 2020–2023, darunter SGB-II-Bezug je 1.000 Einwohner und log Übernachtungen je Einwohner für Tourismus. Der Kreistyp ist für 2020 fest zugeordnet. Sensitivität (m1): RKI- statt GENESIS-Nenner ändert die log-IRR um höchstens 0,016, die Verteilung der Fälle ohne Alter um höchstens 0,0088. 29 fehlende Bevölkerungszellen (alle ohne Fälle) aus Nachbarjahren interpoliert.
 
@@ -44,7 +44,7 @@ Der gemeinsame Kreis-Intercept $\gamma_k$ entspricht `(1 | ags)` in R. Seine ges
 
 ### Folie 5 · In W3–W6 hängt der Stadt–Land-Unterschied am deutlichsten vom Alter ab
 
-Unter $H_0$ gilt $\boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle Altersgruppen. Der LR-Test vergleicht A1 (21 Kreistyp-Koeffizienten) mit einem Modell mit drei gemeinsamen Kreistyp-Koeffizienten. Das ergibt 18 Freiheitsgrade je Welle. W3–W6 zeigen die stabilste Evidenz, W2 und W8 sind spezifikationsabhängig.
+Unter $H_0$ gilt $\boldsymbol{\beta}_ {1a}=\boldsymbol{\beta}_ 1$ für alle Altersgruppen. Der LR-Test vergleicht A1 (21 Kreistyp-Koeffizienten) mit einem Modell mit drei gemeinsamen Kreistyp-Koeffizienten. Das ergibt 18 Freiheitsgrade je Welle. W3–W6 zeigen die stabilste Evidenz, W2 und W8 sind spezifikationsabhängig.
 
 | Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
