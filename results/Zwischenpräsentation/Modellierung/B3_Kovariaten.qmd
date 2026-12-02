@@ -1,6 +1,6 @@
 ## Die Kovariatenwahl verschiebt das Niveau der Kreistyp-Effekte, kaum das Altersmuster {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
 
-### Auswahl aus sieben Kovariatensätzen im früheren Modell (A1_Faktor)
+### Auswahl aus sieben Kovariatensätzen im früheren Modell (A1)
 
 :::: {.kovariaten-vergleich}
 ::: {.kovariaten-tabelle}
@@ -24,7 +24,7 @@ Das Niveau des Stadt–Land-Unterschieds, z. B. T4 in W1: 0,78 (K1) und 0,90 (K3
 ::::
 
 ::: {.kovariaten-cv}
-K1 ist der Referenzsatz in A1_Faktor und der vorläufige Satz in A1. Die Korrelation beruht auf 168 Kreistyp-Koeffizienten. Das Altersmuster misst die Abweichung vom Mittel über die Altersgruppen. Der Wald-Test wurde je Satz über acht Wellen nach Holm korrigiert.
+K1 ist der Referenzsatz in A1 und der vorläufige Satz in A1. Die Korrelation beruht auf 168 Kreistyp-Koeffizienten. Das Altersmuster misst die Abweichung vom Mittel über die Altersgruppen. Der Wald-Test wurde je Satz über acht Wellen nach Holm korrigiert.
 
 K4 und K5 enthalten mögliche Mediatoren (Pendler, Zentralität). Tourismus 2020 ergänzt: Koeffizienten ändern sich um höchstens 0,0007.
 :::
