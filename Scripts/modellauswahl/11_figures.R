@@ -1,12 +1,12 @@
 # Alle Abbildungen im einheitlichen Stil (einzige Stelle, an der Abbildungen entstehen; Ausnahme:
 # pop_check_rel_diff.png aus 05_check_population.R).
-# Reihenfolge: zuletzt ausfuehren (braucht Tabellen aus 09 und 12-24); Scripts/modellauswahl/run_all.R erledigt das.
-# Ausgabe: results/modellauswahl/figures/fig01 ... fig29; Altersgruppen-Abbildungen fuer beide Klima-Schemata
+# Reihenfolge: zuletzt ausfuehren (braucht Tabellen aus 09, 12-17 und 22); Scripts/modellauswahl/run_all.R erledigt das.
+# Ausgabe: results/modellauswahl/figures/fig01 ... fig19, fig27 und fig27b; Altersgruppen-Abbildungen fuer beide Klima-Schemata
 #          (grob: fig02, fig04-fig07, fig09-fig12; fein: Suffix _fine). fig13/14 GAM, fig15 grob vs. fein,
 #          fig16-18 Karten und Moran's I (nur wenn 16_spatial.R gelaufen ist), fig19 gemeinsames Altersmodell (17),
-#          fig20/21 Dichte x Alter als Flaeche (18), fig22/23 PCA und Kreuzvalidierung (19),
-#          fig24/25 Ankunftszeit der Wellen (20), fig26 Cluster-Karte (21), fig27 Modellvorschlag A1 (22),
-#          fig28 Gesamtmodell ueber alle Wellen (23, Option D), fig29 A1 + BYM2 mit INLA (24, Option III).
+#          fig27 Modellvorschlag A1 (22, Punkte mit KI; von den Folien benutzt), fig27b dasselbe als Heatmap (Gesamtbericht). fig28/29 (Option D, INLA) zeichnet dieses Skript nur, wenn die Tabellen aus dem
+#          Archiv zurueckkopiert sind. Seit 02.12.2026 archiviert: fig20-fig26 (Skripte 18-21); der Abbildungscode
+#          liegt in Scripts/modellauswahl/archiv/11_figures_archiviert.R.
 
 # Umlaute und Sonderzeichen (–, ρ) brauchen eine UTF-8-Locale; Rscript startet hier sonst mit "C".
 # In diesem Fall startet sich das Skript selbst mit LC_ALL=en_US.UTF-8 neu.
@@ -281,15 +281,9 @@ gam_figures <- function() {
   cu <- readRDS(f)$curves
   wl <- sprintf("%s  %s–%s", W$id, format(W$start, "%m/%Y"), format(W$end - 7, "%m/%Y"))
   cu[, wave_lab := factor(wave, levels = W$id, labels = wl)]
-  # Band: Bootstrap-Perzentil-KI (Kreise innerhalb der Laender), falls 13 mit BOOT_B gelaufen ist; die modellbasierten
-  # KI sind seit der altersspezifischen Adjustierung (24.11.2026) deutlich zu schmal (siehe reports/modellauswahl/phase3_modelle.md Teil 2)
-  boot <- all(c("lo_b", "hi_b") %in% names(cu)) && !anyNA(cu[spec %in% c("kt_rki", "dens"), lo_b])
-  if (boot) cu[, `:=`(lo_band = lo_b, hi_band = hi_b)] else cu[, `:=`(lo_band = lo, hi_band = hi)]
-  # Zahl der Wiederholungen aus dem Lauf von 13 (boot: B und erfolgreiche Wiederholungen je Welle), nicht fest eingetragen
-  bi <- readRDS(f)$boot
-  band <- if (!boot) "Band: 95 %-KI (modellbasiert, eher zu schmal)" else if (is.null(bi)) "Band: 95 %-KI aus Kreis-Bootstrap" else
-    if (all(bi$n_ok == bi$B)) sprintf("Band: 95 %%-KI aus Kreis-Bootstrap (%d Wiederholungen)", max(bi$B)) else
-      sprintf("Band: 95 %%-KI aus Kreis-Bootstrap (%d Wiederholungen, davon %d–%d erfolgreich)", max(bi$B), min(bi$n_ok), max(bi$n_ok))
+  # Band: modellbasiertes 95 %-KI (13 rechnet seit 02.12.2026 ohne Kreis-Bootstrap; die Baender sind eher zu schmal)
+  cu[, `:=`(lo_band = lo, hi_band = hi)]
+  band <- "Band: 95 %-KI (modellbasiert, eher zu schmal)"
   sub13 <- paste0("Negativbinomial-GAM je Welle, Alter (0–79, Einzeljahre) als glatte Funktion; ", band, ";\n",
                   "adjustiert für Bundesland und Kovariaten (SGB-II-Quote, Anteil 65+, Tourismus) mit altersabhängiger Wirkung, Kreis-Zufallseffekt")
 
@@ -421,8 +415,7 @@ map_figures <- function() {
 }
 
 # ============================================================================================
-# G. Gemeinsames Altersmodell (17_joint_age_models.R): fig19; Dichte x Alter als Flaeche (18_gam_age_density.R):
-#    fig20 Flaeche, fig21 Kontrast 90. vs. 10. Perzentil der Dichte
+# G. Gemeinsames Altersmodell (17_joint_age_models.R): fig19; Hauptmodell A1 (22): fig27
 # ============================================================================================
 joint_figures <- function() {
   wl <- sprintf("%s  %s–%s", W$id, format(W$start, "%m/%Y"), format(W$end - 7, "%m/%Y")); names(wl) <- W$id
@@ -461,6 +454,25 @@ joint_figures <- function() {
     p27 <- kt_age_plot(mc, lab, "Hauptmodell A1: Kreistyp-Effekt je Altersgruppe",
       "Negativ-binomiales GLMM je Welle über alle 7 Altersgruppen mit zufälligem Achsenabschnitt je Kreis und eigenem theta je Altersgruppe (glmmTMB);\nKreistyp, Bundesland und Kovariaten altersspezifisch; 95 %-KI (unkorrigiert); p: LR-Test mit gegen ohne Kreistyp × Alter (18 df), Holm über 8 Wellen")
     save_fig(p27, "fig27_hauptmodell_kreistyp_alter.png", 14, 8)
+    # Heatmap (fig27b, seit 02.12.2026; fig27 oben bleibt fuer die Folien): je Kreistyp Altersgruppe (Zeilen) x Welle (Spalten), Farbe = IRR, Zahl = IRR, * = 95 %-KI ohne 1;
+    # unter der Welle der Holm-p-Wert des Tests "Kreistyp-Effekt in allen Altersgruppen gleich"
+    hp <- setNames(gsub("^< ", "<", sub("^= ", "", fmt_p(mt$p_holm_LR))), mt$wave)
+    wlab <- setNames(sprintf("%s\n%s", mt$wave, hp[mt$wave]), mt$wave)
+    hm <- copy(mc)[, `:=`(grp = factor(grp, GR_COARSE, sub("-", "–", GR_COARSE)), wl = factor(wlab[wave], wlab),
+                          tp = factor(term, c("T2", "T3", "T4"), KT_LAB[2:4]),
+                          sig = lo > 1 | hi < 1)]
+    p27b <- ggplot(hm, aes(wl, grp, fill = irr)) + geom_tile(colour = "white", linewidth = .6) +
+      geom_text(aes(label = paste0(formatC(irr, format = "f", digits = 2, decimal.mark = ","), ifelse(sig, "*", ""))), size = 3.1) +
+      facet_wrap(~tp, ncol = 3) + scale_y_discrete(limits = rev) +
+      scale_fill_gradient2(low = "#0072B2", mid = "white", high = "#D55E00", midpoint = 0, trans = "log2",
+                           limits = c(.6, 1.67), oob = squish, breaks = c(.6, .8, 1, 1.25, 1.6),
+                           labels = c("0,6", "0,8", "1", "1,25", "1,6"), name = "IRR") +
+      labs(x = NULL, y = "Altersgruppe", title = "Hauptmodell A1: Kreistyp-Effekt gegenüber Kreisfreier Großstadt (IRR)",
+           subtitle = paste0("Rot: Inzidenz höher als in der Großstadt, blau: niedriger; * = 95 %-KI ohne 1 (unkorrigiert);\n",
+                             "Zahl unter der Welle = Holm-p des Tests „Kreistyp-Effekt in allen Altersgruppen gleich“ (LR-Test, 18 df, Holm über 8 Wellen)")) +
+      theme_proj() + theme(panel.grid = element_blank(), axis.text.x = element_text(size = 8), strip.text = element_text(size = 9.5),
+                           plot.subtitle = element_text(size = 9, colour = "grey30"))
+    save_fig(p27b, "fig27b_hauptmodell_heatmap.png", 17, 5.4)
   }
   # Option D (23): Gesamtmodell ueber alle Wellen -> Verlauf des Kreistyp-Effekts je Altersgruppe
   f <- file.path(DIR_TAB, "crosswave_kt_coef.csv")
@@ -498,144 +510,6 @@ joint_figures <- function() {
              "Fallzahlen gerundet; 95 %-Kredibilitätsintervalle; p: Wald-artiger Test aus Posterior-Ziehungen (18 Kontraste), Holm über 8 Wellen; φ: räumlicher Anteil"))
     save_fig(p29, "fig29_inla_bym2_kreistyp_alter.png", 14, 8)
   }
-  f <- file.path(DIR_TAB, "gam_surface_grid.csv")
-  if (file.exists(f)) {
-    gr <- fread(f)[, wave_lab := factor(wl[wave], wl[W$id])]
-    # y-Achse auf der Modellskala (z = standardisierte log-Dichte, gleichabstaendiges Raster), beschriftet in Einw./km²
-    mu <- mean(log(const$dichte_mean)); sg <- sd(log(const$dichte_mean)); db <- c(50, 100, 200, 500, 1000, 2000)
-    u <- sort(unique(gr$z_ld)); gr[, z_ld := seq(min(u), max(u), length.out = length(u))[match(z_ld, u)]]  # CSV-Rundung ausgleichen
-    p20 <- ggplot(gr, aes(age, z_ld)) + geom_raster(aes(fill = irr), interpolate = TRUE) +
-      geom_hline(yintercept = (log(203) - mu) / sg, colour = "grey35", linewidth = .25, linetype = "dotted") +
-      facet_wrap(~wave_lab, ncol = 4) +
-      scale_y_continuous(breaks = (log(db) - mu) / sg, labels = lab_de(db), expand = c(0, 0)) +
-      scale_x_continuous(breaks = c(0, 20, 40, 60, 79), expand = c(0, 0)) +
-      scale_fill_gradient2(low = "#0072B2", mid = "white", high = "#D55E00", midpoint = 0, trans = "log2",
-                           limits = c(.6, 1.67), oob = squish, breaks = c(.6, .8, 1, 1.25, 1.6),
-                           labels = c("0,6", "0,8", "1", "1,25", "1,6"), name = "Inzidenzverhältnis\nzum Kreis mittlerer\nDichte (203/km²)") +
-      labs(x = "Alter (Jahre)", y = "Bevölkerungsdichte (Einwohner/km², log)",
-           title = "Bevölkerungsdichte × Alter: geschätzte Fläche des Inzidenzverhältnisses",
-           subtitle = "NB-GAM je Welle mit ti(Alter, Dichte), adjustiert wie fig13; Referenz (gepunktet): Kreis mit Median-Dichte; Dichtebereich 5.–95. Perzentil der Kreise") +
-      theme_proj() + theme(legend.position = "right", panel.grid = element_blank(), plot.subtitle = element_text(size = 9, colour = "grey30"))
-    save_fig(p20, "fig20_gam_dichte_alter_flaeche.png", 14, 7.4)
-
-    ct <- fread(file.path(DIR_TAB, "gam_surface_contrast.csv"))[, wave_lab := factor(wl[wave], wl[W$id])]
-    ct[, spec_lab := factor(spec, c("surf", "dens"), c("Fläche ti(Alter, Dichte)", "linear in log-Dichte (fig14)"))]
-    cols <- setNames(c("#D55E00", "#0072B2"), levels(ct$spec_lab))
-    p21 <- ggplot(ct, aes(age, irr, colour = spec_lab, fill = spec_lab)) +
-      geom_hline(yintercept = 1, linetype = "dashed", colour = "grey40", linewidth = .4) +
-      geom_ribbon(aes(ymin = lo, ymax = hi), alpha = .15, colour = NA) + geom_line(linewidth = .75) +
-      facet_wrap(~wave_lab, ncol = 4) +
-      scale_y_log10(breaks = c(.6, .8, 1, 1.25, 1.6), labels = c("0,6", "0,8", "1", "1,25", "1,6")) +
-      coord_cartesian(ylim = c(.55, 1.8)) + scale_x_continuous(breaks = c(0, 20, 40, 60, 79)) +
-      scale_colour_manual(values = cols, name = NULL) + scale_fill_manual(values = cols, guide = "none") +
-      labs(x = "Alter (Jahre)", y = "IRR dichter (1.518/km²) vs. dünner Kreis (85/km²) (log)",
-           title = "Dicht vs. dünn besiedelt: 90. gegenüber 10. Perzentil der Bevölkerungsdichte",
-           subtitle = "Inzidenzverhältnis je Altersjahr aus der Fläche (fig20) und aus dem linearen Dichtemodell; Band: 95 %-KI") +
-      guides(colour = guide_legend(nrow = 1, override.aes = list(linewidth = 1.6))) +
-      theme_proj() + theme(plot.subtitle = element_text(size = 9.5, colour = "grey30"))
-    save_fig(p21, "fig21_gam_dichte_kontrast.png", 14, 7)
-  }
-}
-
-# ============================================================================================
-# H. Kovariaten (19): fig22 PCA-Ladungen, fig23 Kreuzvalidierung; Ankunftszeit (20): fig24 Kaplan-Meier,
-#    fig25 Cox je Altersgruppe; Clusteranalyse (21): fig26 Karte der Cluster
-# ============================================================================================
-extra_figures <- function() {
-  wl <- sprintf("%s  %s–%s", W$id, format(W$start, "%m/%Y"), format(W$end - 7, "%m/%Y")); names(wl) <- W$id
-  f <- file.path(DIR_TAB, "pca_loadings.csv")
-  if (file.exists(f)) {
-    ld <- melt(fread(f), id.vars = "variable", variable.name = "pc", value.name = "ladung")
-    va <- fread(file.path(DIR_TAB, "pca_variance.csv"))
-    pcl <- setNames(sprintf("%s (%.0f %%)", va$pc, 100 * va$anteil), va$pc)
-    ld[, `:=`(pc = factor(pcl[as.character(pc)], pcl[levels(pc)]),
-              variable = factor(variable, rev(unique(variable))))]
-    p22 <- ggplot(ld, aes(pc, variable, fill = ladung)) + geom_tile(colour = "white", linewidth = .6) +
-      geom_text(aes(label = formatC(ladung, format = "f", digits = 2, decimal.mark = ","), fontface = fifelse(abs(ladung) >= .3, "bold", "plain")),
-                size = 2.6, colour = "grey15") +
-      scale_fill_gradient2(low = "#0072B2", mid = "white", high = "#D55E00", midpoint = 0, limits = c(-.7, .7), oob = squish,
-                           breaks = c(-.6, -.3, 0, .3, .6), labels = c("−0,6", "−0,3", "0", "0,3", "0,6"), name = "Ladung") +
-      labs(x = NULL, y = NULL, title = "Hauptkomponenten der 26 Strukturmerkmale (Kreise, Mittelwerte 2020–2023)",
-           subtitle = "Komponenten mit Eigenwert > 1; in Klammern: Anteil erklärter Varianz; fett: |Ladung| ≥ 0,3") +
-      theme_proj() + theme(legend.position = "right", panel.grid = element_blank(), axis.text.y = element_text(size = 8.5))
-    save_fig(p22, "fig22_pca_ladungen.png", 10, 9)
-
-    cvt <- fread(file.path(DIR_TAB, "cv_covariate_sets.csv"))[set != "S1_bisher"]
-    cvt[, `:=`(wave = factor(wave, W$id),
-               set = factor(set, c("S0_ohne", "S2_pca", "S3_alle"), c("ohne Kovariaten", "Hauptkomponenten", "alle 26 Merkmale")))]
-    cols <- setNames(c("#8A97A3", "#009E73", "#CC79A7"), levels(cvt$set))
-    p23 <- ggplot(cvt, aes(wave, d_cv_ll, colour = set)) +
-      geom_hline(yintercept = 0, linetype = "dashed", colour = "grey40", linewidth = .4) +
-      geom_point(position = position_jitterdodge(jitter.width = .15, dodge.width = .7, seed = 1), size = 1.3, alpha = .55) +
-      stat_summary(fun = mean, geom = "point", position = position_dodge(width = .7), size = 3.2, shape = 18) +
-      scale_colour_manual(values = cols, name = NULL) +
-      scale_y_continuous(labels = function(x) formatC(x, format = "f", digits = 2, decimal.mark = ",")) +
-      labs(x = "Welle", y = "Δ Test-Log-Likelihood je Kreis gegenüber bisheriger Auswahl",
-           title = "Kreuzvalidierung der Kovariatensätze (10-fach über Kreise)",
-           subtitle = "Referenz (0): SGB-II, 65+, Tourismus; Punkte: Altersgruppen, Raute: Mittel; > 0 = bessere Vorhersage") +
-      theme_proj()
-    save_fig(p23, "fig23_kv_kovariatensaetze.png", 11, 6)
-  }
-  f <- file.path(DIR_TAB, "arrival_km.csv")
-  if (file.exists(f)) {
-    km <- fread(f)
-    km <- rbind(unique(km[, .(wave, kt)])[, `:=`(time = 0, surv = 1)], km)
-    cx <- fread(file.path(DIR_TAB, "arrival_cox.csv"))[schwelle == .5 & term == "T4"]
-    lab <- setNames(sprintf("%s\nHR Typ 4: %s [%s; %s]", wl[cx$wave], lab_de(round(cx$hr, 2)), lab_de(round(cx$lo, 2)), lab_de(round(cx$hi, 2))), cx$wave)
-    km[, `:=`(wave_lab = factor(lab[wave], lab[intersect(W$id, cx$wave)]), kt = factor(kt, c("T1", "T2", "T3", "T4"), KT_LAB))]
-    p24 <- ggplot(km[!is.na(wave_lab)], aes(time, surv, colour = kt)) + geom_step(linewidth = .7) +
-      facet_wrap(~wave_lab, ncol = 4, scales = "free_x") +
-      scale_x_continuous(breaks = function(l) { b <- pretty(l); b[b == round(b)] }) +
-      scale_y_continuous(labels = function(x) paste0(round(100 * x), " %")) +
-      scale_colour_manual(values = setNames(KT_COL, KT_LAB), name = NULL) +
-      labs(x = "Woche der Welle", y = "Anteil Kreise, die noch nicht erreicht sind",
-           title = "Wann erreicht eine Welle die Kreise? Kaplan-Meier nach Kreistyp",
-           subtitle = "Ereignis: Wocheninzidenz (alle Altersgruppen) erstmals ≥ 50 % des bundesweiten Wellengipfels; HR aus Cox-Modell (strata Bundesland, Kovariaten), < 1 = später als Großstädte; W8 nicht auswertbar") +
-      guides(colour = guide_legend(nrow = 2, override.aes = list(linewidth = 1.6))) +
-      theme_proj() + theme(strip.text = element_text(size = 9.5), plot.subtitle = element_text(size = 9, colour = "grey30"))
-    save_fig(p24, "fig24_ankunft_kaplan_meier.png", 14, 7.6)
-
-    ca <- fread(file.path(DIR_TAB, "arrival_cox_age.csv"))
-    wp <- unique(ca[, .(wave, wald_p)])
-    lab2 <- setNames(sprintf("%s\nKreistyp × Alter: p %s", wl[wp$wave],
-                             ifelse(wp$wald_p < .001, "< 0,001", paste("=", formatC(wp$wald_p, format = "f", digits = 3, decimal.mark = ",")))), wp$wave)
-    ca[, `:=`(wave_lab = factor(lab2[wave], lab2[intersect(W$id, wp$wave)]), grp = factor(grp, GR_COARSE),
-              tp = factor(term, c("T2", "T3", "T4"), KT_LAB[2:4]))]
-    pd <- position_dodge(width = .6)
-    p25 <- ggplot(ca, aes(grp, hr, colour = tp)) +
-      geom_hline(yintercept = 1, linetype = "dashed", colour = "grey40", linewidth = .4) +
-      geom_errorbar(aes(ymin = lo, ymax = hi), width = 0, linewidth = .5, position = pd) +
-      geom_point(size = 1.7, position = pd) + facet_wrap(~wave_lab, ncol = 4) +
-      scale_x_discrete(labels = function(x) sub("-", "–", x)) +
-      scale_y_log10(breaks = c(.25, .5, 1, 2, 4), labels = c("0,25", "0,5", "1", "2", "4")) +
-      coord_cartesian(ylim = c(.2, 5)) +
-      scale_colour_manual(values = setNames(KT_COL[2:4], KT_LAB[2:4]), name = NULL) +
-      labs(x = "Altersgruppe", y = "Hazard Ratio gegenüber Kreisfreier Großstadt (log)",
-           title = "Ankunftszeit der Welle je Altersgruppe: Cox-Modell",
-           subtitle = "Altersgruppen gestapelt, strata Bundesland × Altersgruppe, robuste SE (Cluster Kreis); HR < 1 = später erreicht; 95 %-KI; p: Wald-Test gleicher Effekte") +
-      guides(colour = guide_legend(nrow = 1)) +
-      theme_proj() + theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 8), strip.text = element_text(size = 9.5),
-                           plot.subtitle = element_text(size = 9, colour = "grey30"))
-    save_fig(p25, "fig25_ankunft_cox_alter.png", 14, 8)
-  }
-  f <- file.path(DIR_CLEAN, "kreis_cluster.rds")
-  if (file.exists(f) && file.exists(file.path(DIR_CLEAN, "kreis_geo.rds")) && requireNamespace("sf", quietly = TRUE)) {
-    suppressPackageStartupMessages(library(sf))
-    g <- readRDS(file.path(DIR_CLEAN, "kreis_geo.rds"))
-    pr <- fread(file.path(DIR_TAB, "cluster_profile.csv"))
-    cl_lab <- setNames(sprintf("Cluster %d (n = %d, %s Einw./km²)", pr$cl4, pr$n, lab_de(pr$dichte)), pr$cl4)
-    g26 <- merge(g, readRDS(f)[, .(ags, cl = factor(cl_lab[as.character(cl4)], cl_lab))], by = "ags")
-    st <- st_buffer(aggregate(st_buffer(g["state"], 150), by = list(land = g$state), FUN = function(x) x[1]), -150)
-    p26 <- ggplot(g26) + geom_sf(aes(fill = cl), colour = "white", linewidth = .08) +
-      geom_sf(data = st, fill = NA, colour = "grey25", linewidth = .35) +
-      scale_fill_manual(values = setNames(c("#D55E00", "#CC79A7", "#56B4E9", "#0072B2"), cl_lab), name = NULL) +
-      labs(title = "Datengetriebene Kreistypologie (k-Means, 4 Cluster)",
-           subtitle = "26 Strukturmerkmale + log-Dichte, standardisiert;\nCluster nach mittlerer Dichte sortiert (vgl. BBSR-Kreistyp in fig16)",
-           caption = "Kreisgrenzen: © GeoBasis-DE / BKG (Daten verändert), vereinfacht") +
-      guides(fill = guide_legend(ncol = 1)) +
-      theme_proj() + theme(axis.text = element_blank(), panel.grid.major = element_blank(), plot.subtitle = element_text(size = 9.5))
-    save_fig(p26, "fig26_karte_cluster.png", 7.5, 9.5)
-  }
 }
 
 age_figures("coarse", "",      fine = FALSE)
@@ -646,5 +520,4 @@ gam_figures()
 scheme_figure()
 map_figures()
 joint_figures()
-extra_figures()
-cat("gespeichert: results/modellauswahl/figures/fig01 ... fig29\n")
+cat("gespeichert: results/modellauswahl/figures/fig01 ... fig19, fig27, fig27b\n")

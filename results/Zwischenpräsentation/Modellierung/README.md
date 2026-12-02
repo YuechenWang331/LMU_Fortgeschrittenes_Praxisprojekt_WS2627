@@ -36,7 +36,7 @@ die von Folie zu Folie wächst (neuer Teil orange). Folie 1 zeigt das vollständ
 
 ## Notation
 
-Die Folien verwenden die Notation des [Gesamtberichts](../../../reports/modellauswahl/Modellauswahl_Gesamtbericht.md). Die feste Komponente enthält $\beta_{0a}$ und drei altersgruppenspezifische Koeffizientenvektoren.
+Die Folien verwenden die Notation des [Gesamtberichts (Langfassung im Archiv)](../../../reports/modellauswahl/archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md). Die feste Komponente enthält $\beta_{0a}$ und drei altersgruppenspezifische Koeffizientenvektoren.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -96,7 +96,7 @@ Aus dem Wurzelordner des Repos ausführen. Das Skript liest `main_kt_coef.csv` u
 | 80+ ÷ 0–5 (Rückfragen) | `results/modellauswahl/tables/main_alt_jung.csv` |
 | Residualkorrelation 0,71 in der früheren Variante A1_Faktor | `results/modellauswahl/archiv/tables/a1diag_boot_residkorrelation.csv` |
 | Kovariatensätze K0–K5 (B3, frühere Variante A1_Faktor) | `results/modellauswahl/archiv/tables/a1kov_*.csv`, [Sensitivitätsbericht](../../../reports/modellauswahl/archiv/A1_Kovariatensaetze.md) |
-| Lehrbeispiel Adjustierung (+18 → +15 → +8 %) | `reports/modellauswahl/Modellauswahl_Gesamtbericht.md`, Abschnitt 9, Schritt 4 (nicht in den Projekttabellen) |
+| Lehrbeispiel Adjustierung (+18 → +15 → +8 %) | `reports/modellauswahl/archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md`, Abschnitt 9, Schritt 4 (nicht in den Projekttabellen) |
 
 ## Gruppen-Deck
 

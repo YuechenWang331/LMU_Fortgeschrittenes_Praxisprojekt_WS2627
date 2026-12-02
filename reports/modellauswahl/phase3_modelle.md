@@ -370,11 +370,11 @@ Fünf verschiedene Arten, abhängige Beobachtungen zu behandeln, führen zum gle
 
 # Teil 6: Bevölkerungsdichte × Alter als glatte Fläche (Stand 24.11.2026)
 
-Skript: `Scripts/modellauswahl/18_gam_age_density.R` (ca. 2 Minuten). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/18_gam_age_density.R` (ca. 2 Minuten). Abbildungen:
 - `fig20_gam_dichte_alter_flaeche.png`: Fläche;
 - `fig21_gam_dichte_kontrast.png`: dichter vs. dünner Kreis je Altersjahr.
 
-Ergebnisse: `results/modellauswahl/tables/gam_surface_grid.csv`, `gam_surface_contrast.csv` und `gam_surface_tests.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/gam_surface_grid.csv`, `gam_surface_contrast.csv` und `gam_surface_tests.csv`.
 Methodisch: Statistik V Tensorprodukt-Glätter („Glättung in z1- und z2-Richtung“).
 
 **Änderung 24.11.2026:** Die Adjustierung ist jetzt altersspezifisch wie in Teil 2 (`GAM_COV`): Bundesland und Kovariaten mit glatten Altersverläufen. Die Ergebnisse unten sind neu berechnet; einige Aussagen der Fassung vom 21.11. gelten nicht mehr (siehe „Kreistyp vs. lineare Dichte“).
@@ -429,11 +429,11 @@ Die Basisdimension des Tensors ist 15 × 8. Die edf steigen mit k weiter (wie be
 
 # Teil 7: Kovariaten – Hauptkomponenten und Kreuzvalidierung (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/19_covariates_pca_cv.R` (ca. 25 s). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/19_covariates_pca_cv.R` (ca. 25 s). Abbildungen:
 - `fig22_pca_ladungen.png`;
 - `fig23_kv_kovariatensaetze.png`.
 
-Ergebnisse: `results/modellauswahl/tables/pca_loadings.csv`, `pca_variance.csv`, `cv_covariate_sets.csv` und `cv_kt_sensitivity.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/pca_loadings.csv`, `pca_variance.csv`, `cv_covariate_sets.csv` und `cv_kt_sensitivity.csv`.
 Methodisch: Statistik V Hauptkomponentenanalyse und Kreuzvalidierung; Lineare Modelle Kap. 11 Variablenselektion. Evidenz zur offenen Frage „welche Kovariaten?“.
 
 ## Hauptkomponenten
@@ -490,11 +490,11 @@ Grundlage sind 26 Strukturmerkmale (Mittelwerte 2020–2023, ohne die Raummaße 
 
 # Teil 8: Ankunftszeit der Wellen – Kaplan-Meier und Cox (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/20_wave_arrival.R` (ca. 2 s). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/20_wave_arrival.R` (ca. 2 s). Abbildungen:
 - `fig24_ankunft_kaplan_meier.png`;
 - `fig25_ankunft_cox_alter.png`.
 
-Ergebnisse: `results/modellauswahl/tables/arrival_km.csv`, `arrival_cox.csv`, `arrival_cox_age.csv` und `arrival_summary.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/arrival_km.csv`, `arrival_cox.csv`, `arrival_cox_age.csv` und `arrival_summary.csv`.
 Methodisch: Überlebenszeitanalyse aus Statistik V und Biometrie.
 
 ## Warum
@@ -546,8 +546,8 @@ Die Modelle in Teil 1–7 reduzieren jede Welle auf die kumulative Inzidenz. Die
 
 # Teil 9: Datengetriebene Kreistypologie – Clusteranalyse (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/21_cluster_typology.R` (ca. 2 s), Abbildung `fig26_karte_cluster.png`.
-Ergebnisse: `results/modellauswahl/tables/cluster_silhouette.csv`, `cluster_profile.csv`, `cluster_vs_bbsr.csv`, `cluster_model_aic.csv` und `data_processed/modellauswahl/kreis_cluster.rds`.
+Skript: `Scripts/modellauswahl/archiv/21_cluster_typology.R` (ca. 2 s), Abbildung `fig26_karte_cluster.png`.
+Ergebnisse: `results/modellauswahl/archiv/tables/cluster_silhouette.csv`, `cluster_profile.csv`, `cluster_vs_bbsr.csv`, `cluster_model_aic.csv` und `data_processed/modellauswahl/kreis_cluster.rds`.
 Methodisch: Statistik V Distanzmaße, Clusteranalyse und Clustervalidierung. Evidenz zur offenen Frage „welches Raummaß?“.
 
 ## Vorgehen
