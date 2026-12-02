@@ -1,6 +1,6 @@
 # Modellauswahl: Gesamtbericht (Modell A1)
 
-Stand 02.12.2026. Kurzer Gesamtbericht des Teilprojekts Modellauswahl; er ersetzt die frühere Langfassung ([`archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md`](archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md)). Alle Zahlen stammen aus der Langfassung und den Tabellen in `results/modellauswahl/tables/`; hier wurde nichts neu gerechnet. Es kommen nur Methoden aus den Kursen vor (Lineare Modelle, Konzepte der statistischen Modellierung, Inferenz). Weitergehende Analysen liegen im [Archiv](../../Scripts/modellauswahl/archiv/README.md). **A1 ist ein Vorschlag**, das Modell ist in der Gruppe noch nicht entschieden.
+Stand 02.12.2026. Kurzer Gesamtbericht des Teilprojekts Modellauswahl; er ersetzt die frühere Langfassung ([`archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md`](archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md)). Alle Zahlen stammen aus der Langfassung und den Tabellen in `results/modellauswahl/tables/`; neu gerechnet wurde nur die Sensitivität 3 in Abschnitt 6 (Skripte 32 und 33). Es kommen nur Methoden aus den Kursen vor (Lineare Modelle, Konzepte der statistischen Modellierung, Inferenz). Weitergehende Analysen liegen im [Archiv](../../Scripts/modellauswahl/archiv/README.md). **A1 ist ein Vorschlag**, das Modell ist in der Gruppe noch nicht entschieden.
 
 ## 0. Frage und Analyseeinheit
 
@@ -77,9 +77,58 @@ Schritt ⑥ geht etwas über den Kurs hinaus, ist aber eine Erweiterung der NB-V
 |----|----|----|
 | 1\. Nenner | RKI gegen GENESIS (Ausgangsmodell) | log-IRR ändern sich im Mittel um 0,002 (max. 0,016) |
 | 2\. Raumeffekt | A1 gegen Vorgängermodell mit räumlichem Effekt (MRF) | r = 0,970; Kreistyp-Effekte kaum anders |
-| 3\. Kovariaten | ohne die 3 Kovariaten gegen mit (Ausgangsmodell, Bundesland bleibt) | r = 0,49 der Kreistyp-Effekte; signifikant 60 gegen 54 von 168 (Tabelle im Archiv: `results/modellauswahl/archiv/tables/cv_kt_sensitivity.csv`) |
+| 3\. Strukturmerkmale | A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus (nur Bundesland) gegen A1 | r = 0,58 der 168 Kreistyp-Koeffizienten; signifikant 63 gegen 56; Haupttest in W2–W8 statt in W3–W6 deutlich (Details unten) |
 
-Die Aussagen sind gegenüber Nenner und Raumeffekt stabil, die **Höhe** der Kreistyp-Effekte hängt aber von der Kovariatenwahl ab. Welche Merkmale adjustiert werden sollen, ist noch offen; ein Vorschlag über einen DAG steht in [Kovariaten_DAG.md](Kovariaten_DAG.md).
+Die Aussagen sind gegenüber Nenner und Raumeffekt stabil, die **Höhe** der Kreistyp-Effekte hängt aber von der Wahl der Strukturmerkmale ab. Welche Merkmale adjustiert werden sollen, ist noch offen; ein Vorschlag über einen DAG steht in [Kovariaten_DAG.md](Kovariaten_DAG.md).
+
+### Sensitivität 3 im Detail: A1 ohne die drei Strukturmerkmale
+
+Dasselbe Modell wie A1 (NB2, zufälliger Achsenabschnitt je Kreis, θ je Altersgruppe, gleiche Randregel für θ), aber ohne die Terme $\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_k$:
+
+``` r
+glmmTMB(cases ~ grp + grp:kt + grp:state + (1 | ags) + offset(log(pop_rki)),
+        dispformula = ~ 0 + grp, family = nbinom2, data = d)
+```
+
+Skript `Scripts/modellauswahl/32_a1_ohne_strukturmerkmale.R`; Tabellen `results/modellauswahl/tables/a1_ohne_strukturmerkmale_*.csv`; Hauptmodell und `main_*.csv` bleiben unverändert. Alle acht Wellen konvergieren, θ bei 40–59 wird in W4–W6 wie in A1 bei 10⁴ festgehalten.
+
+**Haupttest** (LR-Test, 18 Freiheitsgrade, Holm über 8 Wellen):
+
+| Welle | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Holm-p, ohne Strukturmerkmale | 0,31 | 8,8·10⁻⁷ | 6,2·10⁻²⁹ | 1,9·10⁻²⁵ | 1,6·10⁻¹⁶ | 4,3·10⁻¹⁶ | 3,0·10⁻¹⁴ | 2,2·10⁻²¹ |
+| Holm-p, A1 | 0,62 | 0,0044 | 3,1·10⁻⁸ | 1,1·10⁻⁴ | 0,0020 | 2,9·10⁻¹¹ | 0,097 | 0,025 |
+
+Der Unterschied zwischen den Altersgruppen bleibt ohne die Strukturmerkmale bestehen und wird in W2, W7 und W8 deutlicher. Der Haupttest sagt nichts über die Höhe der Effekte.
+
+**Höhe der Effekte:** Die 168 Kreistyp-Koeffizienten (log-IRR) korrelieren zwischen den beiden Modellen mit r = 0,58, die mittlere absolute Differenz beträgt 0,09. Signifikant (unkorrigiert) sind 63 statt 56. Die älteren Zahlen r = 0,49 und 60 gegen 54 stammen aus dem einfacheren Ausgangsmodell (getrennte Modelle je Welle × Altersgruppe, Tabelle im Archiv: `results/modellauswahl/archiv/tables/cv_kt_sensitivity.csv`) und gelten nicht für A1.
+
+**IRR dünn besiedelt (Typ 4) gegen Großstadt ohne die Strukturmerkmale** (\* = 95 %-KI ohne 1, unkorrigiert; zum Vergleich Abschnitt 7):
+
+| Altersgruppe | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–5 | 0,71\* | 0,87 | 0,92 | 0,93 | 0,99 | 0,84\* | 0,96 | 0,88\* |
+| 6–17 | 0,93 | 0,82\* | 0,82\* | 0,90\* | 1,06\* | 1,01 | 1,16\* | 1,03 |
+| 18–39 | 0,84\* | 1,00 | 1,05 | 1,10\* | 1,14\* | 1,02 | 1,13\* | 1,04 |
+| 40–59 | 0,91 | 0,99 | 0,97 | 0,99 | 1,09\* | 1,06\* | 1,14\* | 1,01 |
+| 60–69 | 0,86 | 1,01 | 1,02 | 1,04 | 1,08\* | 1,03 | 1,07\* | 0,90\* |
+| 70–79 | 0,89 | 0,99 | 1,02 | 1,11\* | 1,05\* | 0,99 | 1,04 | 0,87\* |
+| 80+ | 0,85 | 1,06 | 1,30\* | 1,07 | 1,09\* | 0,99 | 1,00 | 0,89\* |
+
+**Welches Merkmal verändert wie viel?** Beispiel W6, 0–5 Jahre, Typ 4 (Skript `Scripts/modellauswahl/33_a1_kovariaten_zerlegung.R`, Tabellen `a1_kovariaten_zerlegung_w6*.csv`). Alle acht Kombinationen der drei Merkmale im Modell A1:
+
+| Im Modell zusätzlich zu Bundesland | IRR Typ 4, 0–5 Jahre, W6 |
+|---|---:|
+| nichts (nur Bundesland) | 0,839 |
+| SGB-II-Quote | 0,745 |
+| Anteil 65+ | 0,818 |
+| Tourismus | 0,849 |
+| SGB-II-Quote + Anteil 65+ | 0,695 |
+| SGB-II-Quote + Tourismus | 0,749 |
+| Anteil 65+ + Tourismus | 0,825 |
+| alle drei (A1) | 0,688 |
+
+Von „nur Bundesland“ bis A1 sinkt das IRR um 15,1 Prozentpunkte. Verteilt man das über alle sechs Reihenfolgen, in denen man die Merkmale hinzufügen kann (Mittel des Zuwachses), entfallen **11,4 Prozentpunkte auf die SGB-II-Quote, 4,0 auf den Anteil 65+**, und der Tourismus verändert das IRR um 0,3 Prozentpunkte in die Gegenrichtung (Abstand zur Großstadt wird kleiner). Das beschreibt nur diese Welle, diese Altersgruppe und diesen Kreistyp. Nach dem DAG-Entwurf sind die drei Merkmale eher Folgen des Kreistyps als Störgrößen; ob man sie adjustiert, ändert damit die Frage ([Kovariaten_DAG.md](Kovariaten_DAG.md)).
 
 ## 7. Ergebnisse (A1)
 
@@ -109,7 +158,7 @@ Die Aussagen sind gegenüber Nenner und Raumeffekt stabil, die **Höhe** der Kre
 
 - **Ökologische, beobachtende Daten:** Aussagen über Kreise, nicht über Personen, und nur Zusammenhänge, keine Ursachen. Nicht gemessen: Testverhalten, Impfquote, Haushaltsgröße, Einkommen.
 - **Gemeldete** Inzidenz ist nicht die Infektionshäufigkeit; ob das Testverhalten in allen Kreistypen vergleichbar ist, lässt sich mit diesen Daten nicht prüfen.
-- **Kovariaten:** Der Satz (SGB-II, 65+, Tourismus) ist vorläufig; die Strukturwerte sind Mittel 2020–2023 und enthalten Pandemiejahre.
+- **Strukturmerkmale:** Der Satz (SGB-II-Quote, Anteil 65+, Tourismus) ist vorläufig; die Strukturwerte sind Mittel 2020–2023 und enthalten Pandemiejahre. Ohne sie ändert sich die Höhe der Kreistyp-Effekte deutlich (r = 0,58, Abschnitt 6), die Aussage zum Altersunterschied nicht.
 - **Raum:** In A1 bleibt räumliche Autokorrelation in den Kreis-Residuen; die Standardfehler können dadurch etwas zu klein sein.
 - **Ein gemeinsamer Kreis-Effekt** für alle Altersgruppen: Benachbarte Altersgruppen hängen stärker zusammen, der Test kann deshalb etwas zu liberal sein. W2 und W8 deshalb vorsichtig berichten.
 - Sterne an einzelnen IRR sind nicht für multiples Testen korrigiert; nur der globale Test je Welle ist es (Holm).

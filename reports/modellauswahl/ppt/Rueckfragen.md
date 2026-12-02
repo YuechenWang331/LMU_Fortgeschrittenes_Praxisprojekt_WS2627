@@ -19,6 +19,9 @@ Das Altersprofil wechselt von Welle zu Welle stark; ein gemeinsamer Koeffizient 
 **Warum ein zufälliger Intercept?**
 Ohne ihn wären die sieben Zeilen eines Kreises unabhängig angenommen. Der Haupttest vergleicht Koeffizienten aus denselben Kreisen; ohne den gemeinsamen Kreis-Effekt wäre der Test nicht korrekt. Ein einfacher Intercept `(1 | ags)` ist Kursstoff (Lineare Modelle, GLMM).
 
+**Was ist die SGB-II-Quote?**
+Bürgergeld-Empfänger (SGB II, bis 2022 Hartz IV bzw. ALG II) je 1.000 Einwohner des Kreises. Quelle GENESIS 22811 „Sozialberichterstattung“, Merkmal „Gesamtregelleistung (Bürgergeld) n. d. SGB II“, Stichtag 31.12.; Mittel 2020–2023, z-standardisiert (Skript `04_clean_structural.R`, Variable `sgb2_je1000`). Sie dient als Indikator für die soziale Lage des Kreises. Anteil 65+ ist der Anteil der Einwohner ab 65 Jahren.
+
 **Ist θ je Altersgruppe nötig?**
 LR-Test (6 Freiheitsgrade): 621–1.614 je Welle. In W4–W6 ist θ bei 40–59 Jahren bei 10⁴ festgehalten, dort ist die χ²-Näherung nur grob. Die Kreistyp-Koeffizienten ändern sich dadurch um höchstens 0,001.
 
@@ -33,9 +36,11 @@ Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist 
 **Die Sterne in der Tabelle?**
 Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist für mehrfaches Testen korrigiert.
 
-## Zu den offenen Punkten
+## Zu den offenen Punkten (auf Folie 10 nur der Punkt Kovariaten)
 
-**Kovariaten (Frage 1).** Ohne SGB-II, 65+, Tourismus korrelieren die Kreistyp-Effekte nur mit r = 0,49 mit dem jetzigen Modell; signifikant 60 statt 54 von 168 (Archiv `cv_kt_sensitivity.csv`). Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
+**Kovariaten (Folie 10).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W3–W6 deutlich, W2 0,004, W8 0,025, W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
+
+**Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, T4 ÷ Großstadt (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
 
 **Raum (Frage 2).** Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8. A1 hat keinen Raumeffekt. Die Variante mit räumlichem Effekt (MRF) gibt ähnliche Kreistyp-Effekte (r = 0,97). Standardfehler können etwas zu klein sein.
 
@@ -61,5 +66,6 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 | 6 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |
 | 7 | Relative Streuung bei μ = 1.000: √(1/μ + 1/θₐ); θₐ aus W5 | `main_dispersion.csv` |
 | 9 | Heatmap, Holm-p | `main_kt_coef.csv`, `main_tests.csv` |
+| 10 | Heatmap ohne Strukturmerkmale, Holm-p, r = 0,58, 63 gegen 56 | `a1_ohne_strukturmerkmale_*.csv` (Skript 32) |
 
 Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen.

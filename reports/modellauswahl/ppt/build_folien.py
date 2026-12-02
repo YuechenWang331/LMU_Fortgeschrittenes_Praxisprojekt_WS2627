@@ -2,7 +2,7 @@
 """Erzeugt A1_Modellfolien.html (Modellteil der Zwischenpräsentation).
 
 Alle Zahlen kommen aus results/modellauswahl/tables/ (main_kt_coef.csv, main_tests.csv,
-main_dispersion.csv, urban_kreistyp_wave_age.csv, poisson_nb2_m1_*.csv).
+main_dispersion.csv, urban_kreistyp_wave_age.csv, poisson_nb2_m1_*.csv, a1_ohne_strukturmerkmale_*.csv).
 Aufruf (aus dem Repo-Wurzelordner):  python3 reports/modellauswahl/ppt/build_folien.py
 Die Folien nutzen nur Text/SVG, keine externen Dateien.
 """
@@ -42,6 +42,14 @@ a1_w5 = {a: kt[("W5", a, "T4")] for a in AGES}
 cum_t1_w5 = {a: urb[("1", "W5", a)] for a in AGES}
 theta_w5 = {a: float(disp[("W5", a)]["theta"]) for a in AGES}
 sigma = {w: float(disp[(w, "0-5")]["sd_kreis"]) for w in WAVES}
+oc = {(r["wave"], r["grp"], r["term"]): r for r in rd("a1_ohne_strukturmerkmale_kt_coef.csv")}
+ot = {r["wave"]: r for r in rd("a1_ohne_strukturmerkmale_tests.csv")}
+vg = rd("a1_ohne_strukturmerkmale_vergleich.csv")
+_x = [float(r["est"]) for r in vg]; _y = [float(r["est_a1"]) for r in vg]
+_mx, _my = sum(_x) / len(_x), sum(_y) / len(_y)
+r_ohne = sum((a - _mx) * (b - _my) for a, b in zip(_x, _y)) / math.sqrt(sum((a - _mx) ** 2 for a in _x) * sum((b - _my) ** 2 for b in _y))
+sig_ohne = sum(r["sig_ohne"] == "TRUE" for r in vg)
+sig_a1 = sum(r["sig_a1"] == "TRUE" for r in vg)
 pois_med, nb2_med = float(dsum["Poisson"]["median"]), float(dsum["NB2"]["median"])
 
 # ------------------------------------------------------------------ Bausteine
@@ -151,21 +159,26 @@ def heat_color(irr):
     return f"rgb({c[0]},{c[1]},{c[2]})", ("#fff" if t > 0.75 else INK)
 
 
-def heatmap():
+def heatmap(src=None, prows=None, cls=""):
+    """T4-Heatmap. src: Koeffizienten (Standard A1), prows: Zeilen [(Beschriftung, {Welle: p})] für die Holm-p-Werte."""
+    src = src or kt
+    prows = prows or [("Holm-<i>p</i>", {w: float(tests[w]["p_holm_LR"]) for w in WAVES})]
     head = "<tr><th></th>" + "".join(f"<th>{w}</th>" for w in WAVES) + "</tr>"
-    prow = '<tr class="ptest"><th>Holm-<i>p</i></th>' + "".join(
-        f'<td class="{"sig" if float(tests[w]["p_holm_LR"]) < 0.05 else ""}">{pfmt(float(tests[w]["p_holm_LR"]))}</td>' for w in WAVES) + "</tr>"
+    prow = "".join(
+        f'<tr class="ptest"><th>{lab}</th>' + "".join(
+            f'<td class="{"sig" if pv[w] < 0.05 else ""}">{pfmt(pv[w])}</td>' for w in WAVES) + "</tr>"
+        for lab, pv in prows)
     rows = []
     for a in AGES:
         cells = []
         for w in WAVES:
-            r = kt[(w, a, "T4")]
+            r = src[(w, a, "T4")]
             irr, lo, hi = float(r["irr"]), float(r["lo"]), float(r["hi"])
             bg, fg = heat_color(irr)
             star = "*" if (lo > 1 or hi < 1) else ""
             cells.append(f'<td style="background:{bg};color:{fg}">{de(irr)}{star}</td>')
         rows.append(f"<tr><th>{AGE_LBL[a]}</th>{''.join(cells)}</tr>")
-    return f'<table class="heat">{head}{prow}{"".join(rows)}</table>'
+    return f'<table class="heat {cls}">{head}{prow}{"".join(rows)}</table>'
 
 
 # ------------------------------------------------------------------ Folien
@@ -259,13 +272,13 @@ S.append(slide(
 <div>
 <div class="formula">… + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub> + <b>β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>k</sub> + β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>k</sub></b></div>
 <ul>
-<li>Bundesland (15 Dummys), SGB-II, Anteil 65+, Tourismus, jeweils je Altersgruppe.</li>
+<li>Bundesland (15 Dummys) und drei Strukturmerkmale, jeweils je Altersgruppe: <b>SGB-II-Quote</b> = Bürgergeld-Empfänger je 1.000 Einwohner (soziale Lage), Anteil 65+, Tourismus. Mittel 2020–2023, z-standardisiert.</li>
 <li>Nötig: 48 % der östlichen, aber nur 20 % der westlichen Kreise sind dünn besiedelt, und Ost und West hatten andere Inzidenzen.</li>
 <li><b>0–5 Jahre: {de(crude_w5["0-5"])} → {de(float(a1_w5["0-5"]["irr"]))}</b>, die Richtung kehrt sich um.<br><b>80+: {de(crude_w5["80+"])} → {de(float(a1_w5["80+"]["irr"]))}</b>, kaum verändert.</li>
 </ul>
 </div>
 <div>{dotchart(True)}<p class="legend">hohl = roh · gefüllt mit 95-%-KI = A1 (blau: Land höher, orange: Großstadt höher)</p></div></div>""",
-    "W5, T4 ÷ T1. A1: main_kt_coef.csv. Die Auswahl der Kovariaten ist vorläufig (offene Frage 1)."))
+    "W5, T4 ÷ T1. A1: main_kt_coef.csv. Die Auswahl der Strukturmerkmale ist vorläufig, Folie 10 zeigt das Modell ohne sie."))
 
 # 6 Kreis-Intercept
 sg = " · ".join(f"{w} {de(sigma[w])}" for w in WAVES)
@@ -279,7 +292,7 @@ S.append(slide(
 <li>Die sieben Zeilen eines Kreises sind <b>nicht unabhängig</b>. Ohne γ<sub>k</sub> wäre der Test auf Unterschiede zwischen Altersgruppen nicht korrekt.</li>
 <li>Streuung σ je Welle: {sg}</li>
 </ul></div></div>""",
-    "σ aus main_dispersion.csv (sd_kreis). Ein gemeinsamer Wert für alle Altersgruppen; benachbarte Altersgruppen hängen vermutlich stärker zusammen (offene Frage 3)."))
+    "σ aus main_dispersion.csv (sd_kreis). Ein gemeinsamer Wert für alle Altersgruppen; benachbarte Altersgruppen hängen vermutlich stärker zusammen."))
 
 # 7 theta_a
 rs = {a: math.sqrt(1 / 1000 + 1 / theta_w5[a]) * 100 for a in AGES}
@@ -329,22 +342,20 @@ S.append(slide(
 <p class="take">Deutlich in W3–W6; Hinweis in W2 und W8; nicht in W1 und W7. Effekte meist moderat (IRR 0,6–1,3), kein durchgängiger Stadt–Land-Gradient.</p>""",
     "* 95-%-Intervall ohne 1 (unkorrigiert). Quelle: main_kt_coef.csv, main_tests.csv. Ökologische Daten, nur Zusammenhänge, keine Ursachen."))
 
-# 10 Offene Fragen
+# 10 Sensitivität: ohne Strukturmerkmale
+W5_0, W5_0a1 = float(oc[("W5", "0-5", "T4")]["irr"]), float(kt[("W5", "0-5", "T4")]["irr"])
+W5_8, W5_8a1 = float(oc[("W5", "80+", "T4")]["irr"]), float(kt[("W5", "80+", "T4")]["irr"])
 S.append(slide(
-    "Offene Punkte",
-    "Wo wir Ihre Einschätzung brauchen",
-    """<div class="qs">
-<article><small>Frage 1 · Kovariaten</small><strong>Welche Strukturmerkmale gehören ins Modell?</strong>
-<p>Bundesland plus SGB-II, 65+, Tourismus (jetzt) oder nur Bundesland? Ohne die drei Kovariaten ändern sich die Kreistyp-Effekte deutlich (r = 0,49; signifikant 60 statt 54 von 168).</p></article>
-<article><small>Frage 2 · Raum</small><strong>Räumliche Restautokorrelation berichten oder modellieren?</strong>
-<p>Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8. Mit räumlichem Effekt (MRF) bleiben die Kreistyp-Effekte fast gleich (r = 0,97).</p></article>
-<article><small>Frage 3 · Kreis-Intercept</small><strong>Reicht ein gemeinsamer Intercept für alle Altersgruppen?</strong>
-<p>Benachbarte Altersgruppen hängen vermutlich stärker zusammen; der Test kann etwas zu liberal sein (W2, W8 vorsichtig berichten).</p></article>
-<article><small>Frage 4 · Wellen</small><strong>Ein Modell je Welle oder ein gemeinsames Modell?</strong>
-<p>Jetzt acht getrennte Modelle mit Holm-Korrektur; Veränderungen über die Zeit werden nur beschrieben, nicht getestet.</p></article>
-</div>
-<p class="take">A1 ist ein Vorschlag: Das Modell ist in der Gruppe noch nicht entschieden.</p>""",
-    "Zahlen: Modellauswahl_Gesamtbericht.md, Abschnitte 6–8."))
+    "Sensitivität",
+    "Ohne Strukturmerkmale: Alter bleibt wichtig, Höhe der Effekte ändert sich",
+    f"""<div class="formula sm-f">log μ<sub>ka</sub> = log(Bev<sub>ka</sub>) + β<sub>0a</sub> + β<sub>1a</sub><sup>⊤</sup> Kreistyp<sub>k</sub> + β<sub>2a</sub><sup>⊤</sup> Bundesland<sub>k</sub> + γ<sub>k</sub> &nbsp; <span class="muted">(ohne <s>β<sub>3a</sub><sup>⊤</sup> Strukturmerkmale<sub>k</sub></s>)</span></div>
+{heatmap(oc, cls="sm", prows=[("Holm-<i>p</i> ohne", {w: float(ot[w]["p_holm_LR"]) for w in WAVES}), ("Holm-<i>p</i> A1", {w: float(tests[w]["p_holm_LR"]) for w in WAVES})])}
+<div class="cards sm-cards">
+<article><small>Haupttest</small><strong>W2–W8 deutlich</strong><p>mit A1: W3–W6 deutlich, W2 und W8 Hinweis, W7 nicht</p></article>
+<article><small>Höhe der Effekte</small><strong>r = {de(r_ohne)}</strong><p>Korrelation der 168 Kreistyp-Koeffizienten mit A1; signifikant {sig_ohne} statt {sig_a1}</p></article>
+<article><small>Beispiel W5, T4 ÷ Großstadt</small><strong>{de(W5_0)} statt {de(W5_0a1)}</strong><p>bei 0–5 Jahren; bei 80+: {de(W5_8)} statt {de(W5_8a1)}</p></article>
+</div>""",
+    "IRR dünn besiedelt (T4) ÷ Großstadt, * = 95-%-Intervall ohne 1 (unkorrigiert). Dasselbe Modell wie A1, nur ohne SGB-II-Quote, Anteil 65+ und Tourismus: a1_ohne_strukturmerkmale_*.csv (Skript 32). Bundesland bleibt im Modell."))
 
 CSS = """*{box-sizing:border-box}body{margin:0;background:#e8eef0;color:#18323c;font:clamp(16px,1.5vw,23px)/1.4 Arial,sans-serif}main{max-width:1400px;margin:auto;padding:20px 30px 90px}
 section{display:none;background:#fff;min-height:min(760px,85vh);padding:30px 48px 24px;border-radius:12px;box-shadow:0 12px 40px #18323c12}section.active,body.all section{display:block}body.all section{margin-bottom:24px}
@@ -371,7 +382,7 @@ table{width:100%;border-collapse:collapse;font-size:.8em;margin:10px 0}td,th{pad
 .heat{table-layout:fixed;font-size:.74em;text-align:center}.heat th,.heat td{text-align:center;padding:9px 4px;border:2px solid #fff}.heat th:first-child{text-align:left;background:none;width:90px}
 .heat .ptest td{background:#f1f4f5;font-variant-numeric:tabular-nums}.heat .ptest td.sig{background:#18323c;color:#fff;font-weight:700}.heat td{font-variant-numeric:tabular-nums;font-weight:600}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}.test{font-size:.8em;background:#f3f7f8;padding:10px 14px;border-radius:8px}
-.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qs article strong{font-size:1.1em}
+.heat.sm td,.heat.sm th{padding:3px 3px;border-width:1px}.heat.sm th:first-child{width:105px;font-size:.9em}.sm-cards{margin:8px 0}.sm-cards article{padding:9px 14px}.sm-cards strong{font-size:1.1em;margin:2px 0}.sm-cards p{margin:2px 0}.sm-f{padding:8px 14px;font-size:.95em;margin:8px 0}.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qs article strong{font-size:1.1em}
 nav{position:fixed;bottom:0;left:0;right:0;background:#18323c;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;z-index:10;font-size:14px}
 button{border:1px solid #8199a1;background:transparent;color:inherit;border-radius:5px;padding:8px 13px;cursor:pointer;font:inherit}button:hover,button:focus{background:#37616c}
 #progress{height:4px;background:#cf9d5a;position:fixed;top:0;left:0;z-index:20;transition:width .2s}

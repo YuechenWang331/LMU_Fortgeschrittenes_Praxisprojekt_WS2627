@@ -1,6 +1,6 @@
 # Sprechtext · Modellteil A1
 
-Zu `A1_Modellfolien.html` (10 Folien). Der Text hat 618 Wörter, das sind bei 130 Wörtern pro Minute knapp 5 Minuten; mit Klicken und Pausen rechnen wir 5:30 bis 6 Minuten (die Zeiten je Folie unten). Fragen nach dem Vortrag: `Rueckfragen.md`.
+Zu `A1_Modellfolien.html` (10 Folien). Der Text hat 674 Wörter, das sind bei 130 Wörtern pro Minute gut 5 Minuten; mit Klicken und Pausen rechnen wir etwa 6 Minuten (die Zeiten je Folie unten). Fragen nach dem Vortrag: `Rueckfragen.md`.
 
 Bedienung: ← → blättern, **F** Vollbild.
 
@@ -40,7 +40,7 @@ Das Diagramm zeigt die rohen Verhältnisse in Welle 5, dünn besiedelt geteilt d
 
 *≈ 35 s*
 
-Stadt–Land hängt mit Ost–West zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Deshalb vergleichen wir im selben Bundesland und bei ähnlichem SGB-II-Anteil, Anteil 65+ und Tourismus, jeweils je Altersgruppe.
+Stadt–Land hängt mit Ost–West zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Deshalb vergleichen wir im selben Bundesland und bei ähnlichen Strukturmerkmalen, jeweils je Altersgruppe. Die SGB-II-Quote steht für die soziale Lage: Bürgergeld-Empfänger je 1.000 Einwohner. Dazu kommen der Anteil 65+ und der Tourismus.
 
 Hohle Punkte sind roh, gefüllte sind das Modell. Bei den 0- bis 5-Jährigen kehrt sich die Richtung um, von 1,17 auf 0,90. Bei den über 80-Jährigen bleibt es bei etwa 1,15.
 
@@ -70,8 +70,12 @@ Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieb
 
 Darunter das IRR für dünn besiedelte Kreise. Blau heißt Land höher. Bei den über 80-Jährigen liegt es in W2 und W3 etwa 30 Prozent höher, bei den Jüngsten ab W5 niedriger. Insgesamt sind die Effekte moderat, und es gibt keinen durchgängigen Gradienten von Großstadt zu Land.
 
-## 10 · Offene Punkte
+## 10 · Sensitivität: ohne Strukturmerkmale
 
-*≈ 40 s, danach Diskussion*
+*≈ 45 s, danach Diskussion*
 
-A1 ist ein Vorschlag. Vier Punkte würden wir gern mit Ihnen besprechen: Erstens, welche Strukturmerkmale ins Modell gehören, denn die Höhe der Effekte hängt davon ab. Zweitens, ob wir die räumliche Restautokorrelation nur berichten oder modellieren. Drittens, ob ein gemeinsamer Kreis-Intercept für alle Altersgruppen genügt. Viertens, ob acht getrennte Modelle reichen oder ein gemeinsames Modell über die Wellen sinnvoller ist.
+Zum Schluss die Frage, ob die drei Strukturmerkmale nötig sind. Hier dasselbe Modell nur mit Bundesland, ohne SGB-II-Quote, Anteil 65+ und Tourismus. In der zweiten Zeile steht zum Vergleich der Haupttest von A1.
+
+Der Alterseffekt bleibt, er wird sogar deutlicher: Der Haupttest ist jetzt in W2 bis W8 klar signifikant, nur W1 nicht. Aber die Höhe der Effekte ändert sich: Die 168 Kreistyp-Koeffizienten korrelieren nur mit 0,58 mit A1. Bei den 0- bis 5-Jährigen in W5 liegt das IRR bei 0,99 statt 0,90.
+
+Welche Merkmale wir adjustieren, bestimmt also vor allem die Höhe der Effekte. Dazu hätten wir gern Ihre Einschätzung.
