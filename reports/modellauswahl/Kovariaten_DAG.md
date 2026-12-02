@@ -70,7 +70,7 @@ Die Zuordnung „Mediator“ ist eine fachliche Annahme. Es gibt keine zeitliche
 
 | Beleg | Aus |
 |---|---|
-| IRR Typ 4 gegen Großstadt im Lehrbeispiel: nur Kreistyp 1,18 → + Bundesland 1,15 → + 3 Kovariaten 1,08 | Langfassung des Gesamtberichts, Abschnitt 9, Schritt 4 |
+| IRR $k_3$ gegen Großstadt ($k_0$) im Lehrbeispiel: nur Kreistyp 1,18 → + Bundesland 1,15 → + 3 Kovariaten 1,08 | Langfassung des Gesamtberichts, Abschnitt 9, Schritt 4 |
 | m1: Kreistyp-Koeffizienten **ohne** die 3 Kovariaten (nur Kreistyp + Bundesland) gegen **mit**: r = 0,49; signifikant 60 gegen 54 von 168 | Langfassung des Gesamtberichts, 12.2 (S0 gegen S1); Tabelle `results/modellauswahl/archiv/tables/cv_kt_sensitivity.csv` |
 
 Es lohnt sich also, beide Spezifikationen zu zeigen. Die Zahl der signifikanten Koeffizienten ändert sich wenig, **die Höhe der Effekte** schon.

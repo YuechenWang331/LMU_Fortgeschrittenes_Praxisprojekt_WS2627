@@ -1,5 +1,7 @@
 # Phase 3: Erste Modelle je Welle × Altersgruppe (Stand 21.11.2026)
 
+> **Hinweis zur Notation (02.12.2026):** In diesem Protokoll steht „Typ 1–4“ bzw. „T1–T4“ für die Kreistypen. Im aktuellen Gesamtbericht und in den Folien heißen sie $k_0$–$k_3$ (Typ 1 = $k_0$ Großstadt, Typ 2 = $k_1$, Typ 3 = $k_2$, Typ 4 = $k_3$); der Kreis hat dort den Index $i$ (hier teils noch $k$).
+
 > **Hinweis (01.12.2026):** Ab Teil 10 bezeichnet „A1“ in diesem Arbeitsprotokoll das frühere Hauptmodell mit Kreis-Faktor (heute **A1_Faktor**, im Archiv). Teil 11 (Option D) und Teil 12 (Option III, INLA) liegen ebenfalls im Archiv. Das aktuelle A1 (zufälliger Achsenabschnitt je Kreis) beschreibt der [Gesamtbericht](Modellauswahl_Gesamtbericht.md).
 
 Skript: `Scripts/modellauswahl/12_models_wave_age.R` (Laufzeit ca. 7 s), Abbildungen `fig10`–`fig12` aus `Scripts/modellauswahl/11_figures.R`.

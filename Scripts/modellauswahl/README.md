@@ -1,5 +1,8 @@
 # Skripte Modellauswahl
 
+**Notation (seit 02.12.2026, gemeinsam mit der Gruppe):** i = Kreis (400), a = Altersgruppe (7), k = Kreistyp mit k₀ = Großstadt (Referenz), k₁ = städtisch, k₂ = ländlich mit Verdichtung, k₃ = dünn besiedelt. In den Skripten und Tabellen heißen die Typen weiter T1–T4 (T1 = k₀, T4 = k₃); sie wurden nicht umbenannt.
+
+
 Pipeline von den Rohdaten bis zum **Modellvorschlag A1** (negativ-binomiales GLMM je Welle mit zufälligem Achsenabschnitt je Kreis und θ je Altersgruppe). Das Modell ist in der Gruppe noch nicht entschieden.
 **Gesamtbericht (kurz):** [`reports/modellauswahl/Modellauswahl_Gesamtbericht.md`](../../reports/modellauswahl/Modellauswahl_Gesamtbericht.md). Die ausführliche Fassung mit Abbildungen, gelösten und offenen Problemen liegt im Archiv: [`Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md`](../../reports/modellauswahl/archiv/Modellauswahl_Gesamtbericht_langfassung_2026-12-02.md).
 

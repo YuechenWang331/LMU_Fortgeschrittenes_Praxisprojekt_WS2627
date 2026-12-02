@@ -38,9 +38,9 @@ Jede Altersgruppe bekommt ihr eigenes Grundniveau, Beta null a. Die Gruppen lieg
 
 *≈ 40 s*
 
-Das ist der Kern. Jede Altersgruppe bekommt ihren eigenen Stadt–Land-Effekt, Beta eins a. Das sind drei Typen mal sieben Gruppen, also 21 Koeffizienten. Das IRR ist Inzidenz im Kreistyp geteilt durch Inzidenz in der Großstadt, in derselben Altersgruppe.
+Das ist der Kern. Der Kreistyp k hat vier Stufen: k null ist die Großstadt und die Referenz, k eins ist städtisch, k zwei ländlich mit Verdichtung, k drei dünn besiedelt. Jede Altersgruppe bekommt ihre eigenen Effekte von k eins bis k drei gegenüber k null, Beta eins a k. Das sind drei Typen mal sieben Gruppen, also 21 Koeffizienten. Das IRR ist Inzidenz im Kreistyp k geteilt durch Inzidenz in der Großstadt, in derselben Altersgruppe.
 
-Das Diagramm zeigt Welle 5 für dünn besiedelte Kreise: sieben verschiedene Werte, von 1,05 bis 1,18. Ob sie gleich sind, prüft der Haupttest, den ich gleich zeige.
+Das Diagramm zeigt Welle 5 für k drei, also dünn besiedelte Kreise: sieben verschiedene Werte, von 1,05 bis 1,18. Ob sie gleich sind, prüft der Haupttest, den ich gleich zeige.
 
 ## 6 · Schritt ⑤: Bundesland
 
@@ -62,7 +62,7 @@ Bei den 0- bis 5-Jährigen sinkt das IRR weiter von 0,99 auf 0,90, die Großstad
 
 *≈ 30 s*
 
-Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma k ab, ein Wert je Kreis für alle Altersgruppen. Seine Größe, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Erst dadurch lässt sich der Unterschied zwischen den Altersgruppen korrekt testen.
+Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma i ab, ein Wert je Kreis für alle Altersgruppen. Seine Größe, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Erst dadurch lässt sich der Unterschied zwischen den Altersgruppen korrekt testen.
 
 ## 9 · Schritt ⑧: θ je Altersgruppe
 
@@ -74,7 +74,7 @@ Zuletzt streuen Kinder und Ältere stärker als Erwachsene. Bei 1.000 erwarteten
 
 *≈ 20 s*
 
-Hier das vollständige Modell. Jeder Term gehört zu einer Frage aus der Einführung. Der rote Term, Beta eins a, ist der Kern: der Stadt–Land-Unterschied je Altersgruppe. Alle anderen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
+Hier das vollständige Modell. Jeder Term gehört zu einer Frage aus der Einführung. Der rote Term, Beta eins a k, ist der Kern: der Stadt–Land-Unterschied je Altersgruppe. Alle anderen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
 
 ## 11 · Ergebnis
 
@@ -82,7 +82,7 @@ Hier das vollständige Modell. Jeder Term gehört zu einer Frage aus der Einfüh
 
 Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieben Altersgruppen gleich? Likelihood-Quotienten-Test mit 18 Freiheitsgraden, Holm-korrigiert über acht Wellen. Deutlich ist der Unterschied in W3 bis W6, ein Hinweis in W2 und W8, nicht in W1 und W7.
 
-Darunter das IRR für dünn besiedelte Kreise. Blau heißt Land höher. Bei den über 80-Jährigen liegt es in W2 und W3 etwa 30 Prozent höher, bei den Jüngsten ab W5 niedriger. Insgesamt sind die Effekte moderat, und es gibt keinen durchgängigen Gradienten von Großstadt zu Land.
+Darunter das IRR für k drei, dünn besiedelte Kreise, gegenüber k null. Blau heißt Land höher. Bei den über 80-Jährigen liegt es in W2 und W3 etwa 30 Prozent höher, bei den Jüngsten ab W5 niedriger. Insgesamt sind die Effekte moderat, und es gibt keinen durchgängigen Gradienten von Großstadt zu Land.
 
 ## 12 · Sensitivität: ohne Strukturmerkmale
 

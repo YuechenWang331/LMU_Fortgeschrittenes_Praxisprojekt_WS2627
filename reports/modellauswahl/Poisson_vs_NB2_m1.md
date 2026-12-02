@@ -1,5 +1,7 @@
 # Poisson vs. NB2 in der m1-Spezifikation
 
+> **Hinweis zur Notation (02.12.2026):** T1–T4 entsprechen $k_0$–$k_3$ im aktuellen Gesamtbericht (T1 = Großstadt = $k_0$).
+
 **Stand 30.11.2026.** In allen 56 Kombinationen aus Welle und Altersgruppe liegt die freiheitsgradkorrigierte Pearson-Dispersion unter Poisson über 2. Mit NB2 sinkt ihr Median von **28,04 auf 1,10**. Im bestehenden Projekt waren die NB2-Fits von m1 und ein Poisson-NB2-Lehrbeispiel für W5 und 18–39 Jahre dokumentiert. Die neue Diagnose ergänzt den Vergleich für die vollständige m1-Spezifikation. [Gesamtbericht, Abschnitte 8 und 9](Modellauswahl_Gesamtbericht.md)
 
 ## Datenbasis und Berechnung

@@ -16,7 +16,7 @@ Stand 02.12.2026. Kurzer Gesamtbericht des Teilprojekts Modellauswahl; er ersetz
 | COVID-Daten | 209 Wochen (2020–2023), 400 Kreise × 81 Altersjahre; keine negativen Fallzahlen; Abgleich mit der RKI-Inzidenz | – |
 | Fälle ohne Altersangabe | 33.042 Fälle (0,085 %), je Kreis-Woche proportional zur Altersverteilung verteilt; einzelne Kreise bis 16 % | log-IRR ändern sich um höchstens 0,009 |
 | Bevölkerung | **RKI-Nenner** (ab 2022 rund 1,5 % höher als GENESIS) | log-IRR ändern sich um höchstens 0,016 |
-| Strukturmerkmale | Kreistyp (BBSR, 4 Stufen, Referenz Großstadt); SGB-II je 1.000, Anteil 65+, log(Übernachtungen je Einwohner), Mittel 2020–2023, z-standardisiert | Tourismus 2020 fehlt für 25 Kreise; Ergänzung ändert die Koeffizienten um höchstens 0,0007 |
+| Strukturmerkmale | Kreistyp (BBSR, 4 Stufen $k_0$–$k_3$, Referenz Großstadt $k_0$); SGB-II je 1.000, Anteil 65+, log(Übernachtungen je Einwohner), Mittel 2020–2023, z-standardisiert | Tourismus 2020 fehlt für 25 Kreise; Ergänzung ändert die Koeffizienten um höchstens 0,0007 |
 | Altersgruppen | 7 Gruppen: 0–5, 6–17, 18–39, 40–59, 60–69, 70–79, 80+ | grob statt fein: r = 0,996 |
 | Wellen | W1–W8 nach RKI (Epidemiologisches Bulletin 38/2022), Ende W6 sowie W7 und W8 an den Minima der bundesweiten Inzidenz; 132 von 209 Wochen, **98 % der Fälle**; Fälle je Welle summiert, Bevölkerung = Mittel der Welle | Wechsel von einer rein datengetriebenen Einteilung zu den RKI-Grenzen: Rangkorrelationen mit den Strukturmerkmalen ändern sich im Median um 0,004 |
 
@@ -32,26 +32,28 @@ Stand 02.12.2026. Kurzer Gesamtbericht des Teilprojekts Modellauswahl; er ersetz
 
 ## 3. Modellaufbau (Schritt für Schritt)
 
-Jede Zeile der Daten ist ein Kreis $k$ in einer Altersgruppe $a$ (eine Welle). Die Zahlen zu den Schritten ①–③ (192, 1,18 → 1,15 → 1,08) stammen aus einem Lehrbeispiel (nur W5, nur 18–39, einfache Modelle ohne Zufallseffekt).
+Jede Zeile der Daten ist ein Kreis $i$ in einer Altersgruppe $a$ (eine Welle). Der Kreistyp $k$ (BBSR, 4 Stufen) hat die Stufen $k_0$ (Großstadt, Referenz), $k_1$ (städtischer Kreis), $k_2$ (ländlicher Kreis mit Verdichtungsansätzen) und $k_3$ (dünn besiedelter ländlicher Kreis); in den Tabellen und Skripten heißen sie T1–T4. Die Zahlen zu den Schritten ①–③ (192, 1,18 → 1,15 → 1,08) stammen aus einem Lehrbeispiel (nur W5, nur 18–39, einfache Modelle ohne Zufallseffekt).
 
 | Schritt | Modellbaustein | Begründung (Zahlen) | Kurs |
 |----|----|----|----|
 | ① | Poisson-GLM mit Offset log(Bevölkerung); exp(β) = Inzidenzverhältnis (IRR) | Zähldaten, unterschiedlich große Kreise | Konzepte der stat. Modellierung |
 | ② | **Negativ-binomial (NB2):** Var = μ + μ²/θ | Pearson-Dispersion Poisson: Median 28 (Lehrbeispiel 192), NB2: 1,10; SE im Median 4,9-mal größer als bei Poisson | Konzepte der stat. Modellierung |
-| ③ | Kreistyp (3 Dummys, Referenz Großstadt), Bundesland, 3 Kovariaten | Effekt von Interesse plus Adjustierung; im Lehrbeispiel IRR Typ 4: 1,18 → 1,15 (+ Bundesland) → 1,08 (+ Kovariaten) | Lineare Modelle, Konzepte der stat. Modellierung |
+| ③ | Kreistyp (3 Dummys, Referenz Großstadt), Bundesland, 3 Kovariaten | Effekt von Interesse plus Adjustierung; im Lehrbeispiel IRR $k_3$: 1,18 → 1,15 (+ Bundesland) → 1,08 (+ Kovariaten) | Lineare Modelle, Konzepte der stat. Modellierung |
 | ④ | alles mit der Altersgruppe wechselwirkend | Altersprofil ändert sich stark; 154 feste Koeffizienten je Welle | Lineare Modelle (Interaktion) |
-| ⑤ | **Zufälliger Achsenabschnitt je Kreis** $\gamma_k\sim N(0,\sigma^2)$ | die 7 Altersgruppen eines Kreises sind nicht unabhängig; erst dadurch lässt sich der Unterschied zwischen den Altersgruppen testen | Lineare Modelle (Kap. 9), Konzepte der stat. Modellierung (GLMM) |
+| ⑤ | **Zufälliger Achsenabschnitt je Kreis** $\gamma_i\sim N(0,\sigma^2)$ | die 7 Altersgruppen eines Kreises sind nicht unabhängig; erst dadurch lässt sich der Unterschied zwischen den Altersgruppen testen | Lineare Modelle (Kap. 9), Konzepte der stat. Modellierung (GLMM) |
 | ⑥ | **eigenes θ je Altersgruppe** (`dispformula = ~ 0 + grp`) | mit einem θ: Pearson-Dispersion 0–5 bis 3,41, 80+ bis 2,59, 40–59 bis 0,26 → Intervalle bei 0–5 und 80+ zu schmal | NB-Verteilung, eigene Varianz je Gruppe |
 
 $$
-Y_{ka}\mid\gamma_k\sim\mathrm{NB2}(\mu_{ka},\theta_a),\qquad
-\log\mu_{ka}=\log(\text{Bev}_{ka})+\beta_{0a}+\boldsymbol\beta_{1a}^{\top}\mathbf{Kreistyp}_k+\boldsymbol\beta_{2a}^{\top}\mathbf{Bundesland}_k+\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_k+\gamma_k
+Y_{ia}\mid\gamma_i\sim\mathrm{NB2}(\mu_{ia},\theta_a),\qquad
+\log\mu_{ia}=\log(\text{Bev}_{ia})+\beta_{0a}+\boldsymbol\beta_{1a}^{\top}\mathbf{Kreistyp}_i+\boldsymbol\beta_{2a}^{\top}\mathbf{Bundesland}_i+\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_i+\gamma_i
 $$
 
 ``` r
 glmmTMB(cases ~ grp + grp:kt + grp:state + grp:(z_sgb2 + z_p65 + z_ltour) + (1 | ags) + offset(log(pop_rki)),
         dispformula = ~ 0 + grp, family = nbinom2, data = d)
 ```
+
+**Notation:** $i$ = Kreis (400), $a$ = Altersgruppe (7), $k$ = Kreistyp ($k_0$ = Großstadt als Referenz). $\boldsymbol\beta_{1a}=(\beta_{1a,k_1},\beta_{1a,k_2},\beta_{1a,k_3})$ enthält die Effekte der drei Kreistypen gegenüber $k_0$, eigene Werte je Altersgruppe (3 × 7 = 21 Koeffizienten). Das Inzidenzverhältnis ist $\mathrm{IRR}_{a,k}=\exp(\beta_{1a,k})$: Inzidenz im Kreistyp $k$ geteilt durch Inzidenz in der Großstadt, in derselben Altersgruppe.
 
 Schritt ⑥ geht etwas über den Kurs hinaus, ist aber eine Erweiterung der NB-Verteilung. Bei 40–59 läuft θ in W4–W6 gegen sehr große Werte; dann wird θ bei 10⁴ festgehalten (numerische Obergrenze), die Kreistyp-Koeffizienten ändern sich dadurch um höchstens 0,001.
 
@@ -83,7 +85,7 @@ Die Aussagen sind gegenüber Nenner und Raumeffekt stabil, die **Höhe** der Kre
 
 ### Sensitivität 3 im Detail: A1 ohne die drei Strukturmerkmale
 
-Dasselbe Modell wie A1 (NB2, zufälliger Achsenabschnitt je Kreis, θ je Altersgruppe, gleiche Randregel für θ), aber ohne die Terme $\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_k$:
+Dasselbe Modell wie A1 (NB2, zufälliger Achsenabschnitt je Kreis, θ je Altersgruppe, gleiche Randregel für θ), aber ohne die Terme $\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_i$:
 
 ``` r
 glmmTMB(cases ~ grp + grp:kt + grp:state + (1 | ags) + offset(log(pop_rki)),
@@ -103,7 +105,7 @@ Der Unterschied zwischen den Altersgruppen bleibt ohne die Strukturmerkmale best
 
 **Höhe der Effekte:** Die 168 Kreistyp-Koeffizienten (log-IRR) korrelieren zwischen den beiden Modellen mit r = 0,58, die mittlere absolute Differenz beträgt 0,09. Signifikant (unkorrigiert) sind 63 statt 56. Die älteren Zahlen r = 0,49 und 60 gegen 54 stammen aus dem einfacheren Ausgangsmodell (getrennte Modelle je Welle × Altersgruppe, Tabelle im Archiv: `results/modellauswahl/archiv/tables/cv_kt_sensitivity.csv`) und gelten nicht für A1.
 
-**IRR dünn besiedelt (Typ 4) gegen Großstadt ohne die Strukturmerkmale** (\* = 95 %-KI ohne 1, unkorrigiert; zum Vergleich Abschnitt 7):
+**IRR dünn besiedelt ($k_3$) gegen Großstadt ohne die Strukturmerkmale** (\* = 95 %-KI ohne 1, unkorrigiert; zum Vergleich Abschnitt 7):
 
 | Altersgruppe | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -115,9 +117,9 @@ Der Unterschied zwischen den Altersgruppen bleibt ohne die Strukturmerkmale best
 | 70–79 | 0,89 | 0,99 | 1,02 | 1,11\* | 1,05\* | 0,99 | 1,04 | 0,87\* |
 | 80+ | 0,85 | 1,06 | 1,30\* | 1,07 | 1,09\* | 0,99 | 1,00 | 0,89\* |
 
-**Welches Merkmal verändert wie viel?** Beispiel W6, 0–5 Jahre, Typ 4 (Skript `Scripts/modellauswahl/33_a1_kovariaten_zerlegung.R`, Tabellen `a1_kovariaten_zerlegung_w6*.csv`). Alle acht Kombinationen der drei Merkmale im Modell A1:
+**Welches Merkmal verändert wie viel?** Beispiel W6, 0–5 Jahre, $k_3$ (Skript `Scripts/modellauswahl/33_a1_kovariaten_zerlegung.R`, Tabellen `a1_kovariaten_zerlegung_w6*.csv`). Alle acht Kombinationen der drei Merkmale im Modell A1:
 
-| Im Modell zusätzlich zu Bundesland | IRR Typ 4, 0–5 Jahre, W6 |
+| Im Modell zusätzlich zu Bundesland | IRR $k_3$, 0–5 Jahre, W6 |
 |---|---:|
 | nichts (nur Bundesland) | 0,839 |
 | SGB-II-Quote | 0,745 |
@@ -136,7 +138,7 @@ Von „nur Bundesland“ bis A1 sinkt das IRR um 15,1 Prozentpunkte. Verteilt ma
 
 **So liest man die Abbildung:** ein Teilbild je Kreistyp; Zeilen = Altersgruppe, Spalten = Welle. Zahl und Farbe zeigen das Inzidenzverhältnis (IRR) gegenüber der Großstadt im selben Bundesland: Rot = höher, Blau = niedriger, Weiß = gleich; ein Stern heißt, dass das 95 %-KI die 1 nicht enthält. Unter der Welle steht der Holm-p-Wert des Tests, ob der Kreistyp-Effekt in allen Altersgruppen gleich ist. Die Version mit Punkten und Intervallen ist `fig27_hauptmodell_kreistyp_alter.png`.
 
-**IRR dünn besiedelt (Typ 4) gegen Großstadt** (\* = 95 %-KI ohne 1, unkorrigiert):
+**IRR dünn besiedelt ($k_3$) gegen Großstadt** (\* = 95 %-KI ohne 1, unkorrigiert):
 
 | Altersgruppe | W1     | W2     | W3     | W4     | W5     | W6     | W7     | W8     |
 |--------------|--------|--------|--------|--------|--------|--------|--------|--------|
@@ -151,8 +153,8 @@ Von „nur Bundesland“ bis A1 sinkt das IRR um 15,1 Prozentpunkte. Verteilt ma
 - **Unterschied zwischen den Altersgruppen:** deutlich in W3–W6 (Holm-p \< 0,003); in W2 und W8 nur ein Hinweis (W8 mit Bonferroni 0,066); nicht in W1 und W7.
 - **Richtung:** W2–W4 liegen Erwachsene und Ältere in ländlichen Kreisen höher (80+ in W2/W3: 1,30/1,31). Ab W5 liegen 0–5-Jährige in ländlichen Kreisen niedriger (W5: 0,90; W6–W8: 0,69–0,82).
 - **Größe:** IRR meist zwischen 0,6 und 1,3, also moderat. Insgesamt 56 von 168 Koeffizienten sind (unkorrigiert) signifikant.
-- **Kein durchgängiger Stadt–Land-Gradient:** Die Typen 2–4 liegen in 48 von 56 Zellen auf derselben Seite der Großstadt, eine strikt geordnete Abstufung gibt es nur in 19 von 56.
-- **Explorativ (nachträglich gewählt, nicht korrigiert):** Das Verhältnis IRR(80+) / IRR(0–5) für Typ 4 schließt in 6 von 8 Wellen die 1 aus (W5: 1,28 [1,16; 1,41]). Das ersetzt den Haupttest nicht.
+- **Kein durchgängiger Stadt–Land-Gradient:** Die Typen $k_1$–$k_3$ liegen in 48 von 56 Zellen auf derselben Seite der Großstadt, eine strikt geordnete Abstufung gibt es nur in 19 von 56.
+- **Explorativ (nachträglich gewählt, nicht korrigiert):** Das Verhältnis IRR(80+) / IRR(0–5) für $k_3$ schließt in 6 von 8 Wellen die 1 aus (W5: 1,28 [1,16; 1,41]). Das ersetzt den Haupttest nicht.
 
 ## 8. Grenzen
 

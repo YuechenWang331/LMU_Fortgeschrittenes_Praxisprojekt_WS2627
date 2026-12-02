@@ -4,6 +4,8 @@ Kurzantworten mit Zahlen. Quelle sind, wenn nicht anders angegeben, `reports/mod
 
 ## Zu den Schritten
 
+**Notation.** i = Kreis (400), a = Altersgruppe (7), k = Kreistyp mit k₀ = Großstadt (Referenz), k₁ = städtisch, k₂ = ländlich mit Verdichtung, k₃ = dünn besiedelt. In den Tabellen und Skripten heißen die Typen T1–T4 (T1 = k₀, T4 = k₃); die Dateien wurden nicht umbenannt.
+
 **Warum Offset und nicht die Inzidenz als Zielgröße?**
 Die Zielgröße bleibt eine Zählung, damit die Verteilung (NB2) stimmt. Der Offset log(Bevölkerung) mit Koeffizient 1 rechnet sie in eine Rate um. Ein Koeffizient ungleich 1 hieße, die Inzidenz hinge von der Kreisgröße ab.
 
@@ -29,7 +31,7 @@ LR-Test (6 Freiheitsgrade): 621–1.614 je Welle. In W4–W6 ist θ bei 40–59 
 ## Zum Test
 
 **Was testet der Haupttest genau?**
-Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ = β₁ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen.
+Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ,ₖ = β₁,ₖ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen.
 
 **Warum Holm?**
 Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist nie schlechter als Bonferroni. W8: Holm 0,025, Bonferroni 0,066.
@@ -41,7 +43,7 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 
 **Kovariaten (Folie 12).** A1 ohne SGB-II-Quote, Anteil 65+ und Tourismus, nur Bundesland (Skript `32_a1_ohne_strukturmerkmale.R`, Tabellen `a1_ohne_strukturmerkmale_*.csv`). Haupttest (Holm-p): W2–W8 unter 0,001, W1 0,31; mit A1: W3–W6 deutlich, W2 0,004, W8 0,025, W7 0,097. Die 168 Kreistyp-Koeffizienten korrelieren mit A1 nur mit r = 0,58; signifikant 63 statt 56. W5, 0–5 Jahre, T4 ÷ Großstadt: 0,99 statt 0,90. (Die Zahlen r = 0,49 und 60 gegen 54 im Gesamtbericht stammen aus einem einfacheren Modell je Welle × Altersgruppe.) Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
 
-**Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, T4 ÷ Großstadt (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
+**Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, k₃ ÷ k₀ (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
 
 **Raum (Frage 2).** Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8. A1 hat keinen Raumeffekt. Die Variante mit räumlichem Effekt (MRF) gibt ähnliche Kreistyp-Effekte (r = 0,97). Standardfehler können etwas zu klein sein.
 
@@ -63,7 +65,7 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 | 2 | München 18.046 / 92.822, Eichsfeld 1.481 / 5.591 (W5, 0–5) | aus der bisherigen Modellfolie übernommen, nicht neu geprüft |
 | 3 | Dispersion 28,04 → 1,10; Standardfehler 4,9× | `poisson_nb2_m1_dispersion_summary.csv`, `poisson_nb2_m1_kreistyp_se.csv` |
 | 4 | Fälle je 100.000 in W5, Großstädte (kumulativ, roh); 6–17 gegen 0–5 etwa 2,0× | `urban_kreistyp_wave_age.csv` |
-| 5 | W5, T4 ÷ T1, nur Kreistyp: 1,05 bis 1,18 | `a1_aufbau_nur_kreistyp_kt_coef.csv` (Skript 34) |
+| 5 | W5, k₃ ÷ k₀, nur Kreistyp: 1,05 bis 1,18 | `a1_aufbau_nur_kreistyp_kt_coef.csv` (Skript 34) |
 | 6 | 0–5: 1,12 → 0,99; 18–39: 1,18 → 1,14; 48 % gegen 20 % dünn besiedelt | `a1_aufbau_nur_kreistyp_kt_coef.csv`, `a1_ohne_strukturmerkmale_kt_coef.csv` |
 | 7 | 0–5: 0,99 → 0,90; 80+: 1,09 → 1,15 | `a1_ohne_strukturmerkmale_kt_coef.csv`, `main_kt_coef.csv` |
 | 8 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |

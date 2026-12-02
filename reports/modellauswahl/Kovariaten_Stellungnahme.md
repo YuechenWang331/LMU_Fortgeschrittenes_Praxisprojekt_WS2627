@@ -32,13 +32,13 @@ In W3–W6 ist der Altersunterschied in beiden Varianten deutlich, in W1 in kein
 
 **Die Höhe der Effekte ändert sich deutlich.**
 
-- Die 168 log-IRR korrelieren nur mit r = 0,58 (Typ 2: 0,15, Typ 3: 0,59, Typ 4: 0,72; Typ 2 hat die kleinsten Effekte: mittlerer |log-IRR| in A1 0,06, etwa so groß wie der mittlere Standardfehler 0,06; Typ 3 und 4: 0,10 und 0,11).
+- Die 168 log-IRR korrelieren nur mit r = 0,58 ($k_1$: 0,15, $k_2$: 0,59, $k_3$: 0,72; $k_1$ hat die kleinsten Effekte: mittlerer |log-IRR| in A1 0,06, etwa so groß wie der mittlere Standardfehler 0,06; $k_2$ und $k_3$: 0,10 und 0,11).
 - Mittlere absolute Differenz 0,086 (Median 0,083, Maximum 0,289), das sind etwa 9 % im IRR. Bei 68 % der Koeffizienten liegt die Differenz über 0,05. Die Differenzen haben keine einheitliche Richtung (mittlere Verschiebung je Typ zwischen −0,003 und 0,018).
 - Bei 57 von 168 Koeffizienten liegt das IRR auf der anderen Seite von 1; bei 12 davon liegen beide Werte innerhalb von ±5 % um 1.
 - Signifikant (unkorrigiert) sind 63 statt 56 Koeffizienten.
-- Beispiel W5, Typ 4 gegen Großstadt: 0–5 Jahre 0,99 statt 0,90; 80+ 1,09 statt 1,15.
+- Beispiel W5, $k_3$ gegen Großstadt ($k_0$): 0–5 Jahre 0,99 statt 0,90; 80+ 1,09 statt 1,15.
 
-**Welches Merkmal bewirkt das?** Beispiel W6, 0–5 Jahre, Typ 4 (Skript `33_a1_kovariaten_zerlegung.R`, Tabellen `a1_kovariaten_zerlegung_w6*.csv`):
+**Welches Merkmal bewirkt das?** Beispiel W6, 0–5 Jahre, $k_3$ (Skript `33_a1_kovariaten_zerlegung.R`, Tabellen `a1_kovariaten_zerlegung_w6*.csv`):
 
 | Im Modell zusätzlich zu Bundesland | IRR |
 |---|---:|
@@ -95,7 +95,7 @@ Wenn die Gruppe bei A1 bleibt, ändert sich nichts außer der Einordnung: Die Va
 
 | Inhalt | Datei |
 |---|---|
-| Vergleich ohne gegen mit, Haupttest, T4-Tabelle | `results/modellauswahl/tables/a1_ohne_strukturmerkmale_*.csv`, Skript `32_a1_ohne_strukturmerkmale.R` |
+| Vergleich ohne gegen mit, Haupttest, $k_3$-Tabelle | `results/modellauswahl/tables/a1_ohne_strukturmerkmale_*.csv`, Skript `32_a1_ohne_strukturmerkmale.R` |
 | Zerlegung W6, 0–5 Jahre | `results/modellauswahl/tables/a1_kovariaten_zerlegung_w6*.csv`, Skript `33_a1_kovariaten_zerlegung.R` |
 | Hauptmodell A1 | `results/modellauswahl/tables/main_*.csv`, Skript `22_main_model_tmb.R` |
 | DAG, Einordnung der Merkmale | [Kovariaten_DAG.md](Kovariaten_DAG.md) |
