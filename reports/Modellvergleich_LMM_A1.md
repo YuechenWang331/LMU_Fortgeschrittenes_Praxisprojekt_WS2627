@@ -1,5 +1,7 @@
 # Modellvergleich von A1 und gaußschen linearen Mischmodellen
 
+In diesem Vergleich bezeichnet „A1“ den damaligen Referenzfit mit altersspezifischen Ladungen des Kreis-Faktors (A1_Faktor). Das aktuelle A1 mit gemeinsamem Kreis-Intercept $\gamma_k$ steht in [Abschnitt 9 des Gesamtberichts](modellauswahl/Modellauswahl_Gesamtbericht.md#9-der-modellvorschlag-a1-schritt-für-schritt).
+
 ## 0. Kurzfassung
 
 Wir haben geprüft, wie stark die Ergebnisse zum Zusammenhang zwischen **BBSR-Kreistyp und gemeldeter COVID-19-Inzidenz** von der Modellfamilie abhängen. A1 und vier gaußsche lineare Mischmodelle (LMM) verwenden je Welle dieselben 2.800 Beobachtungen und 154 feste Modellterme. Die Modelle unterscheiden sich in Zielskala, Varianzannahmen und teilweise im Kreis-Zufallseffekt.

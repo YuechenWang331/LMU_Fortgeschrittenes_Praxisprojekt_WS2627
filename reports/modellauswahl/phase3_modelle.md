@@ -1,5 +1,7 @@
 # Phase 3: Erste Modelle je Welle × Altersgruppe (Stand 21.11.2026)
 
+> **Hinweis (01.12.2026):** Ab Teil 10 bezeichnet „A1“ in diesem Arbeitsprotokoll das frühere Hauptmodell mit Kreis-Faktor (heute **A1_Faktor**, im Archiv). Teil 11 (Option D) und Teil 12 (Option III, INLA) liegen ebenfalls im Archiv. Das aktuelle A1 (zufälliger Achsenabschnitt je Kreis) beschreibt der [Gesamtbericht](Modellauswahl_Gesamtbericht.md).
+
 Skript: `Scripts/modellauswahl/12_models_wave_age.R` (Laufzeit ca. 7 s), Abbildungen `fig10`–`fig12` aus `Scripts/modellauswahl/11_figures.R`.
 Ergebnisse: `results/modellauswahl/tables/model_nb_coef{,_fine}.csv` (Koeffizienten), `model_nb_fit{,_fine}.csv` (Anpassungsgüte, LR-Tests), `data_processed/modellauswahl/model_nb{,_fine}.rds`.
 
@@ -368,11 +370,11 @@ Fünf verschiedene Arten, abhängige Beobachtungen zu behandeln, führen zum gle
 
 # Teil 6: Bevölkerungsdichte × Alter als glatte Fläche (Stand 24.11.2026)
 
-Skript: `Scripts/modellauswahl/18_gam_age_density.R` (ca. 2 Minuten). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/18_gam_age_density.R` (ca. 2 Minuten). Abbildungen:
 - `fig20_gam_dichte_alter_flaeche.png`: Fläche;
 - `fig21_gam_dichte_kontrast.png`: dichter vs. dünner Kreis je Altersjahr.
 
-Ergebnisse: `results/modellauswahl/tables/gam_surface_grid.csv`, `gam_surface_contrast.csv` und `gam_surface_tests.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/gam_surface_grid.csv`, `gam_surface_contrast.csv` und `gam_surface_tests.csv`.
 Methodisch: Statistik V Tensorprodukt-Glätter („Glättung in z1- und z2-Richtung“).
 
 **Änderung 24.11.2026:** Die Adjustierung ist jetzt altersspezifisch wie in Teil 2 (`GAM_COV`): Bundesland und Kovariaten mit glatten Altersverläufen. Die Ergebnisse unten sind neu berechnet; einige Aussagen der Fassung vom 21.11. gelten nicht mehr (siehe „Kreistyp vs. lineare Dichte“).
@@ -427,11 +429,11 @@ Die Basisdimension des Tensors ist 15 × 8. Die edf steigen mit k weiter (wie be
 
 # Teil 7: Kovariaten – Hauptkomponenten und Kreuzvalidierung (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/19_covariates_pca_cv.R` (ca. 25 s). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/19_covariates_pca_cv.R` (ca. 25 s). Abbildungen:
 - `fig22_pca_ladungen.png`;
 - `fig23_kv_kovariatensaetze.png`.
 
-Ergebnisse: `results/modellauswahl/tables/pca_loadings.csv`, `pca_variance.csv`, `cv_covariate_sets.csv` und `cv_kt_sensitivity.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/pca_loadings.csv`, `pca_variance.csv`, `cv_covariate_sets.csv` und `cv_kt_sensitivity.csv`.
 Methodisch: Statistik V Hauptkomponentenanalyse und Kreuzvalidierung; Lineare Modelle Kap. 11 Variablenselektion. Evidenz zur offenen Frage „welche Kovariaten?“.
 
 ## Hauptkomponenten
@@ -488,11 +490,11 @@ Grundlage sind 26 Strukturmerkmale (Mittelwerte 2020–2023, ohne die Raummaße 
 
 # Teil 8: Ankunftszeit der Wellen – Kaplan-Meier und Cox (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/20_wave_arrival.R` (ca. 2 s). Abbildungen:
+Skript: `Scripts/modellauswahl/archiv/20_wave_arrival.R` (ca. 2 s). Abbildungen:
 - `fig24_ankunft_kaplan_meier.png`;
 - `fig25_ankunft_cox_alter.png`.
 
-Ergebnisse: `results/modellauswahl/tables/arrival_km.csv`, `arrival_cox.csv`, `arrival_cox_age.csv` und `arrival_summary.csv`.
+Ergebnisse: `results/modellauswahl/archiv/tables/arrival_km.csv`, `arrival_cox.csv`, `arrival_cox_age.csv` und `arrival_summary.csv`.
 Methodisch: Überlebenszeitanalyse aus Statistik V und Biometrie.
 
 ## Warum
@@ -544,8 +546,8 @@ Die Modelle in Teil 1–7 reduzieren jede Welle auf die kumulative Inzidenz. Die
 
 # Teil 9: Datengetriebene Kreistypologie – Clusteranalyse (Stand 21.11.2026)
 
-Skript: `Scripts/modellauswahl/21_cluster_typology.R` (ca. 2 s), Abbildung `fig26_karte_cluster.png`.
-Ergebnisse: `results/modellauswahl/tables/cluster_silhouette.csv`, `cluster_profile.csv`, `cluster_vs_bbsr.csv`, `cluster_model_aic.csv` und `data_processed/modellauswahl/kreis_cluster.rds`.
+Skript: `Scripts/modellauswahl/archiv/21_cluster_typology.R` (ca. 2 s), Abbildung `fig26_karte_cluster.png`.
+Ergebnisse: `results/modellauswahl/archiv/tables/cluster_silhouette.csv`, `cluster_profile.csv`, `cluster_vs_bbsr.csv`, `cluster_model_aic.csv` und `data_processed/modellauswahl/kreis_cluster.rds`.
 Methodisch: Statistik V Distanzmaße, Clusteranalyse und Clustervalidierung. Evidenz zur offenen Frage „welches Raummaß?“.
 
 ## Vorgehen
@@ -585,9 +587,9 @@ Methodisch: Statistik V Distanzmaße, Clusteranalyse und Clustervalidierung. Evi
 
 # Teil 10: Hauptmodell mit eigenem θ je Altersgruppe (Stand 24.11.2026)
 
-Skript: `Scripts/modellauswahl/22_main_model_tmb.R` (ca. 3–4 Minuten; Paket `glmmTMB` 1.1.15), Abbildung `fig27_hauptmodell_kreistyp_alter.png`.
+Skript: `Scripts/modellauswahl/archiv/22_a1faktor_model_tmb.R` (ca. 3–4 Minuten; Paket `glmmTMB` 1.1.15), Abbildung `fig27_hauptmodell_kreistyp_alter.png`.
 Ergebnisse:
-- `results/modellauswahl/tables/main_kt_coef.csv`: Kreistyp-Effekte je Welle × Altersgruppe, daneben die Schätzer aus Teil 5 mit MRF (`est_mrf`, `se_mrf`) und GEE (`est_gee`, `se_gee`);
+- `results/modellauswahl/archiv/tables/a1faktor_kt_coef.csv`: Kreistyp-Effekte je Welle × Altersgruppe, daneben die Schätzer aus Teil 5 mit MRF (`est_mrf`, `se_mrf`) und GEE (`est_gee`, `se_gee`);
 - `main_tests.csv`: Wald-Tests, Holm/Bonferroni über die Wellen, LR-Test für θ, Moran's I;
 - `main_dispersion.csv`: θ, Pearson-Dispersion und SD des Kreis-Effekts je Altersgruppe;
 - `data_processed/modellauswahl/main_models.rds`.
@@ -681,12 +683,12 @@ Je Welle, alle 7 Altersgruppen (2.800 Zeilen), NB2 mit ML (TMB, Laplace):
 
 # Teil 11: Option D – ein Modell über alle Wellen (Stand 25.11.2026, zur Diskussion)
 
-Skript: `Scripts/modellauswahl/23_cross_wave_tmb.R` (ca. 7–8 Minuten, `glmmTMB`), Abbildung `fig28_gesamtmodell_verlauf_kreistyp.png`.
+Skript: `Scripts/modellauswahl/archiv/23_cross_wave_tmb.R` (ca. 7–8 Minuten, `glmmTMB`), Abbildung `fig28_gesamtmodell_verlauf_kreistyp.png`.
 Ergebnisse:
-- `results/modellauswahl/tables/crosswave_kt_coef.csv`: Kreistyp-Effekte je Welle × Altersgruppe, daneben A1 (`est_a1`, `se_a1`);
+- `results/modellauswahl/archiv/tables/crosswave_kt_coef.csv`: Kreistyp-Effekte je Welle × Altersgruppe, daneben A1 (`est_a1`, `se_a1`);
 - `crosswave_tests.csv`: globale Wald-Tests und Tests je Welle (mit Holm), Moran's I, LR für den dauerhaften Kreis-Faktor;
 - `crosswave_varcomp.csv`: Varianzkomponenten und θ je Altersgruppe × Welle;
-- `data_processed/modellauswahl/crosswave_model.rds`.
+- `data_processed/modellauswahl/archiv/crosswave_model.rds`.
 
 **Status: Diskussionsoption, nicht Hauptmodell.** Es ersetzt A1 (Teil 10) nicht, sondern zeigt, was ein gemeinsames Modell zusätzlich beantworten kann.
 
@@ -784,12 +786,12 @@ Gleiches Bild wie A1: signifikant in W2–W6 und W8, nicht in W1 und W7.
 
 # Teil 12: Option III – Hauptmodell mit räumlichem Kreis-Effekt in einem Modell (INLA, Stand 25.11.2026, seriell neu gerechnet am 26.11.2026, zur Diskussion)
 
-Skript: `Scripts/modellauswahl/24_spatial_theta_inla.R` (Paket INLA 25.10.19, nicht auf CRAN, Installation im README), Abbildung `fig29_inla_bym2_kreistyp_alter.png`.
+Skript: `Scripts/modellauswahl/archiv/24_spatial_theta_inla.R` (Paket INLA 25.10.19, nicht auf CRAN, Installation im README), Abbildung `fig29_inla_bym2_kreistyp_alter.png`.
 Ergebnisse:
-- `results/modellauswahl/tables/inla_kt_coef.csv`: Kreistyp-Effekte (Posterior-Mittel, -SD, 95 %-Kredibilitätsintervall) für `iid` und `bym2`, daneben A1;
+- `results/modellauswahl/archiv/tables/inla_kt_coef.csv`: Kreistyp-Effekte (Posterior-Mittel, -SD, 95 %-Kredibilitätsintervall) für `iid` und `bym2`, daneben A1;
 - `inla_tests.csv`: Wald-artige Tests mit Holm, DIC/WAIC, φ, Moran's I;
 - `inla_hyper.csv`: θ je Altersgruppe, Kreis-Präzision, φ, Ladungen;
-- `data_processed/modellauswahl/inla_models.rds`.
+- `data_processed/modellauswahl/archiv/inla_models.rds`.
 
 **Status: Diskussionsoption.** Sie löst den Zielkonflikt aus Teil 10 („eigenes θ je Altersgruppe“ oder „räumlicher Effekt“).
 
@@ -877,14 +879,14 @@ Je Welle, feste Effekte wie A1: `Altersgruppe + Altersgruppe:Kreistyp + Altersgr
 
 # Teil 13: Kandidat – A1 mit zwei Kreis-Faktoren (Rang 2, Stand 26.11.2026, zur Diskussion)
 
-Skript: `Scripts/modellauswahl/25_rank2_tmb.R` (ca. 25 min, `glmmTMB`).
+Skript: `Scripts/modellauswahl/archiv/25_rank2_tmb.R` (ca. 25 min, `glmmTMB`).
 Ergebnisse:
-- `results/modellauswahl/tables/rank2_tests.csv`: AIC, Wald-Tests und Holm für A1 und Rang 2;
+- `results/modellauswahl/archiv/tables/rank2_tests.csv`: AIC, Wald-Tests und Holm für A1 und Rang 2;
 - `rank2_starts.csv`: alle Startwerte je Welle (Konvergenz, Hessematrix, Loglikelihood, p, θ am Rand);
 - `rank2_kt_coef.csv`: Kreistyp-Koeffizienten A1 vs. Rang 2;
 - `rank2_alt_jung.csv`: Verhältnis der IRR 80+ zu 0–5;
 - `rank2_resid_cor.csv`: Korrelation der Pearson-Residuen zwischen den Altersgruppen derselben Kreise;
-- `data_processed/modellauswahl/rank2_models.rds`.
+- `data_processed/modellauswahl/archiv/rank2_models.rds`.
 
 **Status: Kandidat für das Hauptmodell, zur Diskussion in der Gruppe.** A1 bleibt bis zur Entscheidung der Vorschlag.
 

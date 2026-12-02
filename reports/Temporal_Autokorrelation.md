@@ -1,5 +1,7 @@
 # Zeitliche Autokorrelation der COVID-19-Inzidenz im Kreisvergleich
 
+Die hier als „A1“ ausgewiesene Wellenreferenz ist der damalige Fit mit altersspezifischen Ladungen des Kreis-Faktors (A1_Faktor). Das aktuelle A1 mit gemeinsamem Kreis-Intercept $\gamma_k$ steht in [Abschnitt 9 des Gesamtberichts](modellauswahl/Modellauswahl_Gesamtbericht.md#9-der-modellvorschlag-a1-schritt-für-schritt).
+
 ## 0. Kurzfassung
 
 Untersucht wurde, ob die zeitliche Abhängigkeit innerhalb einer Welle die adjustierten Zusammenhänge zwischen BBSR-Kreistyp und gemeldeter COVID-19-Inzidenz verändert. Dazu wurde das Wochenmodell B1 in **W1, W5 und W8** um einen AR(1)-Prozess je Kreis und Altersgruppe ergänzt und mit dem Wellenmodell A1 verglichen.

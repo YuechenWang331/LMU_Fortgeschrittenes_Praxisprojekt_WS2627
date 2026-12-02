@@ -1,0 +1,25 @@
+name,wert,beschreibung
+n_kreise,400,Kreise (Berlin zusammengefasst)
+n_wochen_wellen,132,Wochen in W1–W8
+inz_max_alter,446.964240718874,höchste Inzidenz je 100.000 und Woche (W1–W8) einer Altersgruppe (national)
+inz_7079,164.795802239272,"Inzidenz je 100.000 und Woche (W1–W8), 70–79 Jahre (national)"
+faktor_alter,2.71223074037962,höchste Altersgruppe / 70–79
+tats_t1,326.491410677673,"tatsächliche Inzidenz je 100.000 und Woche (W1–W8), Großstadt"
+tats_t4,351.389916778068,"tatsächliche Inzidenz je 100.000 und Woche (W1–W8), dünn besiedelt"
+std_t1,318.690786301302,"altersstandardisiert, Großstadt"
+std_t4,360.497525288952,"altersstandardisiert, dünn besiedelt"
+ratio_tats,0.92914279860762,"Großstadt ÷ dünn, tatsächlich"
+ratio_std,0.884030441112903,"Großstadt ÷ dünn, standardisiert"
+diff_tats,-24.8985061003952,"Großstadt − dünn, tatsächlich"
+diff_std,-41.80673898765,"Großstadt − dünn, standardisiert (= ①)"
+diff_alter,16.9082328872548,Beitrag der Altersstruktur (= ②)
+anteil_1839_t1,31.3328317769309,"Anteil 18–39 in %, Großstadt"
+anteil_1839_t4,22.8304442132119,"Anteil 18–39 in %, dünn besiedelt"
+inz_1839_t1,405.22907485509,"Inzidenz je 100.000 und Woche (W1–W8), 18–39, Großstadt"
+inz_1839_t4,472.691350624011,"Inzidenz je 100.000 und Woche (W1–W8), 18–39, dünn besiedelt"
+inz_7079_t1,156.032940629257,"Inzidenz je 100.000 und Woche (W1–W8), 70–79, Großstadt"
+inz_7079_t4,163.344411083503,"Inzidenz je 100.000 und Woche (W1–W8), 70–79, dünn besiedelt"
+ratio_1839,0.857280494597877,"Großstadt ÷ dünn, 18–39"
+ratio_7079,0.955238931006288,"Großstadt ÷ dünn, 70–79"
+ratio_ratio,0.897451377630498,Verhältnis der Verhältnisse 18–39 / 70–79
+ost_t4,36,dünn besiedelte Kreise im Osten (inkl. Berlin-Länder 11–16)

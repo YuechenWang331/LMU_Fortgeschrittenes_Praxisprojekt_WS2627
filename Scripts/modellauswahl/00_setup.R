@@ -11,6 +11,7 @@ DIR_RAW   <- "data_raw"
 DIR_CLEAN <- "data_processed/modellauswahl"
 DIR_FIG   <- "results/modellauswahl/figures"
 DIR_TAB   <- "results/modellauswahl/tables"
+DIR_TAB_ARCHIV <- "results/modellauswahl/archiv/tables"   # archivierte Tabellen (ueber dem Kursniveau), siehe Scripts/modellauswahl/archiv/README.md
 
 # Untersuchungszeitraum laut Protokoll (29.10.2026): 2020-2023
 YEARS <- 2020:2023
@@ -121,7 +122,7 @@ model_covariates <- function() {
 # Hauptmodell m1 (Offset: RKI-Bevoelkerung der Phase)
 F_M1 <- cases ~ kt + state + z_sgb2 + z_p65 + z_ltour + offset(log(pop_rki))
 
-# Adjustierung der GAMs mit Einzeljahren (13_gam_age.R, 18_gam_age_density.R), seit 24.11.2026 wie im Hauptmodell
+# Adjustierung der GAMs mit Einzeljahren (13_gam_age.R; frueher auch 18_gam_age_density.R, jetzt im Archiv), seit 24.11.2026 wie im Hauptmodell
 # (22_main_model_tmb.R) altersspezifisch: Bundesland als Fixed Effect plus glatte Abweichung je Land ueber das Alter
 # (s(age, by = state), je Land zentriert), Kovariaten mit glatt altersabhaengiger Steigung (numerische by-Glaetter
 # sind nicht zentriert und enthalten den linearen Effekt bereits, daher kein zusaetzliches z_*), Kreis-Zufallseffekt.

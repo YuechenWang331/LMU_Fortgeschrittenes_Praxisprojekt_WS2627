@@ -1,0 +1,538 @@
+/* An die Einführungsfolien angelehnt. Im Gruppen-Deck zusammen mit dem Folienfragment einbinden. */
+.reveal .slides section.modellierung-slide {
+  --modellierung-ink: #13242e;
+  --modellierung-muted: #50626b;
+  --modellierung-line: #d3dde1;
+  --modellierung-metric-bg: #eaf3f6;
+  --modellierung-header-bg: #eff4f6;
+  --modellierung-accent: #c4512e;
+  --modellierung-result-bg: #fbf0ea;
+
+  color: var(--modellierung-ink);
+  font-family: system-ui, sans-serif;
+  text-align: left;
+}
+
+.reveal .modellierung-slide h2 {
+  margin: 0 0 30px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-transform: none;
+}
+
+.reveal .modellierung-slide .modellierung-kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 28px;
+  background: var(--modellierung-metric-bg);
+  border: 1px solid var(--modellierung-line);
+  border-radius: 8px;
+}
+
+.reveal .modellierung-slide .modellierung-kennzahl {
+  padding: 14px 24px 16px;
+}
+
+.reveal .modellierung-slide .modellierung-kennzahl + .modellierung-kennzahl {
+  border-left: 1px solid var(--modellierung-line);
+}
+
+.reveal .modellierung-slide .modellierung-kennzahl p {
+  margin: 0;
+  color: var(--modellierung-muted);
+  font-size: 28px;
+  line-height: 1.22;
+}
+
+.reveal .modellierung-slide .modellierung-kennzahl-wert {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--modellierung-ink);
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.06;
+}
+
+.reveal .modellierung-slide table {
+  width: 100%;
+  margin: 0;
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.reveal .modellierung-slide table :is(th, td) {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--modellierung-line);
+  vertical-align: top;
+}
+
+.reveal .modellierung-slide table thead th {
+  background: var(--modellierung-header-bg);
+  color: var(--modellierung-muted);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.reveal .modellierung-slide table tbody td:first-child {
+  font-weight: 700;
+}
+
+.reveal .modellierung-slide .modellierung-kernaussage {
+  margin-top: 26px;
+  padding: 15px 22px;
+  background: var(--modellierung-result-bg);
+  border-left: 6px solid var(--modellierung-accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.reveal .modellierung-slide .modellierung-kernaussage p {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.reveal .modellierung-slide .modellierung-quelle p {
+  margin: 16px 0 0;
+  color: var(--modellierung-muted);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.reveal .modellvorschlag-a1 .a1-modell {
+  border-top: 1px solid var(--modellierung-line);
+}
+
+.reveal .modellvorschlag-a1 .a1-modell > p {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  column-gap: 24px;
+  box-sizing: border-box;
+  min-height: 49px;
+  margin: 0;
+  padding: 3px 16px;
+  border-bottom: 1px solid var(--modellierung-line);
+}
+
+.reveal .modellvorschlag-a1 .a1-formel {
+  font-size: 34px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.reveal .modellvorschlag-a1 .a1-praediktor {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.reveal .modellvorschlag-a1 .a1-operator {
+  text-align: right;
+}
+
+.reveal .modellvorschlag-a1 .a1-erklaerung {
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.reveal .modellvorschlag-a1 .a1-offset {
+  color: #1d4fb8;
+}
+
+.reveal .modellvorschlag-a1 .a1-kreistyp {
+  color: #9c4129;
+}
+
+.reveal .modellvorschlag-a1 .a1-kreis {
+  color: #276a53;
+}
+
+.reveal .modellvorschlag-a1 .a1-indizes p {
+  margin: 12px 0 0;
+  color: var(--modellierung-muted);
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.reveal .modellvorschlag-a1 .modellierung-kernaussage {
+  margin-top: 20px;
+}
+
+.reveal .modelldiagnostik h2 {
+  margin-bottom: 22px;
+  font-size: 54px;
+  text-wrap: balance;
+}
+
+.reveal .modelldiagnostik .modellierung-kennzahlen {
+  margin-bottom: 24px;
+}
+
+.reveal .modelldiagnostik .diagnostik-kontext {
+  display: block;
+  margin-top: 5px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.reveal .modelldiagnostik .diagnostik-m1 {
+  padding-bottom: 3px;
+}
+
+.reveal .modelldiagnostik .diagnostik-m1 .diagnostik-kontext {
+  margin-top: 0;
+  line-height: 1;
+}
+
+.reveal .modelldiagnostik .diagnostik-befunde {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap table {
+  border-collapse: separate;
+  border-spacing: 3px 2px;
+  table-layout: fixed;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap caption {
+  margin-bottom: 10px;
+  color: var(--modellierung-ink);
+  font-size: 31px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap :is(th, td) {
+  padding: 5px 8px;
+  border: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap thead th {
+  font-size: 24px;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap th:first-child {
+  width: 180px;
+  padding-left: 14px;
+  text-align: left;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap tbody th {
+  background: var(--modellierung-header-bg);
+  font-weight: 700;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap tbody td {
+  background: #eff5f7;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap td.diagnostik-leicht-niedrig {
+  background: #e0edf3;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap .diagnostik-alter-4059 :is(th, td) {
+  background: #f7e3d1;
+  color: #6b3923;
+  font-weight: 750;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap .diagnostik-alter-4059 th {
+  box-shadow: inset 5px 0 var(--modellierung-accent);
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap td.diagnostik-tief {
+  background: #efc9aa;
+}
+
+.reveal .modelldiagnostik .diagnostik-heatmap > p {
+  margin: 8px 0 0;
+  color: var(--modellierung-muted);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.reveal .modelldiagnostik .diagnostik-einordnung {
+  display: grid;
+  gap: 18px;
+}
+
+.reveal .modelldiagnostik .diagnostik-einordnung p {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--modellierung-header-bg);
+  border-left: 4px solid var(--modellierung-line);
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.reveal .modelldiagnostik .diagnostik-einordnung strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--modellierung-ink);
+}
+
+.reveal .kovariaten-slide h2 {
+  margin-bottom: 24px;
+  font-size: 52px;
+}
+
+.reveal .kovariaten-slide h3 {
+  margin: 0 0 10px;
+  color: inherit;
+  font-family: inherit;
+  font-size: 31px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.reveal .kovariaten-slide .modellierung-kennzahlen {
+  margin-bottom: 8px;
+}
+
+.reveal .kovariaten-slide .modellierung-kennzahl-wert {
+  font-size: 45px;
+}
+
+.reveal .kovariaten-slide .kovariaten-kontext {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.reveal .kovariaten-slide .kovariaten-standardisierung p {
+  margin: 0 0 22px;
+  color: var(--modellierung-muted);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.reveal .kovariaten-slide .kovariaten-vergleich {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.reveal .kovariaten-slide .kovariaten-tabelle table {
+  table-layout: fixed;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.reveal .kovariaten-slide .kovariaten-tabelle :is(th, td) {
+  padding: 8px 14px;
+  vertical-align: middle;
+}
+
+.reveal .kovariaten-slide .kovariaten-tabelle tr:has(.kovariaten-referenz) td {
+  background: var(--modellierung-metric-bg);
+}
+
+.reveal .kovariaten-slide .kovariaten-niedrig {
+  color: #9c4129;
+  font-weight: 750;
+}
+
+.reveal .kovariaten-slide .kovariaten-einordnung {
+  display: grid;
+  gap: 14px;
+}
+
+.reveal .kovariaten-slide .kovariaten-einordnung p {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--modellierung-header-bg);
+  border-left: 4px solid var(--modellierung-line);
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.reveal .kovariaten-slide .kovariaten-einordnung strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.reveal .kovariaten-slide .kovariaten-cv {
+  margin-top: 12px;
+}
+
+.reveal .kovariaten-slide .kovariaten-cv p {
+  margin: 0;
+  color: var(--modellierung-muted);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.reveal .kovariaten-slide .modellierung-kernaussage p {
+  text-wrap: balance;
+}
+
+.reveal .diskussion-slide .diskussion-raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 24px;
+}
+
+.reveal .diskussion-slide .diskussion-bereich {
+  padding: 24px 30px;
+  background: var(--modellierung-header-bg);
+  border: 1px solid var(--modellierung-line);
+  border-radius: 8px;
+}
+
+.reveal .diskussion-slide .diskussion-titel p {
+  margin: 0 0 14px;
+  color: var(--modellierung-muted);
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.reveal .diskussion-slide .diskussion-bereich > p {
+  margin: 0;
+  color: var(--modellierung-muted);
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.reveal .diskussion-slide .diskussion-bereich > p:first-of-type {
+  margin-bottom: 12px;
+  color: inherit;
+  font-size: 36px;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+/* =============================================================================================
+   Modellaufbau, Ergebnis und Fazit (Folien 01–03, Backup B5). Alle Regeln gelten nur in
+   Folien mit der Klasse .hm-slide. Farben der Kreistyp-Effekte wie in der Einführung (E10):
+   orange = Großstadt höher, blau = ländlicher Kreis höher.
+   ============================================================================================= */
+.reveal .hm-slide h2 { font-size: 50px; margin: 0 0 18px; text-wrap: balance; }
+.reveal .hm-slide p { margin: 0 0 12px; }
+.reveal .hm-slide .modellierung-kennzahlen { margin-bottom: 18px; }
+.reveal .hm-slide .modellierung-kennzahl-wert { font-size: 46px; }
+.reveal .hm-slide .modellierung-kennzahl p { font-size: 24px; }
+.reveal .hm-slide .modellierung-kernaussage { margin-top: 18px; }
+.reveal .hm-slide .modellierung-kernaussage p { font-size: 30px; text-wrap: balance; }
+.reveal .hm-slide .modellierung-quelle p { font-size: 21px; margin-top: 12px; }
+.reveal .hm-slide img { margin: 0; }
+.reveal .hm-slide .quarto-figure { margin: 0; }
+
+.reveal .hm-slide .hm-new { color: var(--modellierung-accent); }
+.reveal .hm-slide .hm-c-offset { color: #1d4fb8; font-weight: 700; }
+.reveal .hm-slide .hm-c-kt { color: #9c4129; font-weight: 700; }
+.reveal .hm-slide .hm-c-kreis { color: #276a53; font-weight: 700; }
+
+/* Variablen-Tabelle */
+.reveal .hm-slide .hm-variablen table { font-size: 26px; }
+.reveal .hm-slide .hm-variablen table :is(th, td) { padding: 7px 14px; }
+
+/* Spalten, Kästen, Text */
+.reveal .hm-slide .hm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.reveal .hm-slide .hm-two.hm-wide-left { grid-template-columns: 3fr 2fr; }
+.reveal .hm-slide .hm-two.hm-xl { grid-template-columns: 7fr 3fr; }
+.reveal .hm-slide .hm-two > div > p { font-size: 27px; line-height: 1.3; }
+.reveal .hm-slide .hm-text { font-size: 27px; line-height: 1.3; }
+.reveal .hm-slide .hm-text ul, .reveal .hm-slide .hm-panel ul { margin: 0 0 12px; padding-left: 28px; }
+.reveal .hm-slide .hm-text li, .reveal .hm-slide .hm-panel li { margin: 0 0 6px; font-size: 26px; }
+.reveal .hm-slide .hm-panel { padding: 16px 22px; background: #fff; border: 1px solid var(--modellierung-line); border-radius: 8px; }
+.reveal .hm-slide .hm-panel p { font-size: 25px; line-height: 1.3; }
+.reveal .hm-slide .hm-tag { display: inline-block; margin-bottom: 4px; padding: 3px 12px; border-radius: 6px;
+  background: var(--modellierung-header-bg); color: var(--modellierung-ink); font-size: 24px; font-weight: 750; }
+.reveal .hm-slide .hm-big { display: block; font-size: 54px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.reveal .hm-slide .hm-test { margin: 0 0 14px; padding: 12px 20px; background: var(--modellierung-metric-bg);
+  border: 1px solid var(--modellierung-line); border-radius: 8px; }
+.reveal .hm-slide .hm-test p { margin: 0; font-size: 26px; line-height: 1.3; }
+
+/* Schrittleiste */
+.reveal .hm-slide .hm-steps { display: flex; gap: 8px; margin: 0 0 18px; }
+.reveal .hm-slide .hm-steps span { padding: 5px 14px; border: 1px solid var(--modellierung-line); border-radius: 999px;
+  font-size: 21px; color: var(--modellierung-muted); background: #fff; white-space: nowrap; }
+.reveal .hm-slide .hm-steps .done { background: var(--modellierung-metric-bg); color: var(--modellierung-ink); }
+.reveal .hm-slide .hm-steps .on { background: var(--modellierung-accent); border-color: var(--modellierung-accent); color: #fff; font-weight: 700; }
+
+/* Gleichungsleiste, wächst von Folie zu Folie; .hm-final = vollständiges Modell A1 */
+.reveal .hm-slide .hm-strip { margin-top: 16px; padding: 10px 22px; background: var(--modellierung-header-bg); border-radius: 8px; }
+.reveal .hm-slide .hm-strip p { margin: 3px 0; font-size: 30px; line-height: 1.3; }
+.reveal .hm-slide .hm-strip.hm-final { position: relative; padding-right: 170px; border: 2px solid var(--modellierung-ink); }
+.reveal .hm-slide .hm-strip.hm-final::after { content: "Modell A1"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  padding: 6px 14px; border-radius: 6px; background: var(--modellierung-ink); color: #fff; font-size: 24px; font-weight: 800; }
+
+/* Fälle ÷ Einwohner = Inzidenz */
+.reveal .hm-slide .hm-flow { display: grid; gap: 10px; margin: 8px 0 12px; }
+.reveal .hm-slide .hm-flow-row { display: grid; grid-template-columns: 150px 1fr 22px 1fr 22px 1.1fr; align-items: center; gap: 6px; }
+.reveal .hm-slide .hm-flow-row .nm { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.reveal .hm-slide .hm-flow-row .nm small { display: block; font-weight: 400; font-size: 18px; color: var(--modellierung-muted); margin-top: 2px; }
+.reveal .hm-slide .hm-flow-row .bx { background: var(--modellierung-metric-bg); border: 1px solid var(--modellierung-line); border-radius: 8px; padding: 6px 4px; text-align: center; }
+.reveal .hm-slide .hm-flow-row .bx b { display: block; font-size: 27px; font-variant-numeric: tabular-nums; }
+.reveal .hm-slide .hm-flow-row .bx small { font-size: 16px; color: var(--modellierung-muted); }
+.reveal .hm-slide .hm-flow-row .op { text-align: center; font-size: 26px; color: var(--modellierung-muted); }
+.reveal .hm-slide .hm-flow-row .res { background: #fff; border-color: var(--modellierung-ink); }
+.reveal .hm-slide .hm-flow-row .res.hi { background: #dce9f0; border-color: #1d6f94; }
+
+/* IRR-Raster (W5) */
+.reveal .hm-slide table.hm-irr { width: 100%; font-size: 25px; border-collapse: separate; border-spacing: 4px; }
+.reveal .hm-slide table.hm-irr caption { text-align: left; font-weight: 700; font-size: 24px; margin-bottom: 4px; color: var(--modellierung-ink); }
+.reveal .hm-slide table.hm-irr :is(th, td) { padding: 5px 8px; text-align: center; border: 0; background: #f2f6f7; font-variant-numeric: tabular-nums; }
+.reveal .hm-slide table.hm-irr thead th { background: var(--modellierung-header-bg); font-size: 23px; color: var(--modellierung-ink); line-height: 1.1; }
+.reveal .hm-slide table.hm-irr thead small { font-size: 16px; font-weight: 400; color: var(--modellierung-muted); }
+.reveal .hm-slide table.hm-irr tbody th { background: var(--modellierung-header-bg); text-align: left; }
+.reveal .hm-slide table.hm-irr td:first-child { font-weight: 400; }
+.reveal .hm-slide table.hm-irr td.ref { color: var(--modellierung-muted); }
+.reveal .hm-slide table.hm-irr td.lo { background: #f4d9cc; }
+.reveal .hm-slide table.hm-irr td.hi { background: #cfe0e8; }
+.reveal .hm-slide table.hm-irr td.mark { outline: 4px solid var(--modellierung-ink); outline-offset: -2px; font-weight: 800; }
+
+/* Balken (Adjustierung) */
+.reveal .hm-slide .hm-bars { display: grid; gap: 10px; margin: 8px 0 0; }
+.reveal .hm-slide .hm-bar-row { display: grid; grid-template-columns: 160px 1fr 80px; align-items: center; gap: 10px; font-size: 24px; }
+.reveal .hm-slide .hm-bar-row .b { background: var(--modellierung-header-bg); border-radius: 6px; height: 28px; display: block; }
+.reveal .hm-slide .hm-bar-row .b i { display: block; height: 100%; border-radius: 6px; background: #8aa6b4; }
+.reveal .hm-slide .hm-bar-row .b i.end { background: var(--modellierung-ink); }
+.reveal .hm-slide .hm-bar-row b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Kreis-Faktor (SVG) */
+.reveal .hm-slide .hm-svg svg { width: 100%; height: auto; display: block; }
+
+/* Fazit */
+.reveal .hm-slide .hm-fazit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 10px; }
+.reveal .hm-slide .hm-fazit-karte { padding: 22px 24px; background: var(--modellierung-metric-bg); border: 1px solid var(--modellierung-line); border-radius: 8px; }
+.reveal .hm-slide .hm-fazit-karte p { font-size: 29px; line-height: 1.3; margin: 0; }
+.reveal .hm-slide .hm-fazit-karte p:first-child { margin-bottom: 12px; }
+.reveal .hm-slide .hm-fazit-karte .hm-tag { background: var(--modellierung-ink); color: #fff; }
+
+/* Backup: Kontrast-Raster und Trennfolie */
+.reveal .hm-slide table.hm-kontrast { width: 100%; border-collapse: separate; border-spacing: 5px; font-size: 28px; }
+.reveal .hm-slide table.hm-kontrast caption { text-align: left; font-weight: 700; font-size: 25px; margin-bottom: 6px; color: var(--modellierung-ink); }
+.reveal .hm-slide table.hm-kontrast :is(th, td) { padding: 10px 6px; text-align: center; border: 0; background: var(--modellierung-metric-bg); line-height: 1.15; }
+.reveal .hm-slide table.hm-kontrast th { background: var(--modellierung-ink); color: #fff; width: 64px; font-size: 26px; }
+.reveal .hm-backup-trenner h2 { margin-top: 300px; font-size: 80px; color: var(--modellierung-muted); text-align: center; }
+
+/* Folie 1: Modell A1 als Überblick über der Variablen-Tabelle */
+.reveal .hm-slide .hm-strip.hm-overview { margin: 0 0 16px; border: 2px solid var(--modellierung-ink); }
+.reveal .hm-slide .hm-strip.hm-overview .hm-c-offset,
+.reveal .hm-slide .hm-strip.hm-overview .hm-c-kt,
+.reveal .hm-slide .hm-strip.hm-overview .hm-c-kreis { font-weight: 400; }
+.reveal .hm-slide .hm-strip .hm-info { display: block; margin-top: 4px; color: var(--modellierung-muted); font-size: 21px; }
+.reveal .hm-slide .hm-variablen td:last-child { font-size: 36px; line-height: 1; padding-top: 3px; padding-bottom: 3px; color: var(--modellierung-accent); }

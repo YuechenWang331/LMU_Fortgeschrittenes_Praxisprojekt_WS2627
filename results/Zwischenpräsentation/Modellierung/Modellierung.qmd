@@ -1,0 +1,33 @@
+---
+pagetitle: "Zwischenpräsentation – Modellierung"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.08
+    controls: false
+    progress: false
+    menu: false
+    transition: none
+    background-transition: none
+    html-math-method: mathml
+    css: modellierung.css
+    embed-resources: true
+---
+
+
+{{< include 01_Variablen.qmd >}}
+
+{{< include 02_Modellaufbau.qmd >}}
+
+{{< include 03_Ergebnisse.qmd >}}
+
+
+## Backup {.modellierung-slide .hm-backup-trenner background-color="#FAFCFC"}
+
+{{< include B1_Alle_Kreistypen.qmd >}}
+
+{{< include B2_Modelldiagnostik.qmd >}}
+
+{{< include B3_Kovariaten.qmd >}}

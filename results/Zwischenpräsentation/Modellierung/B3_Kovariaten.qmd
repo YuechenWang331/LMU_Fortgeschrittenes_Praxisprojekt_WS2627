@@ -1,0 +1,34 @@
+## Die Kovariatenwahl verschiebt das Niveau der Kreistyp-Effekte, kaum das Altersmuster {#kovariaten-variablenselektion .modellierung-slide .kovariaten-slide background-color="#FAFCFC"}
+
+### Auswahl aus sieben Kovariatensätzen im früheren Modell (A1)
+
+:::: {.kovariaten-vergleich}
+::: {.kovariaten-tabelle}
+| Satz | Kovariaten (z-standardisiert) | r log-IRR | r Altersmuster | Wald-Test signifikant |
+|------|--------------------------------------|-----------:|-----------:|----------------:|
+| K0 | Keine | [0,57]{.kovariaten-niedrig} | [0,73]{.kovariaten-niedrig} | W2–W8 |
+| [K1]{.kovariaten-referenz} | SGB-II · Anteil 65+ · Tourismus (bisher) | 1,00 | 1,00 | W2–W6, W8 |
+| K2 | SGB-II · Anteil 65+ | 0,99 | > 0,99 | W2–W6, W8 |
+| K3 | PC1 + PC2 (soziale Lage, Altersstruktur) | 0,88 | 0,93 | W2–W8 |
+| K4 | 6 Hauptkomponenten | 0,89 | 0,91 | W2–W6 |
+| K5 | Alle 26 Merkmale | [0,63]{.kovariaten-niedrig} | [0,70]{.kovariaten-niedrig} | [W3, W6]{.kovariaten-niedrig} |
+:::
+
+::: {.kovariaten-einordnung}
+**Robust**
+Mit K1–K3 bleibt der Haupttest in [W2–W6]{style="white-space: nowrap"} signifikant, das Altersmuster fast gleich.
+
+**Empfindlich**
+Das Niveau des Stadt–Land-Unterschieds, z. B. T4 in W1: 0,78 (K1) und 0,90 (K3).
+:::
+::::
+
+::: {.kovariaten-cv}
+K1 ist der Referenzsatz in A1 und der vorläufige Satz in A1. Die Korrelation beruht auf 168 Kreistyp-Koeffizienten. Das Altersmuster misst die Abweichung vom Mittel über die Altersgruppen. Der Wald-Test wurde je Satz über acht Wellen nach Holm korrigiert.
+
+K4 und K5 enthalten mögliche Mediatoren (Pendler, Zentralität). Tourismus 2020 ergänzt: Koeffizienten ändern sich um höchstens 0,0007.
+:::
+
+::: {.modellierung-kernaussage}
+**Die Kernaussage hält mit den Confounder-Sätzen K1–K3. Das Niveau berichten wir mit dem Kovariatensatz, die Auswahl begründen wir über einen DAG.**
+:::

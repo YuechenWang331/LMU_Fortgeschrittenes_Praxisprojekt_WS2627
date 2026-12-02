@@ -1,5 +1,7 @@
 # Zeitliche Auflösung der COVID-19-Inzidenz im Kreisvergleich
 
+Die hier als „A1“ ausgewiesene Wellenreferenz ist der damalige Fit mit altersspezifischen Ladungen des Kreis-Faktors (A1_Faktor). Das aktuelle A1 mit gemeinsamem Kreis-Intercept $\gamma_k$ steht in [Abschnitt 9 des Gesamtberichts](modellauswahl/Modellauswahl_Gesamtbericht.md#9-der-modellvorschlag-a1-schritt-für-schritt).
+
 ## 0. Kurzfassung
 
 Untersucht wurde, was bei der Aggregation von Meldewochen zu Zwei- und Vierwochenblöcken oder ganzen Wellen verloren geht und wie empfindlich die adjustierten Kreistyp-Kontraste gegenüber der zeitlichen Auflösung sind. Die Aufbereitung reproduzierte alle **369.600 Wochenzellen** und **22.400 Wellenzellen** von A1. Alle Auflösungen umfassen dieselben **38.120.870 Fälle** und rund **11,06 Mrd. Personenwochen**.

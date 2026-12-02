@@ -1,0 +1,36 @@
+## In W3–W6 hängt der Stadt–Land-Unterschied am deutlichsten vom Alter ab {#modell-ergebnis .modellierung-slide .hm-slide background-color="#FAFCFC"}
+
+::: {.hm-test}
+**Haupttest** $\quad H_0\colon \boldsymbol{\beta}_{1a}=\boldsymbol{\beta}_1$ für alle Altersgruppen<br>
+Likelihood-Ratio-Test mit 18 Freiheitsgraden je Welle · Holm-Korrektur über acht Wellen
+:::
+
+![](abb/ergebnis_heatmap_T4.png){fig-align="center" width="61%"}
+
+::: {.modellierung-quelle}
+Die obere Zeile zeigt die Holm-korrigierten p-Werte (dunkel bei p < 0,05). Die übrigen Felder zeigen das IRR für dünn besiedelte Kreise gegenüber Großstädten. \* Unkorrigiertes 95-%-Intervall ohne 1. W2 und W8 sind in den Sensitivitätsanalysen weniger stabil.
+:::
+
+## Fazit: Der Kreistyp-Zusammenhang ist moderat und hängt von Alter und Welle ab {#modell-fazit .modellierung-slide .hm-slide background-color="#FAFCFC"}
+
+:::: {.hm-fazit}
+::: {.hm-fazit-karte}
+[1 · Altersabhängig]{.hm-tag}
+
+Die Evidenz für Altersunterschiede ist in **W3–W6** am stabilsten. **W2 und W8** liefern Hinweise.
+:::
+::: {.hm-fazit-karte}
+[2 · Moderat]{.hm-tag}
+
+IRR meist **0,6–1,3**, kein durchgängiger Gradient von der Großstadt zum dünn besiedelten Kreis.
+:::
+::: {.hm-fazit-karte}
+[3 · Wechselnd]{.hm-tag}
+
+Für Erwachsene und Ältere liegen die IRR in **W2–W4** oft über 1, für Kleinkinder ab **W5** unter 1.
+:::
+::::
+
+::: {.modellierung-kernaussage}
+**Die acht Modelle zeigen, wie sich das Altersmuster über die Wellen verändert. Der Haupttest bezieht sich jeweils auf eine Welle.**
+:::

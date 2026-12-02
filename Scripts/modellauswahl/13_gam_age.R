@@ -21,9 +21,9 @@
 # Ausgabe: data_processed/modellauswahl/covid_wave_age.rds, data_processed/modellauswahl/gam_age_curves.rds, results/modellauswahl/tables/gam_age_*.csv
 # Umgebungsvariablen:
 #   WAVES_RUN="W5"  beschraenkt auf einzelne Wellen (Test; Ausgabedateien mit Suffix, z.B. gam_age_curves_W5.rds)
-#   BOOT_B=100      Kreis-Bootstrap mit 100 Wiederholungen (0 = aus, Standard)
-#   BOOT_CORES=4    Anzahl paralleler R-Prozesse fuer den Bootstrap (Standard: alle Kerne - 1; Windows: 1)
-# Die Bootstrap-Stichproben werden vorab seriell gezogen; das Ergebnis haengt daher nicht von BOOT_CORES ab.
+# Konfidenzbaender: modellbasiert (unconditional vcov von mgcv). Sie beruecksichtigen die Abhaengigkeit der Einzeljahre
+#   eines Kreises nur ueber den Kreis-Zufallseffekt und sind eher zu schmal. Die Fassung mit Kreis-Bootstrap
+#   (BOOT_B, bis 01.12.2026) liegt als archiv/13_gam_age_bootstrap.R.
 
 source("Scripts/modellauswahl/00_setup.R")
 suppressPackageStartupMessages(library(mgcv))
@@ -33,9 +33,6 @@ const <- readRDS(file.path(DIR_CLEAN, "struct_kreis_const.rds"))
 ALL_WAVES <- wv$phases[type == "Welle", id]
 WAVES <- ALL_WAVES
 wr <- Sys.getenv("WAVES_RUN", ""); if (nzchar(wr)) WAVES <- intersect(WAVES, strsplit(wr, ",")[[1]])
-BOOT_B <- as.integer(Sys.getenv("BOOT_B", "0"))   # Anzahl Kreis-Bootstrap-Wiederholungen (0 = aus)
-BOOT_CORES <- as.integer(Sys.getenv("BOOT_CORES",
-  if (.Platform$OS.type == "windows") "1" else max(1L, parallel::detectCores() - 1L)))
 K_BY  <- 15   # Basisdimension der Differenzglaetter (Raumeffekt x Alter)
 
 # ---- 1. Daten: Kreis x Einzelalter x Welle ----------------------------------------------------------
@@ -77,7 +74,7 @@ FORMS <- list(
 )
 
 # nthreads = 1: OpenMP fehlt in vielen R-Installationen (z.B. macOS-Standard-R), dann bringt nthreads > 1 nichts
-# ausser Warnungen. Parallelisiert wird stattdessen der Bootstrap ueber Prozesse (BOOT_CORES).
+# ausser Warnungen.
 fit_gam <- function(spec, d) {
   t0 <- Sys.time()
   fit <- bam(as.formula(FORMS[[spec]]), data = d, family = nb(), method = "fREML", discrete = TRUE, nthreads = 1)
@@ -113,37 +110,7 @@ curve_dens <- function(fit, d) {
   data.table(age = ages, est = as.numeric(D %*% b), se = sqrt(rowSums((D %*% V) * D)))
 }
 
-# Kreis-Cluster-Bootstrap (gezogen innerhalb der Bundeslaender): beruecksichtigt, dass die Einzeljahre eines Kreises
-# nicht unabhaengig sind (Kreis x Alter-Struktur); liefert Standardabweichung und Perzentil-KI der Kurven.
-# Die Stichproben werden vorab seriell gezogen (gleiche Zufallsfolge wie frueher in der Schleife), die Modelle dann
-# parallel geschaetzt (Prozess-Forking; unter Windows seriell).
-boot_wave <- function(d0, B, cores = BOOT_CORES) {
-  rows_of <- split(seq_len(nrow(d0)), d0$ags)
-  kr <- unique(d0[, c("ags", "state")]); kr$ags <- as.character(kr$ags)
-  by_state <- split(kr$ags, kr$state)
-  samps <- lapply(seq_len(B), function(b)
-    unlist(lapply(by_state, function(a) a[sample.int(length(a), length(a), replace = TRUE)]), use.names = FALSE))
-  one_rep <- function(b) {
-    samp <- samps[[b]]
-    ids <- rows_of[samp]
-    db <- d0[unlist(ids, use.names = FALSE), ]
-    db$ags <- factor(rep(seq_along(samp), times = lengths(ids)))
-    db$state <- factor(db$state)
-    r <- tryCatch({
-      fk <- fit_gam("kt_rki", db); fd <- fit_gam("dens", db)
-      rbind(rbindlist(lapply(KTL[-1], function(lv) curve_kt(fk, db, lv)[, term := lv])),
-            curve_dens(fd, db)[, term := "z_ld"])
-    }, error = function(e) NULL)
-    if (!is.null(r)) r[, rep := b]
-    r
-  }
-  est <- if (cores > 1) parallel::mclapply(seq_len(B), one_rep, mc.cores = cores) else lapply(seq_len(B), one_rep)
-  ok <- vapply(est, is.data.table, logical(1))
-  if (!all(ok)) cat(sprintf("  Bootstrap: %d von %d Wiederholungen fehlgeschlagen\n", sum(!ok), B))
-  rbindlist(est[ok])
-}
-
-curves <- list(); tests <- list(); boots <- list(); binfo <- list()
+curves <- list(); tests <- list()
 for (w in WAVES) {
   d <- dat[phase == w]
   d[, `:=`(lpop_rki = log(pop_rki), lpop_gen = log(pop_gen))]
@@ -160,21 +127,8 @@ for (w in WAVES) {
   for (sp in c("kt_rki", "kt_gen")) for (lv in KTL[-1]) {
     cc <- curve_kt(fits[[sp]], d, lv)[, `:=`(wave = w, spec = sp, term = lv)]
     curves[[length(curves) + 1]] <- cc
-    if (sp == "kt_rki" && lv == "T4") se_model_t4 <- cc$se        # Vergleich mit dem Bootstrap unten
   }
   curves[[length(curves) + 1]] <- curve_dens(fits$dens, d)[, `:=`(wave = w, spec = "dens", term = "z_ld")]
-  if (BOOT_B > 0) {
-    set.seed(20261121 + match(w, ALL_WAVES))   # Seed je Welle unabhaengig von WAVES_RUN
-    t0 <- Sys.time()
-    bt <- boot_wave(d, BOOT_B)
-    bsum <- bt[, .(se_b = sd(est), lo_b = exp(quantile(est, .025)), hi_b = exp(quantile(est, .975)), nb = .N), by = .(term, age)]
-    bsum[, `:=`(wave = w, spec = fifelse(term == "z_ld", "dens", "kt_rki"))]
-    boots[[length(boots) + 1]] <- bsum
-    binfo[[w]] <- data.table(wave = w, B = BOOT_B, n_ok = uniqueN(bt$rep))   # fuer Bildunterschriften (11_figures.R)
-    cat(sprintf("  Bootstrap: %d Wiederholungen (%d Prozesse, %.0f s), mittleres SE-Verhaeltnis Bootstrap/Modell (kt_rki, T4): %.2f\n",
-                BOOT_B, BOOT_CORES, as.numeric(difftime(Sys.time(), t0, units = "secs")),
-                mean(bsum[term == "T4", se_b] / se_model_t4)))
-  }
   # Tests: variiert der Effekt mit dem Alter? (Wald-Test der by-Glaetter) + AIC-Vergleich mit konstantem Effekt
   for (sp in c("kt_rki", "dens")) {
     st <- as.data.table(summary(fits[[sp]])$s.table, keep.rownames = "smooth")
@@ -190,16 +144,11 @@ for (w in WAVES) {
 }
 curves <- rbindlist(curves); tests <- rbindlist(tests)
 curves[, `:=`(irr = exp(est), lo = exp(est - 1.96 * se), hi = exp(est + 1.96 * se))]
-if (length(boots)) {
-  boots <- rbindlist(boots)
-  curves <- merge(curves, boots[, .(wave, spec, term, age, se_b, lo_b, hi_b)], by = c("wave", "spec", "term", "age"), all.x = TRUE)
-}
-setorder(curves, wave, spec, term, age)   # gleiche Zeilenfolge mit und ohne Bootstrap (Vergleich von Laeufen)
+setorder(curves, wave, spec, term, age)
 tag <- if (nzchar(wr)) paste0("_", gsub(",", "", wr)) else ""
-# boot: Zahl der Bootstrap-Wiederholungen und davon erfolgreiche je Welle (NULL ohne Bootstrap)
-saveRDS(list(curves = curves, tests = tests, boot = if (length(binfo)) rbindlist(binfo)),
+saveRDS(list(curves = curves, tests = tests),
         file.path(DIR_CLEAN, paste0("gam_age_curves", tag, ".rds")))
-fwrite(curves[, intersect(c("wave", "spec", "term", "age", "est", "se", "irr", "lo", "hi", "se_b", "lo_b", "hi_b"), names(curves)), with = FALSE][,
+fwrite(curves[, c("wave", "spec", "term", "age", "est", "se", "irr", "lo", "hi"), with = FALSE][,
        lapply(.SD, function(x) if (is.numeric(x)) round(x, 4) else x)],
        file.path(DIR_TAB, paste0("gam_age_curves", tag, ".csv")))
 fwrite(tests, file.path(DIR_TAB, paste0("gam_age_tests", tag, ".csv")))
