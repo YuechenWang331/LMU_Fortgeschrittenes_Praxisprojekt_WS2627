@@ -49,9 +49,10 @@ format:
 ![](../modellauswahl/figures/fig04_altersprofil_je_welle.png){width="80%" fig-align="center"}
 
 ## Heatmap zum Vergleich der Wellen mit dem Alter
-
 ![](Einführung/abbildungen/E10_heatmap_welle_alter.png){width="80%" fig-align="center"}
 
+
+{{< include Variablenauswahl/variablenauswahl.qmd >}}
 
 {{< include Modellierung/01_Variablen.qmd >}}
 

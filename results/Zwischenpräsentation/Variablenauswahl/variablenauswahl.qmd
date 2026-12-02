@@ -1,0 +1,130 @@
+
+<style>
+
+#variablenauswahl .hm-variablen table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  font-size: 0.62em !important;
+  line-height: 1.05 !important;
+}
+
+#variablenauswahl .hm-variablen th,
+#variablenauswahl .hm-variablen td {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  padding: 2px 6px !important;
+}
+
+#variablenauswahl .hm-variablen td:last-child {
+  color: #263640 !important;
+}
+
+/* Section strips */
+#variablenauswahl .hm-strip {
+  font-size: 0.65em !important;
+}
+
+/* =========================================
+   FIRST TABLE: VARIABLE OVERVIEW
+   ========================================= */
+
+#variablenauswahl .hm-variablen-uebersicht table th:first-child,
+#variablenauswahl .hm-variablen-uebersicht table td:first-child {
+  width: 27% !important;
+}
+
+#variablenauswahl .hm-variablen-uebersicht table th:last-child,
+#variablenauswahl .hm-variablen-uebersicht table td:last-child {
+  width: 73% !important;
+}
+
+/* =========================================
+   SECOND TABLE: METHODOLOGICAL STEPS
+   ========================================= */
+
+#variablenauswahl .hm-variablen-schritte table {
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+/* Very narrow first column */
+#variablenauswahl .hm-variablen-schritte table th:first-child,
+#variablenauswahl .hm-variablen-schritte table td:first-child {
+  width: 7% !important;
+  min-width: 0 !important;
+  max-width: 7% !important;
+  white-space: nowrap !important;
+}
+
+/* Remaining width for methodological explanations */
+#variablenauswahl .hm-variablen-schritte table th:last-child,
+#variablenauswahl .hm-variablen-schritte table td:last-child {
+  width: 93% !important;
+}
+
+/* =========================================
+   REDUCE VERTICAL SPACING
+   ========================================= */
+
+#variablenauswahl .hm-variablen-schritte table td {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+  line-height: 1.0 !important;
+}
+
+
+/* Space between first table and second section header */
+#variablenauswahl .hm-variablen-uebersicht + .hm-strip {
+  margin-top: 22px !important;
+  padding-top: 0 !important;
+}
+
+/* Green concluding statement */
+#variablenauswahl .modellierung-kernaussage {
+  background-color: #EAF4EC !important;
+  border-left: 4px solid #5B9B70 !important;
+  color: #263640 !important;
+  border-radius: 0 4px 4px 0;
+  padding: 8px 12px !important;
+}
+
+</style>
+
+
+## Variablenauswahl – potenzielle erklärende Variablen {#variablenauswahl .modellierung-slide .hm-slide background-color="#FAFCFC"}
+
+::: {.hm-strip .hm-overview}
+COVID-19-Fallzahlen und strukturelle Kreismerkmale (2020–2023)
+:::
+
+::: {.hm-variablen .hm-variablen-uebersicht}
+| Themenbereich | Potenzielle Variablen |
+|:----------------|:----------------------------------------------|
+| Raumstruktur | Kreistyp · Raumtyp · Verwaltungstyp |
+| Mobilität | Einpendelnde · Auspendelnde |
+| Arbeitsmarkt | Arbeitslose · Beschäftigte |
+| Tourismus | Beherbergungsbetriebe · Gästeankünfte · Gästeübernachtungen |
+| Soziales | Schutzsuchende · Grundsicherung |
+| Infrastruktur | Tätige Personen in Tageseinrichtungen |
+| Pflege | Pflegepersonal · Pflege-/Betreuungsdienste · Pflegeheime · Pflegeplätze |
+| Bildung | Absolvierende / Abgehende |
+:::
+
+::: {.hm-strip .hm-overview}
+Vorgehen der Variablenauswahl
+:::
+
+::: {.hm-variablen .hm-variablen-schritte}
+| Schritt | Methodisches Vorgehen |
+|:--|:------------------------------------------------|
+| 1 | Inhaltliche Relevanz und theoretischen Zusammenhang prüfen |
+| 2 | Verteilungen, fehlende Werte und Datenverfügbarkeit untersuchen |
+| 3 | Korrelationen und Multikollinearität (VIF) prüfen |
+| 4 | Variablen schrittweise in das Modell aufnehmen |
+| 5 | Koeffizienten, Konfidenzintervalle und AIC/BIC vergleichen |
+:::
+
+::: {.modellierung-kernaussage}
+Ziel: Theoretisch und statistisch begründete Variablenauswahl. Besonderes Interesse: Interaktionen mit Altersgruppe und Kreistyp.
+:::
