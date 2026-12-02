@@ -1,0 +1,84 @@
+---
+pagetitle: "Zwischenpräsentation"
+lang: de
+format:
+  revealjs:
+    width: 1600
+    height: 900
+    margin: 0.08
+    controls: false
+    progress: false
+    menu: false
+    transition: none
+    background-transition: none
+    html-math-method: mathml
+    css: modellierung.css
+    resource-path: [".", Modellierung]
+    embed-resources: true
+---
+
+## Zusammenhang zwischen Strukturmerkmalen und Inzidenzverläufen in den Altersgruppen {style="text-align: center;font-size:60px;"}
+
+#### Fortgeschrittenes Praxisprojekt WS 26/27
+
+#### Hilal Sentürk, Qiang Qin, Yuechen Wang, Yu-Ling Wang, David Akrapovic
+
+#### Projektpartner: Dr, André Klima
+
+## zentrale Fragestellung {style="text-align: center;font-size:90px;"}
+
+#### Wie hängen regionale Strukturmerkmale mit den zeitlichen Verläufen der gemeldeten COVID-19 Inzidenz in den Jahren 2020-2023 zusammen und unterscheiden sich diese Zusammenhänge zwischen den Altersgruppen? {style="text-align: center;font-size:80px;"}
+
+## Aufteilung in Wellen
+
+![](../modellauswahl/figures/fig08_rki_phasen.png){width="80%" fig-align="center"}
+
+## Entwicklung der Fallzahlen in allen Altersgruppen
+
+![](../Altsgruppen_ZeitlicheEntwicklung/02_facets_7_groups.png){width="80%" fig-align="center"}
+
+## Kreistyp und Inzidenz
+
+::: {style="font-size:28px;color:#50626B;margin-top:-10px;margin-bottom:14px;"}
+Insgesamt melden Großstädte am wenigsten: 326,5 gegen 351,4 – rund 7 % weniger als dünn besiedelte Kreise
+:::
+
+{{< include Einfuehrung_HTML/stil.qmd >}}
+
+{{< include Einfuehrung_HTML/kreistyp_inzidenz.qmd >}}
+
+## Altersstruktur
+
+::: {style="font-size:28px;color:#50626B;margin-top:-10px;margin-bottom:14px;"}
+Städte sind jünger: 42,0 % 6- bis 39-Jährige in Großstädten, 33,6 % in dünn besiedelten Kreisen
+:::
+
+{{< include Einfuehrung_HTML/altersstruktur.qmd >}}
+
+## Alter als Confounder
+
+::: {style="font-size:28px;color:#50626B;margin-top:-10px;margin-bottom:14px;"}
+Tatsächlich liegen Großstädte 7 % niedriger – altersstandardisiert sogar 12 %, weil Städte jünger sind
+:::
+
+{{< include Einfuehrung_HTML/confounder.qmd >}}
+
+## Inzidenz Raumtypen
+
+![](locationtype-age.png)
+
+{{< include Variablenauswahl/variablenauswahl.qmd >}}
+
+{{< include Modellierung/01_Variablen.qmd >}}
+
+{{< include Modellierung/02_Modellaufbau.qmd >}}
+
+{{< include Modellierung/03_Ergebnisse.qmd >}}
+
+## Backup {.modellierung-slide .hm-backup-trenner background-color="#FAFCFC"}
+
+{{< include Modellierung/B1_Alle_Kreistypen.qmd >}}
+
+{{< include Modellierung/B2_Modelldiagnostik.qmd >}}
+
+{{< include Modellierung/B3_Kovariaten.qmd >}}
