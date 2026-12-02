@@ -45,7 +45,7 @@ Jede Zeile der Daten ist ein Kreis $k$ in einer Altersgruppe $a$ (eine Welle). D
 
 $$
 Y_{ka}\mid\gamma_k\sim\mathrm{NB2}(\mu_{ka},\theta_a),\qquad
-\log\mu_{ka}=\log(\text{Bev}_{ka})+\beta_{0a}+\boldsymbol\beta_{1a}^{\top}\mathbf{Kreistyp}_k+\boldsymbol\beta_{2a}^{\top}\mathbf{Bundesland}_k+\boldsymbol\beta_{3a}^{\top}\mathbf{Struktur}_k+\gamma_k
+\log\mu_{ka}=\log(\text{Bev}_{ka})+\beta_{0a}+\boldsymbol\beta_{1a}^{\top}\mathbf{Kreistyp}_k+\boldsymbol\beta_{2a}^{\top}\mathbf{Bundesland}_k+\boldsymbol\beta_{3a}^{\top}\mathbf{Strukturmerkmale}_k+\gamma_k
 $$
 
 ``` r

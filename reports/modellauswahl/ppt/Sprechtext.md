@@ -1,51 +1,77 @@
-# Sprechtext zu `A1_Zwischenpraesentation.qmd`
+# Sprechtext · Modellteil A1
 
-Richtwert: rund 130 Wörter je Minute. Einführung (Titel und Folien 1–6) etwa 4 Minuten, Modellteil (Folien „Modell A1“ bis „Fazit“) höchstens 5 Minuten. Alle Verhältnisse sind **Land ÷ Großstadt** (> 1 = Land höher).
+Zu `A1_Modellfolien.html` (10 Folien). Der Text hat 618 Wörter, das sind bei 130 Wörtern pro Minute knapp 5 Minuten; mit Klicken und Pausen rechnen wir 5:30 bis 6 Minuten (die Zeiten je Folie unten). Fragen nach dem Vortrag: `Rueckfragen.md`.
 
-## Titel (0:20)
+Bedienung: ← → blättern, **F** Vollbild.
 
-Unsere Frage: Wie hängen regionale Strukturmerkmale mit der gemeldeten COVID-19-Inzidenz zusammen, und ist dieser Zusammenhang in allen Altersgruppen gleich? Rechts sehen Sie die vier Kreistypen des BBSR, von der Großstadt bis zum dünn besiedelten ländlichen Kreis. Unsere Kurzantwort steht im Titel: Es hängt vom Alter ab.
+## 1 · Vom Beschreiben zum Modell
 
-## 1 · Acht Wellen (0:30)
+*≈ 30 s*
 
-Die Pandemie war nicht immer gleich stark. Wir teilen 2020 bis 2023 in acht Wellen; sie enthalten 98 Prozent aller Fälle. Die Omikron-Welle W5 ist um ein Vielfaches größer als alle anderen. Deshalb vergleichen wir getrennt nach Wellen.
+Die Einführung hat drei Fragen offengelassen: Gilt der Stadt–Land-Unterschied auch im selben Bundesland und bei ähnlicher Struktur? Ist er in jeder Altersgruppe gleich? Und ändert er sich über die Wellen?
 
-## 2 · Alter (0:30)
+Dafür schätzen wir ein Modell je Welle mit 2.800 Beobachtungen, das sind 400 Kreise mal 7 Altersgruppen. Ich baue es in sechs Schritten auf. Jeder Schritt löst ein Problem des vorigen.
 
-Die Altersgruppen melden sehr unterschiedlich viele Fälle: Schulkinder und junge Erwachsene rund 285 je 100.000 und Woche, die 70- bis 79-Jährigen nur 110. Ein Kreis mit vielen jungen Menschen hat also automatisch mehr Fälle.
+## 2 · Schritt ①: Offset
 
-## 3 · Kreistyp insgesamt (0:30)
+*≈ 35 s*
 
-Über alle Altersgruppen melden ländliche Kreise etwas mehr: dünn besiedelte Kreise 227, Großstädte 212, also das 1,07-Fache. Ist dieser Vergleich fair?
+München hat in Welle 5 bei den 0- bis 5-Jährigen zwölfmal so viele Fälle wie Eichsfeld, aber Eichsfeld hat die höhere Inzidenz, plus 36 Prozent. Wir wollen Inzidenzen vergleichen, keine Fallzahlen.
 
-## 4 · Städte sind jünger (0:30)
+Deshalb steht die Bevölkerung als Offset im Modell, mit festem Koeffizienten 1. Alle anderen Terme erklären dann Unterschiede in der Inzidenz. Durch den Log-Link wirken sie multiplikativ: e hoch Beta ist das Inzidenzverhältnis, kurz IRR.
 
-Nein, denn Städte sind jünger: In Großstädten sind 31 Prozent zwischen 18 und 39, in dünn besiedelten Kreisen 23 Prozent. Bei den über 60-Jährigen ist es umgekehrt. Das Alter hängt mit dem Kreistyp und mit der Inzidenz zusammen; es ist ein Confounder.
+## 3 · Schritt ②: NB2 statt Poisson
 
-## 5 · Gleichaltrige (0:45)
+*≈ 35 s*
 
-Vergleichen wir deshalb nur Gleichaltrige. In jeder Altersgruppe liegt das Land höher, altersstandardisiert beim 1,13-Fachen statt 1,07. Und der Abstand ist nicht überall gleich: bei 18- bis 39-Jährigen 1,16, bei 70- bis 79-Jährigen nur 1,05. Hängt der Stadt–Land-Unterschied vom Alter ab, nennt man das eine Interaktion. Genau die ist unsere Kernfrage.
+Fälle sind Zähldaten, also zuerst Poisson. Aber die Fälle streuen viel stärker: Die Pearson-Dispersion liegt im Median bei 28 statt bei 1. Der Grund sind Ausbrüche, Testintensität und lokale Regeln, die jeden Kreis zusätzlich verschieben, auch große Kreise.
 
-## 6 · Übergabe an das Modell (0:30)
+Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Dispersion sinkt auf 1,1. Mit Poisson wären die Standardfehler etwa fünfmal zu klein.
 
-Drei Fragen bleiben offen: Gibt es den Unterschied auch im selben Bundesland und bei ähnlicher Struktur? Ist er in allen Altersgruppen gleich? Und ändert er sich über die Wellen? Die ersten beiden beantwortet unser Modell A1, die dritte der Vergleich der acht Wellenmodelle.
+## 4 · Schritt ③: Kreistyp × Altersgruppe
 
-## Modell A1 – Variablen (1:00)
+*≈ 40 s*
 
-Je Welle modelliert A1 2.800 Beobachtungen. $Y_{ka}$ bezeichnet die gemeldeten Fälle je Kreis und Altersgruppe. Mit der Bevölkerung als Offset modellieren wir die Inzidenz. Im Zentrum stehen die altersgruppenspezifischen Kreistyp-Effekte $\boldsymbol{\beta}_ {1a}$. Wir vergleichen Kreise im selben Bundesland und mit ähnlichen Strukturmerkmalen. Dazu kommen der gemeinsame zufällige Achsenabschnitt $\gamma_k$ je Kreis und die Dispersion $\theta_a$ je Altersgruppe. Die Nummern rechts zeigen die sechs Schritte auf der nächsten Folie.
+Jede Altersgruppe bekommt ein eigenes Grundniveau, Beta null a, denn die Altersgruppen unterscheiden sich stark. Wichtiger: Jede Altersgruppe bekommt auch ihre eigenen Kreistyp-Koeffizienten, Beta eins a. Das sind drei Typen mal sieben Gruppen, also 21 Koeffizienten.
 
-## Sechs Schritte (1:15)
+Das Diagramm zeigt die rohen Verhältnisse in Welle 5, dünn besiedelt geteilt durch Großstadt. Sie liegen überall über eins, aber nicht gleich hoch. Ob ein gemeinsamer Faktor genügt, prüft unser Haupttest.
 
-Der Offset setzt die Fallzahlen ins Verhältnis zur Bevölkerung. Die negative Binomialverteilung erlaubt zusätzliche Streuung. Jede Altersgruppe bekommt in A1 eigene Kreistyp-Effekte. Der Haupttest vergleicht A1 mit einem Modell, in dem alle Altersgruppen dieselben drei Kreistyp-Koeffizienten teilen. Der Likelihood-Ratio-Test hat 18 Freiheitsgrade je Welle, und wir korrigieren über die acht Wellen nach Holm. Altersgruppenspezifische Koeffizienten berücksichtigen Bundesland und weitere Strukturmerkmale. Der zufällige Achsenabschnitt $\gamma_k$ wirkt gleich auf alle sieben Altersgruppen eines Kreises. Die Dispersion $\theta_a$ erfasst die zusätzliche Streuung je Altersgruppe.
+## 5 · Schritt ④: Adjustierung
 
-## Adjustierung (0:45)
+*≈ 35 s*
 
-Was die Adjustierung ausmacht, zeigt W5. Hohl: der einfache Vergleich, gefüllt: A1. Bei den Kleinkindern kehrt sich die Richtung um: von 1,17 auf 0,90, im selben Bundesland und bei ähnlicher Struktur haben dünn besiedelte Kreise also weniger Fälle. Bei 80+ bleibt es fast gleich. Der Altersunterschied wird erst nach der Adjustierung klar.
+Stadt–Land hängt mit Ost–West zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Deshalb vergleichen wir im selben Bundesland und bei ähnlichem SGB-II-Anteil, Anteil 65+ und Tourismus, jeweils je Altersgruppe.
 
-## Ergebnis (1:00)
+Hohle Punkte sind roh, gefüllte sind das Modell. Bei den 0- bis 5-Jährigen kehrt sich die Richtung um, von 1,17 auf 0,90. Bei den über 80-Jährigen bleibt es bei etwa 1,15.
 
-Links der einfache Vergleich, rechts A1, je Welle und Altersgruppe. Blau heißt Land höher, orange Großstadt höher; fett sind Effekte, deren Intervall die 1 ausschließt. Oben stehen die Holm-korrigierten p-Werte des Haupttests. In W3 bis W6 hängt der Stadt–Land-Unterschied deutlich vom Alter ab. In W2 und W8 liegt p ebenfalls unter 0,05, das ist aber in weiteren Prüfungen nicht stabil. In W1 und W7 sehen wir keinen Unterschied. Auffällig sind die Kleinkinder, die ab W5 auf dem Land niedriger liegen, und die Älteren in W2 und W3, die auf dem Land höher liegen.
+## 6 · Schritt ⑤: Kreis-Intercept
 
-## Fazit (0:30)
+*≈ 30 s*
 
-Zusammengefasst: Stadt oder Land, die Antwort hängt vom Alter ab, auch im selben Bundesland und bei ähnlicher Struktur. Offen sind vor allem der Kovariatensatz, den wir über einen DAG festlegen wollen, und die räumliche Abhängigkeit zwischen Nachbarkreisen. Es sind beschreibende Zusammenhänge auf Kreisebene, keine Kausalaussagen.
+Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma k ab, ein Wert je Kreis für alle Altersgruppen. Erst dadurch lässt sich der Unterschied zwischen den Altersgruppen korrekt testen.
+
+## 7 · Schritt ⑥: θ je Altersgruppe
+
+*≈ 30 s*
+
+Zuletzt streuen Kinder und Ältere stärker als Erwachsene. Bei 1.000 erwarteten Fällen sind es bei den 0- bis 5-Jährigen etwa 17 Prozent, bei 40 bis 59 nur 3. Mit einem gemeinsamen Theta wäre die Dispersion bei den Jüngsten bis 3,4, die Intervalle wären zu schmal, genau dort, wo unsere Aussage liegt. Mit eigenem Theta je Altersgruppe liegt sie bei etwa 1.
+
+## 8 · Modell A1 im Überblick
+
+*≈ 20 s*
+
+Hier das vollständige Modell. Jeder Term gehört zu einer Frage aus der Einführung. Der rote Term, Beta eins a, ist der Kern: der Stadt–Land-Unterschied je Altersgruppe. Alle anderen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
+
+## 9 · Ergebnis
+
+*≈ 50 s*
+
+Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieben Altersgruppen gleich? Likelihood-Quotienten-Test mit 18 Freiheitsgraden, Holm-korrigiert über acht Wellen. Deutlich ist der Unterschied in W3 bis W6, ein Hinweis in W2 und W8, nicht in W1 und W7.
+
+Darunter das IRR für dünn besiedelte Kreise. Blau heißt Land höher. Bei den über 80-Jährigen liegt es in W2 und W3 etwa 30 Prozent höher, bei den Jüngsten ab W5 niedriger. Insgesamt sind die Effekte moderat, und es gibt keinen durchgängigen Gradienten von Großstadt zu Land.
+
+## 10 · Offene Punkte
+
+*≈ 40 s, danach Diskussion*
+
+A1 ist ein Vorschlag. Vier Punkte würden wir gern mit Ihnen besprechen: Erstens, welche Strukturmerkmale ins Modell gehören, denn die Höhe der Effekte hängt davon ab. Zweitens, ob wir die räumliche Restautokorrelation nur berichten oder modellieren. Drittens, ob ein gemeinsamer Kreis-Intercept für alle Altersgruppen genügt. Viertens, ob acht getrennte Modelle reichen oder ein gemeinsames Modell über die Wellen sinnvoller ist.

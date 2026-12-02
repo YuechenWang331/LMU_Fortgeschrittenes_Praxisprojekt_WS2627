@@ -1,45 +1,65 @@
-# Mögliche Rückfragen zu `A1_Zwischenpraesentation.qmd`
+# Rückfragen · Modellteil A1
 
-Kurze Antworten; Details im [Gesamtbericht](../Modellauswahl_Gesamtbericht.md).
+Kurzantworten mit Zahlen. Quelle sind, wenn nicht anders angegeben, `reports/modellauswahl/Modellauswahl_Gesamtbericht.md` und `results/modellauswahl/tables/`.
 
-**Warum negativ-binomial und nicht Poisson?**
-Mit Poisson ist die Pearson-Dispersion in allen 56 getrennten Modellen über 2 (Median 28), mit NB2 im Median 1,10. Die Standardfehler wären mit Poisson im Median rund 5-mal zu klein (Backup B2; Gesamtbericht 9, Schritt 2).
+## Zu den Schritten
 
-**Was heißt eine IRR von 0,90?**
-Im selben Bundesland und bei gleichen Strukturmerkmalen ist die Inzidenz in dünn besiedelten Kreisen 10 % niedriger als in Großstädten, in dieser Altersgruppe und Welle.
+**Warum Offset und nicht die Inzidenz als Zielgröße?**
+Die Zielgröße bleibt eine Zählung, damit die Verteilung (NB2) stimmt. Der Offset log(Bevölkerung) mit Koeffizient 1 rechnet sie in eine Rate um. Ein Koeffizient ungleich 1 hieße, die Inzidenz hinge von der Kreisgröße ab.
 
-**Was genau prüft der Haupttest?**
-Unter $H_0$ gilt $\boldsymbol{\beta}_ {1a}=\boldsymbol{\beta}_ 1$ für alle sieben Altersgruppen. Der LR-Test vergleicht A1 mit 21 Kreistyp-Koeffizienten mit dem Modell mit drei gemeinsamen Kreistyp-Koeffizienten. Das ergibt 18 Freiheitsgrade je Welle. Die acht p-Werte werden nach Holm korrigiert. Der ergänzende Wald-Test führt zu denselben Entscheidungen.
+**Warum NB2 und nicht Poisson?**
+Poisson hat in allen 56 Einzelmodellen eine Pearson-Dispersion über 2 (Median 28,04), NB2 im Median 1,10. Die Kreistyp-Standardfehler sind mit NB2 im Median 4,9-mal größer als mit Poisson (`poisson_nb2_m1_*.csv`); mit Poisson wäre die Unsicherheit viel zu klein.
 
-**Warum ein zufälliger Effekt je Kreis?**
-Alle sieben Altersgruppen eines Kreises teilen sich denselben zufälligen Achsenabschnitt $\gamma_k\sim\mathcal N(0,\sigma_\gamma^2)$. Er erfasst kreisweite Abweichungen, etwa bei der Testintensität, und erlaubt beim Vergleich der Altersgruppen eine gemeinsame Kovarianzschätzung.
+**Wie groß ist der Stadt–Land-Effekt?**
+Meist IRR 0,6–1,3, also moderat. 56 von 168 Koeffizienten sind unkorrigiert signifikant. Die Richtung ist Land ÷ Großstadt, in der Einführung ist es der Kehrwert.
 
-**Warum nicht ein flexiblerer Kreis-Effekt (eigene Stärke je Altersgruppe)?**
-Gerechnet: Er passt nach AIC besser, aber die Kreistyp-Effekte sind praktisch gleich (Korrelation 0,999) und die Tests auch. Wir bleiben beim einfacheren Modell aus dem Kurs.
+**Warum je Altersgruppe eigene Koeffizienten für Bundesland und Strukturmerkmale?**
+Das Altersprofil wechselt von Welle zu Welle stark; ein gemeinsamer Koeffizient wäre eine starke Annahme. Folge sind 154 feste Koeffizienten je Welle bei 2.800 Beobachtungen.
 
-**Warum eine eigene Dispersion je Altersgruppe?**
-Mit einem gemeinsamen θ lag die Pearson-Dispersion bei 0–5 bis 3,41 und bei 80+ bis 2,59: Die Intervalle wären genau bei der Kernaussage zu schmal. Mit θ je Altersgruppe ist sie dort etwa 1 (W5, 0–5: 1,00).
+**Warum ein zufälliger Intercept?**
+Ohne ihn wären die sieben Zeilen eines Kreises unabhängig angenommen. Der Haupttest vergleicht Koeffizienten aus denselben Kreisen; ohne den gemeinsamen Kreis-Effekt wäre der Test nicht korrekt. Ein einfacher Intercept `(1 | ags)` ist Kursstoff (Lineare Modelle, GLMM).
 
-**Warum ist die Dispersion bei 40–59 so niedrig (0,25–0,61)?**
-Die Residuen sind bedingt auf den Kreis-Effekt. 40–59 hat die meisten Fälle und ein sehr großes θ; der Kreis-Effekt wird vor allem aus dieser Gruppe geschätzt und passt sich an sie an. Für bedingte Residuen ist 1 deshalb nicht der Sollwert.
+**Ist θ je Altersgruppe nötig?**
+LR-Test (6 Freiheitsgrade): 621–1.614 je Welle. In W4–W6 ist θ bei 40–59 Jahren bei 10⁴ festgehalten, dort ist die χ²-Näherung nur grob. Die Kreistyp-Koeffizienten ändern sich dadurch um höchstens 0,001.
 
-**Warum sind W2 und W8 nur „nicht stabil“?**
-W8 ist mit Bonferroni nicht signifikant (0,066) und hängt laut externer Prüfung vom genauen Wellenende ab. Beide sind in weiterführenden Prüfungen (flexiblerer Kreis-Effekt, räumlicher Effekt, Simulation des Tests) nicht überall signifikant. W3–W6 sind es überall.
+## Zum Test
 
-**Und die räumliche Abhängigkeit?**
-Die Kreis-Residuen sind räumlich korreliert (Moran's I 0,05–0,21, signifikant in W2–W8). Mit einem räumlichen Effekt (MRF, Vorgängermodell) bleiben die Kreistyp-Effekte fast gleich (r = 0,970). Wir berichten das als Einschränkung und Sensitivität.
+**Was testet der Haupttest genau?**
+Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ = β₁ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen.
 
-**Warum Wellen und nicht Wochen?**
-Wochenweise sind die Daten dünn (in W1 41 % der Zellen ohne Fall), und der Effekt wechselt zwischen den Wellen das Vorzeichen. Je Welle ein Modell ist einfacher zu deuten; die Veränderung über die Wellen beschreiben wir durch den Vergleich der acht Modelle.
+**Warum Holm?**
+Acht Wellen, acht Tests. Holm hält die Fehlerrate für die Familie ein und ist nie schlechter als Bonferroni. W8: Holm 0,025, Bonferroni 0,066.
 
-**Warum Bundesland als fester Effekt?**
-Im Osten sind 48 % der Kreise dünn besiedelt, im Westen 20 %, und die Inzidenz unterscheidet sich stark zwischen den Ländern. Mit Bundesland je Altersgruppe vergleichen wir Kreistypen nur innerhalb eines Landes.
+**Die Sterne in der Tabelle?**
+Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist für mehrfaches Testen korrigiert.
 
-**Welche Kovariaten und warum diese?**
-Vorläufig SGB-II, Anteil 65+ und Tourismus. Mehr Merkmale verkleinern die Kreistyp-Effekte (Backup B4). Wir wollen die Confounder über einen DAG festlegen, nicht über Kreuzvalidierung, und Mediatoren wie Pendler oder Kitas nicht adjustieren.
+## Zu den offenen Punkten
 
-**Warum andere Zahlen als in früheren Einführungsfolien (383 Kreise, Stadt ÷ Land)?**
-Hier nutzen Einführung und Modell dieselben 400 Kreise und durchgehend Land ÷ Großstadt. Die Richtung ist umgedreht, die Aussage bleibt gleich.
+**Kovariaten (Frage 1).** Ohne SGB-II, 65+, Tourismus korrelieren die Kreistyp-Effekte nur mit r = 0,49 mit dem jetzigen Modell; signifikant 60 statt 54 von 168 (Archiv `cv_kt_sensitivity.csv`). Ein DAG-Entwurf liegt in `reports/modellauswahl/Kovariaten_DAG.md`; er legt „nur Bundesland“ als Hauptspezifikation nahe. Entscheidung in der Gruppe offen.
 
-**Ist das kausal?**
-Nein. Es sind Zusammenhänge auf Kreisebene (ökologische Analyse) für die gemeldete Inzidenz, die auch vom Testen abhängt.
+**Raum (Frage 2).** Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8. A1 hat keinen Raumeffekt. Die Variante mit räumlichem Effekt (MRF) gibt ähnliche Kreistyp-Effekte (r = 0,97). Standardfehler können etwas zu klein sein.
+
+**Ein Intercept für alle Altersgruppen (Frage 3).** Benachbarte Altersgruppen hängen vermutlich stärker zusammen, der Test kann etwas zu liberal sein. Deshalb W2 und W8 vorsichtig berichten.
+
+**Wellen (Frage 4).** Acht getrennte Modelle; Unterschiede zwischen Wellen werden beschrieben, nicht getestet. Ein gemeinsames Modell über die Wellen („Option D“) ist nicht Teil von A1.
+
+## Zu den Daten
+
+- Offset-Bevölkerung: RKI-Nenner; mit GENESIS ändern sich die log-IRR im Mittel um 0,002 (max. 0,016).
+- 33.042 Fälle ohne Altersangabe (0,085 %) sind proportional verteilt; log-IRR ändern sich um höchstens 0,009.
+- Wellengrenzen nach RKI (Epidemiologisches Bulletin 38/2022), 132 von 209 Wochen, 98 % der Fälle.
+- Gemeldete Inzidenz ist nicht die Infektionshäufigkeit; Testverhalten ist nicht gemessen. Ökologische Daten: nur Zusammenhänge zwischen Kreisen, keine Ursachen.
+
+## Zahlen auf den Folien
+
+| Folie | Zahl | Quelle |
+|---|---|---|
+| 2 | München 18.046 / 92.822, Eichsfeld 1.481 / 5.591 (W5, 0–5) | aus der bisherigen Modellfolie übernommen, nicht neu geprüft |
+| 3 | Dispersion 28,04 → 1,10; Standardfehler 4,9× | `poisson_nb2_m1_dispersion_summary.csv`, `poisson_nb2_m1_kreistyp_se.csv` |
+| 4 | Roh T4 ÷ T1: 1,08–1,20 | `urban_kreistyp_wave_age.csv` (kumulative Inzidenz W5) |
+| 5 | A1: 0,90 bis 1,15 | `main_kt_coef.csv` |
+| 6 | σ je Welle 0,08–0,42 | `main_dispersion.csv` (`sd_kreis`) |
+| 7 | Relative Streuung bei μ = 1.000: √(1/μ + 1/θₐ); θₐ aus W5 | `main_dispersion.csv` |
+| 9 | Heatmap, Holm-p | `main_kt_coef.csv`, `main_tests.csv` |
+
+Nach Änderungen an den Tabellen: `python3 reports/modellauswahl/ppt/build_folien.py` erzeugt die Folien neu. Die Zahlen des Beispiels auf Folie 2 sind fest im Skript eingetragen, alle anderen kommen aus den Tabellen.
