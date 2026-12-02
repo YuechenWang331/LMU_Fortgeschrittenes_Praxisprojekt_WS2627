@@ -46,7 +46,7 @@ Die Sätze sind **inhaltlich** begründet und nicht nach Kreuzvalidierung oder A
 | K4 | 6 Hauptkomponenten (= S2 in m1) | zusätzlich Zentralität/Pendler, Pflege, Gewerbe/Tourismus, Asyl: enthält mögliche Mediatoren |
 | K5 | alle 26 Strukturmerkmale (= S3 in m1) | obere Grenze der Adjustierung |
 
-- **PCA** identisch zu [`19_covariates_pca_cv.R`](../../../Scripts/modellauswahl/19_covariates_pca_cv.R) (26 Merkmale, Mittelwerte 2020–2023, fehlende Werte durch den Median des Landes, Kaiser-Kriterium; die Ladungen stimmen mit [`pca_loadings.csv`](../../../results/modellauswahl/tables/pca_loadings.csv) überein). PC1 (27 %): soziale Lage/Benachteiligung; PC2 (19 %): Altersstruktur (alt vs. jung). Die Komponenten werden für das Modell z-standardisiert.
+- **PCA** identisch zu [`19_covariates_pca_cv.R`](../../../Scripts/modellauswahl/archiv/19_covariates_pca_cv.R) (26 Merkmale, Mittelwerte 2020–2023, fehlende Werte durch den Median des Landes, Kaiser-Kriterium; die Ladungen stimmen mit [`pca_loadings.csv`](../../../results/modellauswahl/archiv/tables/pca_loadings.csv) überein). PC1 (27 %): soziale Lage/Benachteiligung; PC2 (19 %): Altersstruktur (alt vs. jung). Die Komponenten werden für das Modell z-standardisiert.
 - **Tourismus 2020 (K1t):** Für 25 Kreise fehlt 2020; ihr Mittel stammt bisher nur aus 2021–2023 und ist zu hoch, weil 2020 das Tiefjahr war. Ergänzt wird der 2021-Wert des Kreises mal dem Median-Verhältnis 2020/2021 der übrigen 375 Kreise (0,966).
 - **K5:** Pendlersaldo ist genau Einpendler − Auspendler (je 1.000) und damit linear abhängig; `glmmTMB` entfernt die Spalte. K5 enthält deshalb faktisch **25** Merkmale. In m1 (S3) gilt dasselbe.
 
@@ -63,7 +63,7 @@ Familie NB2, dispformula ~ 0 + grp (θ je Altersgruppe), ML (Laplace), Randregel
 
 - **Kreistyp-Koeffizienten:** Korrelation der 168 log-IRR, mittlere und größte absolute Änderung, gleiche Richtung, Zahl der Koeffizienten mit 95-%-KI ohne 1 (unkorrigiert, nur zur Einordnung) und Verhältnis der Standardfehler.
 - **Haupttest Kreistyp × Alter** wie in 22: Wald-Test „Kreistyp-Effekt in allen Altersgruppen gleich“ (18 Kontraste je Welle), Holm-Korrektur über die 8 Wellen je Satz.
-- **Vergleich mit m1:** dieselben Kennzahlen für S0, S2, S3 aus [`cv_kt_sensitivity.csv`](../../../results/modellauswahl/tables/cv_kt_sensitivity.csv).
+- **Vergleich mit m1:** dieselben Kennzahlen für S0, S2, S3 aus [`cv_kt_sensitivity.csv`](../../../results/modellauswahl/archiv/tables/cv_kt_sensitivity.csv).
 - **Kreis-Faktor:** Standardabweichung des Kreis-Faktors je Altersgruppe; zeigt, wie viel der Unterschiede zwischen Kreisen die Kovariaten statt des Zufallseffekts erklären.
 - **AIC:** nur deskriptiv. Für die Wahl der Confounder ist es nicht das Kriterium (Gesamtbericht 12.3).
 

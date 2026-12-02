@@ -466,9 +466,9 @@ Die Wochendaten liegen vor, und ein Wochenmodell (z. B. Poisson mit gemeinsamem 
 
 ### 5.3 Was dabei verloren geht und wie wir es geprüft haben
 
-[`20_wave_arrival.R`](../../../Scripts/modellauswahl/20_wave_arrival.R), Teil 8.
+[`20_wave_arrival.R`](../../../Scripts/modellauswahl/archiv/20_wave_arrival.R), Teil 8.
 
-![Kaplan-Meier: Ankunft der Wellen nach Kreistyp](../../../results/modellauswahl/figures/fig24_ankunft_kaplan_meier.png)
+![Kaplan-Meier: Ankunft der Wellen nach Kreistyp](../../../results/modellauswahl/archiv/figures/fig24_ankunft_kaplan_meier.png)
 
 **Was die Abbildung zeigt:** je Welle den Anteil der Kreise (y), deren Wocheninzidenz (alle Altersgruppen) die Schwelle „50 % des bundesweiten Wellengipfels“ bis zur Woche x **noch nicht** erreicht hat, getrennt nach Kreistyp. Darüber die Hazard Ratio „dünn besiedelt vs. Großstadt“ aus einem Cox-Modell (strata Bundesland, gleiche Kovariaten, Bindungen nach Efron; HR < 1 = später erreicht). Die Kurven liegen meist eng beieinander. Deutlichstes Beispiel ist W2 (Median Großstadt Woche 5, dünn besiedelt Woche 7). Die waagrechten Enden in W1 sind Kreise, die die Schwelle nie erreichen (niedriges Niveau – dort vermischen sich Niveau und Timing). W8 ist nicht auswertbar (bundesweit schon in Woche 1 bei 74 % des Gipfels).
 
@@ -486,7 +486,7 @@ Die Wochendaten liegen vor, und ein Wochenmodell (z. B. Poisson mit gemeinsamem 
 - Median-Ankunft je Kreistyp höchstens **2 Wochen** verschieden; signifikant nur W3 (HR 1,85, ländlich *früher*, aber viele Kreise schon in Woche 1 über der Schwelle).
 - Die Ergebnisse hängen **stark von der Schwelle ab**: log-HR bei 50 % und 25 % korrelieren nur mit r = 0,49. Bei 25 % werden ländliche Kreise in W1 und W5 signifikant später erreicht – die Wellen „kommen“ dort später an, der Gipfel aber nicht unbedingt.
 - **Proportionale Hazards** in W2, W5, W6 verletzt (Schoenfeld) → HR dort nur als Mittel über die Zeit lesbar.
-- Je Altersgruppe ([fig25](../../../results/modellauswahl/figures/fig25_ankunft_cox_alter.png); Altersgruppen gestapelt, strata Bundesland × Altersgruppe, robuste SE): Jüngere (0–5, 6–17, 18–39) werden in ländlichen Kreisen in W1, W2, W6 später erreicht (HR 0,45–0,58), Ältere in W5 früher (60+: HR 1,95–2,23).
+- Je Altersgruppe ([fig25](../../../results/modellauswahl/archiv/figures/fig25_ankunft_cox_alter.png); Altersgruppen gestapelt, strata Bundesland × Altersgruppe, robuste SE): Jüngere (0–5, 6–17, 18–39) werden in ländlichen Kreisen in W1, W2, W6 später erreicht (HR 0,45–0,58), Ältere in W5 früher (60+: HR 1,95–2,23).
 
 **Folgerung:** kein durchgängiges Muster „ländliche Kreise später“; die Raumunterschiede liegen vor allem im **Niveau** → die kumulative Inzidenz je Welle ist eine angemessene Zielgröße. Die Ankunftszeit-Analyse gehört wegen Schwellenabhängigkeit und PH-Verletzung **in den Anhang**.
 
@@ -605,21 +605,21 @@ Das ist die **ehrlich offene** Frage – die Daten liefern keinen klaren Sieger:
 | Vergleich | Ergebnis | Quelle |
 |---|---|---|
 | getrennte NB-Modelle: m2 (log-Dichte) vs. m1 (Kreistyp), AIC-Summe über 56 Zellen | Dichte etwas besser (272.523 vs. 272.624) | Teil 1, [`model_nb_fit.csv`](../../../results/modellauswahl/tables/model_nb_fit.csv) |
-| GAM mit Einzelalter: lineare Dichte vs. Kreistyp (cAIC) | Dichte besser in W1, W3, W6, W7, W8 (ΔAIC 26–82); Kreistyp besser in W2, W4, W5 (46–106) | Teil 6, [`gam_surface_tests.csv`](../../../results/modellauswahl/tables/gam_surface_tests.csv) |
+| GAM mit Einzelalter: lineare Dichte vs. Kreistyp (cAIC) | Dichte besser in W1, W3, W6, W7, W8 (ΔAIC 26–82); Kreistyp besser in W2, W4, W5 (46–106) | Teil 6, [`gam_surface_tests.csv`](../../../results/modellauswahl/archiv/tables/gam_surface_tests.csv) |
 | frühere Fassung (vor 24.11., nicht altersspezifisch adjustiert) | Kreistyp besser in W1–W6 – **gilt nicht mehr** | Teil 6 |
 | flexible Fläche Alter × Dichte (`s(Dichte) + ti(Alter, Dichte)`) | in allen Wellen am besten: gegenüber linearer Dichte um 18 (W1) bis 593 (W5), gegenüber Kreistyp um 48 bis 487 | Teil 6 |
 | Woher der Vorteil der Fläche kommt | Dichte-Haupteffekt fast linear (edf 1,0–2,7); die Wechselwirkung mit dem Alter ist flexibel (edf 27–72 von 98). Bei festem Alter weicht die Fläche kaum von einer Geraden ab (Median 0,008–0,018 log-IRR) | Teil 6 |
-| Kontrast dicht/dünn: Fläche vs. linear | nur 0,008–0,021 log-IRR Unterschied (max. 0,06 in W1) | [`gam_surface_contrast.csv`](../../../results/modellauswahl/tables/gam_surface_contrast.csv) |
+| Kontrast dicht/dünn: Fläche vs. linear | nur 0,008–0,021 log-IRR Unterschied (max. 0,06 in W1) | [`gam_surface_contrast.csv`](../../../results/modellauswahl/archiv/tables/gam_surface_contrast.csv) |
 | Richtung der Effekte | gleich: wo dünn besiedelte Kreise höher liegen, sinkt die Inzidenz mit der Dichte und umgekehrt | Teil 1, fig12 |
 
-![Dicht vs. dünn besiedelt je Altersjahr](../../../results/modellauswahl/figures/fig21_gam_dichte_kontrast.png)
+![Dicht vs. dünn besiedelt je Altersjahr](../../../results/modellauswahl/archiv/figures/fig21_gam_dichte_kontrast.png)
 
-**Was die Abbildung zeigt** ([`18_gam_age_density.R`](../../../Scripts/modellauswahl/18_gam_age_density.R)): je Welle das Inzidenzverhältnis eines **dichten** Kreises (90. Perzentil, 1.518 Einw./km²) gegenüber einem **dünn besiedelten** (10. Perzentil, 85 Einw./km²) über das Alter 0–79 – einmal aus der flexiblen Fläche (orange), einmal aus dem linearen Dichtemodell (blau), mit 95 %-KI. Beide Kurven liegen praktisch aufeinander → **die Form der Dichte-Beziehung ist für die Kernaussage egal**. Inhaltlich:
+**Was die Abbildung zeigt** ([`18_gam_age_density.R`](../../../Scripts/modellauswahl/archiv/18_gam_age_density.R)): je Welle das Inzidenzverhältnis eines **dichten** Kreises (90. Perzentil, 1.518 Einw./km²) gegenüber einem **dünn besiedelten** (10. Perzentil, 85 Einw./km²) über das Alter 0–79 – einmal aus der flexiblen Fläche (orange), einmal aus dem linearen Dichtemodell (blau), mit 95 %-KI. Beide Kurven liegen praktisch aufeinander → **die Form der Dichte-Beziehung ist für die Kernaussage egal**. Inhaltlich:
 - **Jüngste Kinder** in dichten Kreisen höher, vor allem in W6–W8 (Alter 0: 1,39–1,66; Alter 5: 1,04–1,27) und in W1 (1,36) – das ist dasselbe Muster wie „0–5 in dünn besiedelten Kreisen niedriger“ im Hauptmodell.
 - **W2–W4:** Erwachsene und Ältere in dichten Kreisen niedriger (W3: 55 Jahre 0,83, 79 Jahre 0,72), Schulkinder leicht höher (W3: 10 Jahre 1,12).
 - **W5:** ab dem Jugendalter niedriger (0,83–0,90). **W8:** Ältere höher (70 Jahre 1,15).
 
-Die ganze Fläche zeigt [fig20](../../../results/modellauswahl/figures/fig20_gam_dichte_alter_flaeche.png) (Alter × Dichte, Referenz = Kreis mit Median-Dichte). Die Dichte-Effekte aus den getrennten Modellen ([fig12](../../../results/modellauswahl/figures/fig12_modell_dichte_irr.png), IRR je 1 SD log-Dichte): in W2–W5 bei Erwachsenen und Älteren 0,83–0,97 (z. B. W3, 80+: 0,83*), bei 0–5 in W6 1,12* und W8 1,08*. GAM-Version: [fig14](../../../results/modellauswahl/figures/fig14_gam_dichte_alter.png).
+Die ganze Fläche zeigt [fig20](../../../results/modellauswahl/archiv/figures/fig20_gam_dichte_alter_flaeche.png) (Alter × Dichte, Referenz = Kreis mit Median-Dichte). Die Dichte-Effekte aus den getrennten Modellen ([fig12](../../../results/modellauswahl/figures/fig12_modell_dichte_irr.png), IRR je 1 SD log-Dichte): in W2–W5 bei Erwachsenen und Älteren 0,83–0,97 (z. B. W3, 80+: 0,83*), bei 0–5 in W6 1,12* und W8 1,08*. GAM-Version: [fig14](../../../results/modellauswahl/figures/fig14_gam_dichte_alter.png).
 
 **Warum trotzdem Kreistyp als Hauptmaß:**
 1. **Interpretierbar und kommunizierbar:** „Dünn besiedelte Kreise haben bei 0–5-Jährigen in W8 eine um 21 % niedrigere Inzidenz als Großstädte“ versteht jeder; „je Standardabweichung log-Dichte“ nicht.
@@ -637,9 +637,9 @@ Die ganze Fläche zeigt [fig20](../../../results/modellauswahl/figures/fig20_gam
 
 ### 7.5 Datengetriebene Typologie (Clusteranalyse) – verworfen
 
-[`21_cluster_typology.R`](../../../Scripts/modellauswahl/21_cluster_typology.R), Teil 9. Idee: Vielleicht trennt eine aus allen Strukturmerkmalen gebildete Typologie die Kreise besser als der BBSR-Kreistyp.
+[`21_cluster_typology.R`](../../../Scripts/modellauswahl/archiv/21_cluster_typology.R), Teil 9. Idee: Vielleicht trennt eine aus allen Strukturmerkmalen gebildete Typologie die Kreise besser als der BBSR-Kreistyp.
 
-![Karte der k-Means-Cluster](../../../results/modellauswahl/figures/fig26_karte_cluster.png)
+![Karte der k-Means-Cluster](../../../results/modellauswahl/archiv/figures/fig26_karte_cluster.png)
 
 **Was die Karte zeigt:** vier k-Means-Cluster (50 Starts) aus 26 Strukturmerkmalen + log-Dichte (standardisiert, euklidische Distanz), nach mittlerer Dichte sortiert:
 
@@ -1238,13 +1238,13 @@ Für die Gruppe stellt sich die Frage, ob Rang 2 das Hauptmodell wird oder A1 bl
 
 ## 12. Kovariaten: Auswahl und Sensitivität
 
-[`19_covariates_pca_cv.R`](../../../Scripts/modellauswahl/19_covariates_pca_cv.R) (ca. 25 s), Teil 7. In A1 (und in m1) stehen **vorläufig** SGB-II je 1.000 Einwohner, Anteil 65+ und log(Übernachtungen je Einwohner). Das ist **keine begründete Auswahl**. 12.1–12.3 stammen aus m1; seit 30.11.2026 ist A1 selbst mit sieben Kovariatensätzen gerechnet (12.4). Die Auswahl des Hauptsatzes ist weiter offen.
+[`19_covariates_pca_cv.R`](../../../Scripts/modellauswahl/archiv/19_covariates_pca_cv.R) (ca. 25 s), Teil 7. In A1 (und in m1) stehen **vorläufig** SGB-II je 1.000 Einwohner, Anteil 65+ und log(Übernachtungen je Einwohner). Das ist **keine begründete Auswahl**. 12.1–12.3 stammen aus m1; seit 30.11.2026 ist A1 selbst mit sieben Kovariatensätzen gerechnet (12.4). Die Auswahl des Hauptsatzes ist weiter offen.
 
 ### 12.1 Hauptkomponenten
 
 Grundlage: 26 Strukturmerkmale (Mittelwerte 2020–2023, ohne die Raummaße), standardisiert; 12 fehlende Werte durch den Median des Landes ersetzt (bundesweit, wenn das ganze Land fehlt: öffentlich Beschäftigte in den Stadtstaaten, Schutzsuchende im Saarland).
 
-![Hauptkomponenten der 26 Strukturmerkmale](../../../results/modellauswahl/figures/fig22_pca_ladungen.png)
+![Hauptkomponenten der 26 Strukturmerkmale](../../../results/modellauswahl/archiv/figures/fig22_pca_ladungen.png)
 
 **Was die Abbildung zeigt:** die Ladungen der 6 Hauptkomponenten mit Eigenwert > 1 (fett: |Ladung| ≥ 0,3; in Klammern der Varianzanteil).
 
@@ -1259,7 +1259,7 @@ Grundlage: 26 Strukturmerkmale (Mittelwerte 2020–2023, ohne die Raummaße), st
 
 ### 12.2 Kreuzvalidierung der Kovariatensätze
 
-![Kreuzvalidierung der Kovariatensätze](../../../results/modellauswahl/figures/fig23_kv_kovariatensaetze.png)
+![Kreuzvalidierung der Kovariatensätze](../../../results/modellauswahl/archiv/figures/fig23_kv_kovariatensaetze.png)
 
 **Was die Abbildung zeigt:** 10-fache Kreuzvalidierung über Kreise (Folds je Bundesland zugeteilt, Hamburg und Berlin immer im Training), m1 in allen 56 Zellen; y = Differenz der mittleren NB-Test-Log-Likelihood je Kreis zur bisherigen Auswahl S1; Punkte = Altersgruppen, Raute = Mittel; > 0 = bessere Vorhersage.
 

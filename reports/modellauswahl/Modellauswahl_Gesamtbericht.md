@@ -32,7 +32,7 @@ Stand 02.12.2026. Kurzer Gesamtbericht des Teilprojekts Modellauswahl; er ersetz
 
 ## 3. Modellaufbau (Schritt für Schritt)
 
-Jede Zeile der Daten ist ein Kreis $k$ in einer Altersgruppe $a$ (eine Welle). Die Schritte 1–4 sind am Lehrbeispiel W5, 18–39 gerechnet.
+Jede Zeile der Daten ist ein Kreis $k$ in einer Altersgruppe $a$ (eine Welle). Die Zahlen zu den Schritten ①–③ (192, 1,18 → 1,15 → 1,08) stammen aus einem Lehrbeispiel (nur W5, nur 18–39, einfache Modelle ohne Zufallseffekt).
 
 | Schritt | Modellbaustein | Begründung (Zahlen) | Kurs |
 |----|----|----|----|
