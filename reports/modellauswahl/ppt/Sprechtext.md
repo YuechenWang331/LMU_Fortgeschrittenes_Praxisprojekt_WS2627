@@ -34,7 +34,7 @@ Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Disp
 
 *≈ 20 s*
 
-Jede Altersgruppe bekommt ihr eigenes Grundniveau, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
+Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
 
 ## 5 · Schritt ④: Kreistyp × Altersgruppe
 

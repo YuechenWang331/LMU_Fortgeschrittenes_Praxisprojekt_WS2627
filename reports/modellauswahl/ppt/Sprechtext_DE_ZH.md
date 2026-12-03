@@ -55,10 +55,10 @@ Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Disp
 ## Folie 4 · Schritt ③: Altersgruppe　*≈ 20 s*
 
 **DE**
-Jede Altersgruppe bekommt ihr eigenes Grundniveau, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
+Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
 
 **中文**
-每个年龄组都有自己的基础水平 β₀ₐ。各组差距很大：在第 5 波，6–17 岁组每 10 万人的病例数是 0–5 岁组的两倍多。所以我们的比较始终是在同一个年龄组内部进行的。
+每个年龄组都有自己的截距（Intercept）β₀ₐ。各组差距很大：在第 5 波，6–17 岁组每 10 万人的病例数是 0–5 岁组的两倍多。所以我们的比较始终是在同一个年龄组内部进行的。
 
 ---
 
