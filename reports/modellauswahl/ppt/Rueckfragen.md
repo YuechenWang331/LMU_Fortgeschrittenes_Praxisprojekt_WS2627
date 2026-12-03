@@ -15,6 +15,14 @@ Poisson hat in allen 56 Einzelmodellen eine Pearson-Dispersion über 2 (Median 2
 **Wie groß ist der Stadt–Land-Effekt?**
 Meist IRR 0,6–1,3, also moderat. 56 von 168 Koeffizienten sind unkorrigiert signifikant. Die Richtung ist Land ÷ Großstadt, in der Einführung ist es der Kehrwert.
 
+**Warum Kreistyp in vier Stufen und nicht die Bevölkerungsdichte als stetige Variable?** Der BBSR-Kreistyp ist eine etablierte Einteilung, die Ergebnisse sind direkt als Vergleich zur Großstadt lesbar, und die Einführung nutzt dieselbe Einteilung. Eine stetige Dichte müsste eine Form des Zusammenhangs annehmen (linear oder Spline) und wäre schwerer zu erklären. Mit 18 Freiheitsgraden im Haupttest ist der Kreistyp so schon flexibel genug.
+
+**Warum die Großstadt als Referenz?** Die IRR sind dann als „Land ÷ Großstadt“ zu lesen, passend zur Fragestellung Stadt gegen Land. Eine andere Referenz ändert nur, womit verglichen wird; der Haupttest (gleicher Kreistyp-Effekt in allen Altersgruppen) bleibt derselbe.
+
+**Wie liest man z. B. IRR 1,31 (80+, W3)?** In derselben Altersgruppe, im selben Bundesland und bei gleichen Strukturmerkmalen ist die gemeldete Inzidenz der über 80-Jährigen in dünn besiedelten Kreisen rund 31 % höher als in Großstädten. Das ist ein Zusammenhang zwischen Kreisen, keine Aussage über einzelne Personen.
+
+**Warum diese sieben Altersgruppen?** Wir nutzen die Altersgruppen der RKI-Meldedaten, zusammengefasst zu sieben Gruppen, damit jede Zelle (Kreis × Altersgruppe) genug Fälle hat.
+
 **Warum Bundesland und Strukturmerkmale, und warum je Altersgruppe eigene Koeffizienten?**
 Bundesland: Der Osten hat mehr dünn besiedelte Kreise (48 % gegen 20 %), Ost–West stecke sonst im Kreistyp-Effekt. Begründung ausführlich in `reports/modellauswahl/Kovariaten_Stellungnahme.md`.
 Das Altersprofil wechselt von Welle zu Welle stark; ein gemeinsamer Koeffizient wäre eine starke Annahme. Folge sind 154 feste Koeffizienten je Welle bei 2.800 Beobachtungen.
@@ -43,7 +51,11 @@ Bürgergeld-Empfänger (SGB II, bis 2022 Hartz IV bzw. ALG II) je 1.000 Einwohne
 **Ist θ je Altersgruppe nötig?**
 LR-Test (6 Freiheitsgrade): 621–1.614 je Welle. In W4–W6 ist θ bei 40–59 Jahren bei 10⁴ festgehalten, dort ist die χ²-Näherung nur grob. Die Kreistyp-Koeffizienten ändern sich dadurch um höchstens 0,001.
 
+**Wie haben Sie das Modell geprüft?** Für jede Welle mit glmmTMB (Skript `Scripts/Modellvergleich/diagnose_models.R`): Pearson-Dispersion je Altersgruppe (mit eigenem θ etwa 1), Moran's I der Residuen mit 999 Permutationen (0,05–0,21, siehe Frage 3) und QQ-Plots der Residuen (`results/Modellvergleich/residual_plots.pdf`).
+
 ## Zum Test
+
+**Gibt es überhaupt einen Stadt–Land-Unterschied?** Deskriptiv ja: altersstandardisiert melden Großstädte rund 12 % weniger (Einführung). Im Modell sind viele einzelne IRR signifikant (Sterne in der Tabelle). Einen Gesamttest auf „alle β₁ₐ,ₖ = 0“ haben wir nicht gemacht. Der Haupttest fragt einen Schritt weiter: ob dieser Unterschied vom Alter abhängt. Das ist der Teil der Fragestellung, um den es uns geht.
 
 **Was testet der Haupttest genau?**
 Nicht, ob der Kreistyp wirkt, sondern ob sein Effekt in allen Altersgruppen gleich ist. H₀: β₁ₐ,ₖ = β₁,ₖ für alle a; LR-Test, 18 Freiheitsgrade (3 Typen × 6 Differenzen zur Referenzgruppe), Holm über 8 Wellen. Der Wald-Test führt zu denselben Entscheidungen. Der Test umfasst k₁–k₃; die Tabelle auf Folie 11 zeigt nur k₃.
@@ -66,13 +78,11 @@ Unkorrigiertes 95-%-Intervall je Koeffizient. Nur der Haupttest je Welle ist fü
 
 **Welche der drei Merkmale verändert am meisten?** Für W6, 0–5 Jahre, k₃ ÷ k₀ (Skript 33, `a1_kovariaten_zerlegung_w6*.csv`, Gesamtbericht Abschnitt 6): nur Bundesland 0,839, alle drei 0,688. Einzeln hinzugefügt: SGB-II 0,745, Anteil 65+ 0,818, Tourismus 0,849. Als letztes hinzugefügt (die anderen zwei schon im Modell): SGB-II 0,825 → 0,688, Anteil 65+ 0,749 → 0,688, Tourismus 0,695 → 0,688. Mittel über alle sechs Reihenfolgen: Die 15,1 Prozentpunkte Abstand zu Gunsten der Großstadt verteilen sich auf SGB-II 11,4, Anteil 65+ 4,0 und Tourismus −0,3. Gilt nur für diese Welle und Altersgruppe.
 
-**Wellen (Frage 2).** Getrennte Modelle je Welle zeigen den zeitlichen Verlauf: Jede Welle hat ihre eigenen IRR, und wir vergleichen sie (z. B. Haupttest signifikant in 6 von 8 Wellen). Ein gemeinsames Modell ohne Welle-Interaktion würde den Verlauf verwischen; ein gemeinsames Modell mit Welle × Kreistyp × Alter gäbe ähnliche Schätzer und zusätzlich einen Test, ob sich die Effekte zwischen den Wellen unterscheiden. Diesen Test haben wir nicht gemacht, Unterschiede zwischen den Wellen sind also beschreibend, nicht getestet.
+**Wellen (Frage 2).** Getrennte Modelle für jede Welle zeigen den zeitlichen Verlauf: Jede Welle hat ihre eigenen IRR, und wir vergleichen sie (z. B. Haupttest signifikant in 6 von 8 Wellen). Ein gemeinsames Modell ohne Welle-Interaktion würde den Verlauf verwischen; ein gemeinsames Modell mit Welle × Kreistyp × Alter („Option D“) gäbe ähnliche Schätzer und zusätzlich einen Test, ob sich die Effekte zwischen den Wellen unterscheiden. Option D ist nicht Teil von A1; Unterschiede zwischen den Wellen sind also beschreibend, nicht getestet.
 
 **Raum (Frage 3).** Moran's I der Kreis-Residuen 0,05–0,21, signifikant in W2–W8 (W1: p = 0,06). A1 hat keinen Raumeffekt. Die Variante mit räumlichem Effekt (MRF) gibt ähnliche Kreistyp-Effekte (r = 0,97). Standardfehler können etwas zu klein sein.
 
 **Ein Intercept für alle Altersgruppen (nicht auf der Folie).** Benachbarte Altersgruppen hängen vermutlich stärker zusammen, der Test kann etwas zu liberal sein. Deshalb W8 (Holm 0,025, Bonferroni 0,066) vorsichtig berichten.
-
-**Wellen (Frage 2).** Acht getrennte Modelle; Unterschiede zwischen Wellen werden beschrieben, nicht getestet. Ein gemeinsames Modell über die Wellen („Option D“) ist nicht Teil von A1.
 
 ## Zu den Daten
 
