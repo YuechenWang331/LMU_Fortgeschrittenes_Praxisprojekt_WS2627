@@ -26,7 +26,7 @@ Zweitens: Kinder und Ältere streuen stärker als Erwachsene: bei 1.000 erwartet
 
 *≈ 33 s*
 
-Setzen wir alle acht Schritte zusammen, erhalten wir Modell A1. Jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term ist der Kern des Modells: Er misst für jede Altersgruppe den Unterschied zwischen Kreistyp k und Großstadt und beantwortet damit Frage 2. Frage 3 beantworten wir mit einem Modell für jede Welle. Die übrigen Terme sorgen dafür, dass der Vergleich fair ist und die Standardfehler stimmen.
+Setzen wir alle acht Schritte zusammen, erhalten wir Modell A1. Jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term ist der Kern von unseres Modell: Er misst für jede Altersgruppe den Unterschied zwischen Kreistyp k und Großstadt und beantwortet damit Frage 2. Frage 3 beantworten wir mit einem Modell für jede Welle. Die restlichen Terme sorgen dafür, dass der Vergleich fair ist und die Standardfehler stimmen.
 
 ## 11 · Ergebnis
 
@@ -42,7 +42,7 @@ Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher.
 
 Was heißt das für unsere Fragen? Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
 
-Dazu drei Fragen an Sie: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
+Drei Fragen sind noch offen: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
 
 ## Anhang · Sensitivität: ohne Strukturmerkmale (nur bei Nachfrage)
 

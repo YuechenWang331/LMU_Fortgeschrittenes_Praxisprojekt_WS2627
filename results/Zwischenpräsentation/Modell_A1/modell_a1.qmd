@@ -264,7 +264,7 @@ Der Stadt–Land-Unterschied hängt in 6 von 8 Wellen vom Alter ab
 <li>Der Stadt–Land-Unterschied hängt in <b>6 von 8 Wellen</b> vom Alter ab (W2–W6 und W8; W8 knapp).</li>
 <li>Die Effekte sind moderat (IRR 0,6–1,3); ihre Höhe hängt an den Strukturmerkmalen (r = 0,58 mit gegen ohne, Anhang).</li>
 </ul></div>
-<div class="ask"><h3>Fragen an Sie</h3>
+<div class="ask"><h3>Offene Fragen</h3>
 <ol>
 <li><b>Strukturmerkmale</b> (SGB-II-Quote, Anteil 65+, Tourismus): Confounder, also ins Hauptmodell, oder Mediator, also nur Sensitivität?</li>
 <li><b>Wellen:</b> Reichen acht getrennte Modelle, oder sollen wir Unterschiede zwischen den Wellen auch testen?</li>
