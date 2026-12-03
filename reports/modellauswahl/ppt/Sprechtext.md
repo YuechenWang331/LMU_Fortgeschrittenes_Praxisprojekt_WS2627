@@ -1,6 +1,6 @@
 # Sprechtext · Modellteil A1
 
-Zu `A1_Modellfolien.html` (13 Folien, eine Variable je Modellfolie, am Ende Fazit und offene Fragen). Zeitrahmen für den Modellteil: 8 Minuten. Der Text hat rund 1.000 Wörter, das sind bei 130 Wörtern pro Minute etwa 7,7 Minuten; die Zeiten je Folie unten summieren sich auf etwa 7,9 Minuten. Fragen nach dem Vortrag: `Rueckfragen.md`. Im Gruppen-Deck `results/Zwischenpräsentation/Zwischenpräsentation_final_neu.html` sind das die Folien 10–22 (Foliennummer hier + 9).
+Zu den Modellfolien im Gruppen-Deck `results/Zwischenpräsentation/Zwischenpräsentation_final_neu.html` (Folien 10–21 = Abschnitt 1–12 hier + 9; Folie 22 = Anhang, nur bei Nachfrage). Zeitrahmen für den Modellteil: 8 Minuten. Die Zeiten pro Folie ohne Anhang summieren sich auf etwa 440 s ≈ 7,3 Minuten. Fragen nach dem Vortrag: `Rueckfragen.md`.
 
 Bedienung: ← → blättern, **F** Vollbild.
 
@@ -12,7 +12,7 @@ Die Einführung hat gezeigt: Großstädte melden weniger, sind aber jünger. Des
 
 Drei Fragen: Gilt der Stadt–Land-Unterschied auch im selben Bundesland und bei ähnlicher Struktur? Ist er in jeder Altersgruppe gleich? Ändert er sich über die Wellen?
 
-Dafür schätzen wir Modell A1 je Welle und bauen es in acht Schritten auf. Bei den Strukturmerkmalen sind wir unsicher; dazu hätten wir am Ende gern Ihre Einschätzung.
+Dafür schätzen wir Modell A1 für jede Welle und bauen es in acht Schritten auf. Bei den Strukturmerkmalen sind wir unsicher; dazu hätten wir am Ende gern Ihre Einschätzung.
 
 ## 2 · Schritt ①: Offset
 
@@ -34,7 +34,7 @@ Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Disp
 
 *≈ 20 s*
 
-Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
+Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle pro 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
 
 ## 5 · Schritt ④: Kreistyp × Altersgruppe
 
@@ -48,7 +48,7 @@ Das Diagramm zeigt Welle 5 für k drei, also dünn besiedelte Kreise, noch ohne 
 
 *≈ 40 s*
 
-Das Bundesland wirkt auf zwei Wegen. Es hängt mit dem Kreistyp zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Und es hängt mit der Inzidenz zusammen, über Maßnahmen und Testregeln. Es ist also eine gemeinsame Ursache, ein Confounder. Gesucht ist der gestrichelte Pfad, der Kreistyp-Effekt. Deshalb vergleichen wir im selben Bundesland, mit eigenen Koeffizienten je Altersgruppe.
+Das Bundesland wirkt auf zwei Wegen. Es hängt mit dem Kreistyp zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Und es hängt mit der Inzidenz zusammen, über Maßnahmen und Testregeln. Es ist also eine gemeinsame Ursache, ein Confounder. Gesucht ist der gestrichelte Pfad, der Kreistyp-Effekt. Deshalb vergleichen wir im selben Bundesland, mit eigenen Koeffizienten für jede Altersgruppe.
 
 Hohle Punkte sind das Modell davor, gefüllte das Modell mit Bundesland. Bei den 0- bis 5-Jährigen sinkt das IRR von 1,12 auf 0,99.
 
@@ -56,37 +56,45 @@ Hohle Punkte sind das Modell davor, gefüllte das Modell mit Bundesland. Bei den
 
 *≈ 55 s*
 
-Jetzt drei Strukturmerkmale: die SGB-II-Quote, also Bürgergeld-Empfänger je 1.000 Einwohner als Maß für die soziale Lage, der Anteil 65+ und der Tourismus. Sie verändern das Ergebnis, aber nicht einheitlich. Bei den 0- bis 5-Jährigen sinkt das IRR von 0,99 auf 0,90, die Großstadt liegt jetzt vorn; bei den über 80-Jährigen steigt es von 1,09 auf 1,15. Das Beispiel Welle 6 unten zeigt: Am meisten verschiebt die SGB-II-Quote.
+Als Nächstes kommen drei Strukturmerkmale dazu: die SGB-II-Quote als Maß für die soziale Lage, der Anteil 65+ und der Tourismus. Sie verändern das Ergebnis, aber nicht in eine Richtung: Bei den Jüngsten sinkt das IRR, bei den Ältesten steigt es. Am stärksten wirkt die SGB-II-Quote, das zeigt das Beispiel unten.
 
-Das Schema zeigt das Problem: Diese Merkmale sind wahrscheinlich überwiegend Folgen des Kreistyps, also Mediatoren. Adjustieren wir sie, nehmen wir dem Kreistyp einen Teil seines Effekts und behalten nur den direkten Weg. Das ist eine Annahme, wir haben nur Querschnittsdaten. Ob die Merkmale ins Hauptmodell gehören, ist offen, dazu am Ende.
+Das Schema zeigt das Problem: Diese Merkmale sind vor allem Folgen des Kreistyps, also Mediatoren. Wenn wir für sie adjustieren, messen wir nur noch den direkten Effekt des Kreistyps. Ob sie ins Hauptmodell gehören, ist offen; darauf kommen wir am Ende zurück.
 
 ## 8 · Schritt ⑦: Kreis-Intercept
 
 *≈ 35 s*
 
-Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma i ab: ein gemeinsamer Wert für alle Altersgruppen eines Kreises. NB2 in Schritt zwei gibt dagegen jeder Altersgruppe einen eigenen Faktor. Seine Größe, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Ohne Gamma i wären die Standardfehler und der Haupttest nicht korrekt.
+Bis hierhin ging es vor allem um den fairen Vergleich. Die letzten zwei Schritte betreffen die Unsicherheit. Erstens: Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Intercept Gamma ab: ein gemeinsamer Wert für alle Altersgruppen eines Kreises. In Schritt zwei bekam dagegen jede Altersgruppe einen eigenen Faktor. Die Streuung von Gamma, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Ohne Gamma wären die Standardfehler und der Haupttest nicht korrekt.
 
 ## 9 · Schritt ⑧: Streuung je Altersgruppe
 
 *≈ 30 s*
 
-Zuletzt streuen Kinder und Ältere stärker als Erwachsene. Bei 1.000 erwarteten Fällen sind es bei den 0- bis 5-Jährigen etwa 17 Prozent, bei 40 bis 59 nur 3. Mit einem gemeinsamen Theta wäre die Dispersion bei den Jüngsten bis 3,4, die Intervalle wären zu schmal, genau dort, wo unsere Aussage liegt. Mit eigenem Theta je Altersgruppe liegt sie bei etwa 1.
+Zweitens: Kinder und Ältere streuen stärker als Erwachsene: bei 1.000 erwarteten Fällen etwa 17 Prozent bei den 0- bis 5-Jährigen, nur 3 Prozent bei 40 bis 59. Ein gemeinsames Theta würde das unterschätzen, die Intervalle wären zu schmal. Mit eigenem Theta für jede Altersgruppe liegt die Dispersion bei etwa 1.
 
 ## 10 · Modell A1
 
 *≈ 25 s*
 
-Hier das vollständige Modell, jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term, Beta eins a k, ist Frage 2 und der Kern: der Stadt–Land-Unterschied je Altersgruppe. Frage 3 beantworten wir mit einem Modell je Welle. Die übrigen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
+Setzen wir alle acht Schritte zusammen, erhalten wir Modell A1. Jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term ist der Kern des Modells: Er misst für jede Altersgruppe den Unterschied zwischen Kreistyp k und Großstadt und beantwortet damit Frage 2. Frage 3 beantworten wir mit einem Modell für jede Welle. Die übrigen Terme sorgen dafür, dass der Vergleich fair ist und die Standardfehler stimmen.
 
 ## 11 · Ergebnis
 
 *≈ 55 s*
 
-Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieben Altersgruppen gleich? Der Test umfasst alle drei Kreistypen, die Tabelle zeigt nur k drei. Likelihood-Quotienten-Test, Holm-korrigiert über acht Wellen. Signifikant ist er in W2 bis W6 und in W8, nicht in W1 und W7. W8 ist knapp, mit Bonferroni läge es bei 0,066.
+Nun zum Ergebnis. Oben steht der Haupttest für jede Welle. Er prüft, ob der Kreistyp-Effekt in allen sieben Altersgruppen gleich ist; die Tabelle zeigt die dünn besiedelten Kreise. Signifikant ist er in W2 bis W6 und in W8, aber nicht in W1 und W7.
 
-Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher. Die Effekte sind moderat, zwischen 0,6 und 1,3. Ich nenne nur, was auch ohne Strukturmerkmale gilt: Die 0- bis 5-Jährigen haben in W1, W6 und W8 in der Großstadt die höhere Inzidenz. In W5 liegen alle Gruppen ab 6 Jahren auf dem Land höher. Und die über 80-Jährigen liegen in W3 auf dem Land rund 30 Prozent höher.
+Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher. Die Effekte sind moderat, zwischen 0,6 und 1,3. Drei Unterschiede sind besonders deutlich: Bei den 0- bis 5-Jährigen ist die Inzidenz in W1, W6 und W8 in der Großstadt höher. In W5 liegen alle Gruppen ab 6 Jahren auf dem Land höher. Und die über 80-Jährigen liegen in W3 auf dem Land rund 30 Prozent höher.
 
-## 12 · Sensitivität: ohne Strukturmerkmale
+## 12 · Fazit und offene Fragen
+
+*≈ 30 s, danach Diskussion*
+
+Was heißt das für unsere Fragen? Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
+
+Dazu drei Fragen an Sie: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
+
+## Anhang · Sensitivität: ohne Strukturmerkmale (nur bei Nachfrage)
 
 *≈ 35 s*
 
@@ -94,12 +102,4 @@ Nun die Frage, ob die drei Strukturmerkmale nötig sind. Hier dasselbe Modell nu
 
 Der Alterseffekt bleibt: Der Haupttest ist in W2 bis W8 signifikant, jetzt also auch in W7, nur W1 nicht. Aber die Höhe der Effekte ändert sich: Die 168 Kreistyp-Koeffizienten korrelieren nur mit 0,58 mit A1.
 
-Welche Merkmale wir adjustieren, bestimmt also vor allem die Höhe der Effekte.
-
-## 13 · Fazit und offene Fragen
-
-*≈ 30 s, danach Diskussion*
-
-Zusammengefasst: Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
-
-Dazu drei Fragen an Sie: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle je Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
+Der Alterseffekt bleibt also, aber wie groß die Effekte sind, hängt davon ab, welche Merkmale wir adjustieren.

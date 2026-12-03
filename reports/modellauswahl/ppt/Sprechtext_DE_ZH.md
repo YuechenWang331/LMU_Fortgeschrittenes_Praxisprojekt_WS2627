@@ -1,6 +1,6 @@
 # Sprechtext Modellteil A1 · 讲稿（德语在上，中文在下）
 
-Zu `A1_Modellfolien.html` (13 Folien, ca. 7,9 Minuten; Zeitrahmen 8 Minuten). 对应 `A1_Modellfolien.html`（13 页，约 7,9 分钟；模型部分时长 8 分钟）。德语稿与 `Sprechtext.md` 相同，中文为对照译文；Fragen nach dem Vortrag → `Rueckfragen.md`（答辩问答）。Im Gruppen-Deck `results/Zwischenpräsentation/Zwischenpräsentation_final_neu.html` sind das die Folien 10–22 (Foliennummer hier + 9).（在小组总 deck `Zwischenpräsentation_final_neu.html` 里是第 10–22 页，即这里的页码 + 9。）
+Zu `A1_Modellfolien.html` (12 Folien + 1 Anhang, ca. 7,3 Minuten; Zeitrahmen 8 Minuten). 对应 `A1_Modellfolien.html`（12 页 + 1 页附录，约 7,3 分钟；模型部分时长 8 分钟）。德语稿与 `Sprechtext.md` 相同，中文为对照译文；Fragen nach dem Vortrag → `Rueckfragen.md`（答辩问答）。Im Gruppen-Deck `results/Zwischenpräsentation/Zwischenpräsentation_final_neu.html` sind das die Folien 10–22 (Foliennummer hier + 9).（在小组总 deck `Zwischenpräsentation_final_neu.html` 里是第 10–22 页，即这里的页码 + 9。）
 
 Bedienung: ← → blättern, **F** Vollbild. 操作：左右键翻页，F 全屏。
 
@@ -13,7 +13,7 @@ Die Einführung hat gezeigt: Großstädte melden weniger, sind aber jünger. Des
 
 Drei Fragen: Gilt der Stadt–Land-Unterschied auch im selben Bundesland und bei ähnlicher Struktur? Ist er in jeder Altersgruppe gleich? Ändert er sich über die Wellen?
 
-Dafür schätzen wir Modell A1 je Welle und bauen es in acht Schritten auf. Bei den Strukturmerkmalen sind wir unsicher; dazu hätten wir am Ende gern Ihre Einschätzung.
+Dafür schätzen wir Modell A1 für jede Welle und bauen es in acht Schritten auf. Bei den Strukturmerkmalen sind wir unsicher; dazu hätten wir am Ende gern Ihre Einschätzung.
 
 **中文**
 前面的介绍已经显示：大城市报告的病例更少，但大城市人口更年轻。所以我们始终只在同一个年龄组内部比较。核心是 Kreistyp（城乡类型）；其他结构特征用来做调整。
@@ -55,7 +55,7 @@ Die negativ-binomiale Verteilung bildet das mit dem Parameter Theta ab. Die Disp
 ## Folie 4 · Schritt ③: Altersgruppe　*≈ 20 s*
 
 **DE**
-Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle je 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
+Jede Altersgruppe bekommt ihren eigenen Intercept, Beta null a. Die Gruppen liegen weit auseinander: Die 6- bis 17-Jährigen haben in Welle 5 gut doppelt so viele Fälle pro 100.000 wie die 0- bis 5-Jährigen. Wir vergleichen deshalb immer innerhalb einer Altersgruppe.
 
 **中文**
 每个年龄组都有自己的截距（Intercept）β₀ₐ。各组差距很大：在第 5 波，6–17 岁组每 10 万人的病例数是 0–5 岁组的两倍多。所以我们的比较始终是在同一个年龄组内部进行的。
@@ -79,7 +79,7 @@ Das Diagramm zeigt Welle 5 für k drei, also dünn besiedelte Kreise, noch ohne 
 ## Folie 6 · Schritt ⑤: Bundesland　*≈ 40 s*
 
 **DE**
-Das Bundesland wirkt auf zwei Wegen. Es hängt mit dem Kreistyp zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Und es hängt mit der Inzidenz zusammen, über Maßnahmen und Testregeln. Es ist also eine gemeinsame Ursache, ein Confounder. Gesucht ist der gestrichelte Pfad, der Kreistyp-Effekt. Deshalb vergleichen wir im selben Bundesland, mit eigenen Koeffizienten je Altersgruppe.
+Das Bundesland wirkt auf zwei Wegen. Es hängt mit dem Kreistyp zusammen: Im Osten sind 48 Prozent der Kreise dünn besiedelt, im Westen nur 20. Und es hängt mit der Inzidenz zusammen, über Maßnahmen und Testregeln. Es ist also eine gemeinsame Ursache, ein Confounder. Gesucht ist der gestrichelte Pfad, der Kreistyp-Effekt. Deshalb vergleichen wir im selben Bundesland, mit eigenen Koeffizienten für jede Altersgruppe.
 
 Hohle Punkte sind das Modell davor, gefüllte das Modell mit Bundesland. Bei den 0- bis 5-Jährigen sinkt das IRR von 1,12 auf 0,99.
 
@@ -93,91 +93,91 @@ Bundesland 通过两条路径起作用。它与 Kreistyp 相关：东部有 48% 
 ## Folie 7 · Schritt ⑥: Strukturmerkmale　*≈ 55 s*
 
 **DE**
-Jetzt drei Strukturmerkmale: die SGB-II-Quote, also Bürgergeld-Empfänger je 1.000 Einwohner als Maß für die soziale Lage, der Anteil 65+ und der Tourismus. Sie verändern das Ergebnis, aber nicht einheitlich. Bei den 0- bis 5-Jährigen sinkt das IRR von 0,99 auf 0,90, die Großstadt liegt jetzt vorn; bei den über 80-Jährigen steigt es von 1,09 auf 1,15. Das Beispiel Welle 6 unten zeigt: Am meisten verschiebt die SGB-II-Quote.
+Als Nächstes kommen drei Strukturmerkmale dazu: die SGB-II-Quote als Maß für die soziale Lage, der Anteil 65+ und der Tourismus. Sie verändern das Ergebnis, aber nicht in eine Richtung: Bei den Jüngsten sinkt das IRR, bei den Ältesten steigt es. Am stärksten wirkt die SGB-II-Quote, das zeigt das Beispiel unten.
 
-Das Schema zeigt das Problem: Diese Merkmale sind wahrscheinlich überwiegend Folgen des Kreistyps, also Mediatoren. Adjustieren wir sie, nehmen wir dem Kreistyp einen Teil seines Effekts und behalten nur den direkten Weg. Das ist eine Annahme, wir haben nur Querschnittsdaten. Ob die Merkmale ins Hauptmodell gehören, ist offen, dazu am Ende.
+Das Schema zeigt das Problem: Diese Merkmale sind vor allem Folgen des Kreistyps, also Mediatoren. Wenn wir für sie adjustieren, messen wir nur noch den direkten Effekt des Kreistyps. Ob sie ins Hauptmodell gehören, ist offen; darauf kommen wir am Ende zurück.
 
 **中文**
-现在是三个结构特征：SGB-II-Quote，即每 1.000 名居民中领取 Bürgergeld 的人数，代表社会状况；还有 65 岁以上人口占比和旅游业。它们会改变结果，但方向并不一致。0–5 岁组的 IRR 从 0,99 降到 0,90，现在大城市更高；80 岁以上组从 1,09 升到 1,15。下方第 6 波的例子说明：影响最大的是 SGB-II-Quote。
+接下来加入三个结构特征：代表社会状况的 SGB-II-Quote、65 岁以上人口占比和旅游业。它们会改变结果，但方向并不一致：最年轻组的 IRR 下降，最年长组的 IRR 上升。影响最大的是 SGB-II-Quote，下方的例子说明了这一点。
 
-这张图说明了问题：这些特征很可能大部分是 Kreistyp 的结果，也就是 Mediator。如果对它们做调整，就会从 Kreistyp 的效应里拿走一部分，只剩下直接路径。这是一个假设，因为我们只有横断面数据。这些特征是否放进主模型，目前还没有定论，最后会讨论。
+这张图说明了问题：这些特征主要是 Kreistyp 的结果，也就是 Mediator。如果对它们做调整，我们就只测到 Kreistyp 的直接效应。它们是否放进主模型，目前还没有定论；我们最后再回到这个问题。
 
 ---
 
 ## Folie 8 · Schritt ⑦: Kreis-Intercept　*≈ 35 s*
 
 **DE**
-Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Achsenabschnitt Gamma i ab: ein gemeinsamer Wert für alle Altersgruppen eines Kreises. NB2 in Schritt zwei gibt dagegen jeder Altersgruppe einen eigenen Faktor. Seine Größe, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Ohne Gamma i wären die Standardfehler und der Haupttest nicht korrekt.
+Bis hierhin ging es vor allem um den fairen Vergleich. Die letzten zwei Schritte betreffen die Unsicherheit. Erstens: Die sieben Altersgruppen eines Kreises sind nicht unabhängig. Ein Kreis mit vielen Ausbrüchen liegt meist in mehreren Altersgruppen über der Vorhersage. Das bildet ein zufälliger Intercept Gamma ab: ein gemeinsamer Wert für alle Altersgruppen eines Kreises. In Schritt zwei bekam dagegen jede Altersgruppe einen eigenen Faktor. Die Streuung von Gamma, Sigma, liegt zwischen 0,08 in Welle 5 und 0,42 in Welle 1. Ohne Gamma wären die Standardfehler und der Haupttest nicht korrekt.
 
 **中文**
-同一个 Kreis 的七个年龄组并不独立。一个暴发较多的 Kreis，通常在好几个年龄组里都高于预测值。随机截距 γᵢ 刻画的就是这一点：同一个 Kreis 的所有年龄组共用一个值。而第二步的 NB2 是给每个年龄组各自一个因子。它的大小 σ 在第 5 波是 0,08，在第 1 波是 0,42。没有 γᵢ，标准误和主检验都不正确。
+到这里为止，主要讲的是如何公平比较。最后两步关系到不确定性。第一：同一个 Kreis 的七个年龄组并不独立。一个暴发较多的 Kreis，通常在好几个年龄组里都高于预测值。随机截距（Random Intercept）γᵢ 刻画的就是这一点：同一个 Kreis 的所有年龄组共用一个值。而第二步的 NB2 是给每个年龄组各自一个因子。它的大小 σ 在第 5 波是 0,08，在第 1 波是 0,42。没有 γᵢ，标准误和主检验都不正确。
 
 ---
 
 ## Folie 9 · Schritt ⑧: Streuung je Altersgruppe　*≈ 30 s*
 
 **DE**
-Zuletzt streuen Kinder und Ältere stärker als Erwachsene. Bei 1.000 erwarteten Fällen sind es bei den 0- bis 5-Jährigen etwa 17 Prozent, bei 40 bis 59 nur 3. Mit einem gemeinsamen Theta wäre die Dispersion bei den Jüngsten bis 3,4, die Intervalle wären zu schmal, genau dort, wo unsere Aussage liegt. Mit eigenem Theta je Altersgruppe liegt sie bei etwa 1.
+Zweitens: Kinder und Ältere streuen stärker als Erwachsene: bei 1.000 erwarteten Fällen etwa 17 Prozent bei den 0- bis 5-Jährigen, nur 3 Prozent bei 40 bis 59. Ein gemeinsames Theta würde das unterschätzen, die Intervalle wären zu schmal. Mit eigenem Theta für jede Altersgruppe liegt die Dispersion bei etwa 1.
 
 **中文**
-最后一点：儿童和老年人的离散程度比成年人更大。在预期 1.000 例时，0–5 岁组的相对波动约为 17%，40–59 岁组只有 3%。如果所有年龄组共用一个 θ，最年轻组的离散度会高达 3,4，置信区间就会过窄，而这恰恰是我们结论所在的地方。每个年龄组用自己的 θ，离散度就在 1 左右。
+第二：儿童和老年人的离散程度比成年人更大：在预期 1.000 例时，0–5 岁组的相对波动约为 17%，40–59 岁组只有 3%。共用一个 θ 会低估这一点，置信区间就会过窄。每个年龄组用自己的 θ，离散度就在 1 左右。
 
 ---
 
 ## Folie 10 · Modell A1　*≈ 25 s*
 
 **DE**
-Hier das vollständige Modell, jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term, Beta eins a k, ist Frage 2 und der Kern: der Stadt–Land-Unterschied je Altersgruppe. Frage 3 beantworten wir mit einem Modell je Welle. Die übrigen Terme sorgen für einen fairen Vergleich und verlässliche Unsicherheit.
+Setzen wir alle acht Schritte zusammen, erhalten wir Modell A1. Jeder Term hat eine Aufgabe. Bundesland und Strukturmerkmale gehören zu Frage 1. Der rote Term ist der Kern von unsere Modell: Er misst für jede Altersgruppe den Unterschied zwischen Kreistyp k und Großstadt und beantwortet damit Frage 2. Frage 3 beantworten wir mit einem Modell für jede Welle. Die restlichen Terme sorgen dafür, dass der Vergleich fair ist und die Standardfehler stimmen.
 
 **中文**
-这是完整的模型，每一项都有自己的作用。Bundesland 和结构特征对应问题 1。红色的 β₁ₐ,ₖ 对应问题 2，也是核心：每个年龄组的城乡差异。问题 3 通过每个波次各拟合一个模型来回答。其余各项的作用，是保证比较公平、不确定性可靠。
+把这八步合在一起，就是模型 A1。每一项都有自己的作用。Bundesland 和结构特征对应问题 1。红色这一项是模型的核心：它衡量每个年龄组中 Kreistyp k 与大城市之间的差异，从而回答问题 2。问题 3 通过每个波次各拟合一个模型来回答。其余各项的作用，是保证比较公平、标准误正确。
 
 ---
 
 ## Folie 11 · Ergebnis　*≈ 55 s*
 
 **DE**
-Oben steht der Haupttest je Welle: Sind die Kreistyp-Koeffizienten in allen sieben Altersgruppen gleich? Der Test umfasst alle drei Kreistypen, die Tabelle zeigt nur k drei. Likelihood-Quotienten-Test, Holm-korrigiert über acht Wellen. Signifikant ist er in W2 bis W6 und in W8, nicht in W1 und W7. W8 ist knapp, mit Bonferroni läge es bei 0,066.
+Nun zum Ergebnis. Oben steht der Haupttest für jede Welle. Er prüft, ob der Kreistyp-Effekt in allen sieben Altersgruppen gleich ist; die Tabelle zeigt die dünn besiedelten Kreise. Signifikant ist er in W2 bis W6 und in W8, aber nicht in W1 und W7.
 
-Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher. Die Effekte sind moderat, zwischen 0,6 und 1,3. Ich nenne nur, was auch ohne Strukturmerkmale gilt: Die 0- bis 5-Jährigen haben in W1, W6 und W8 in der Großstadt die höhere Inzidenz. In W5 liegen alle Gruppen ab 6 Jahren auf dem Land höher. Und die über 80-Jährigen liegen in W3 auf dem Land rund 30 Prozent höher.
+Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher. Die Effekte sind moderat, zwischen 0,6 und 1,3. Drei Unterschiede sind besonders deutlich: Bei den 0- bis 5-Jährigen ist die Inzidenz in W1, W6 und W8 in der Großstadt höher. In W5 liegen alle Gruppen ab 6 Jahren auf dem Land höher. Und die über 80-Jährigen liegen in W3 auf dem Land rund 30 Prozent höher.
 
 **中文**
-上面一行是每个波次的主检验：Kreistyp 的系数在七个年龄组中是否相同？检验包括全部三种 Kreistyp，表里只显示 k₃。这是似然比检验，并对八个波次做 Holm 校正。W2 到 W6 以及 W8 显著，W1 和 W7 不显著。W8 只是勉强显著，用 Bonferroni 校正是 0,066。
+现在来看结果。上面一行是每个波次的主检验。它检验 Kreistyp 的效应在七个年龄组中是否相同；表里显示的是人口稀疏的县。W2 到 W6 以及 W8 显著，W1 和 W7 不显著。
 
-下面是人口稀疏地区相对大城市的 IRR。蓝色表示农村更高。效应不大，在 0,6 到 1,3 之间。我只讲去掉结构特征后依然成立的结果：0–5 岁组在 W1、W6 和 W8 是大城市发病率更高；W5 中 6 岁以上的所有年龄组都是农村更高；80 岁以上组在 W3 农村高出约 30%。
+下面是人口稀疏地区相对大城市的 IRR。蓝色表示农村更高。效应不大，在 0,6 到 1,3 之间。有三个区别特别明显：0–5 岁组在 W1、W6 和 W8 是大城市发病率更高；W5 中 6 岁以上的所有年龄组都是农村更高；80 岁以上组在 W3 农村高出约 30%。
 
 ---
 
-## Folie 12 · Sensitivität: ohne Strukturmerkmale　*≈ 35 s*
+## Folie 12 · Fazit und offene Fragen　*≈ 30 s, danach Diskussion*
+
+**DE**
+Was heißt das für unsere Fragen? Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
+
+Dazu drei Fragen an Sie: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
+
+**中文**
+这对我们的问题意味着什么？年龄会改变城乡差异，八个波次中有六个是这样。效应不大，而且效应的大小取决于我们调整哪些结构特征。
+
+为此我们有三个问题想请教您：这些结构特征是混杂因素还是中介变量？每个波次分别建模够不够？残差存在空间相关，Kreis 随机截距是否足够？谢谢！
+
+---
+
+## Anhang · Sensitivität: ohne Strukturmerkmale（仅在被问到时讲）　*≈ 35 s*
 
 **DE**
 Nun die Frage, ob die drei Strukturmerkmale nötig sind. Hier dasselbe Modell nur mit Bundesland, ohne SGB-II-Quote, Anteil 65+ und Tourismus. In der zweiten Zeile steht zum Vergleich der Haupttest von A1.
 
 Der Alterseffekt bleibt: Der Haupttest ist in W2 bis W8 signifikant, jetzt also auch in W7, nur W1 nicht. Aber die Höhe der Effekte ändert sich: Die 168 Kreistyp-Koeffizienten korrelieren nur mit 0,58 mit A1.
 
-Welche Merkmale wir adjustieren, bestimmt also vor allem die Höhe der Effekte.
+Der Alterseffekt bleibt also, aber wie groß die Effekte sind, hängt davon ab, welche Merkmale wir adjustieren.
 
 **中文**
 接下来的问题：这三个结构特征是否必要？这里是同一个模型，只保留 Bundesland，去掉 SGB-II-Quote、65 岁以上占比和旅游业。第二行是 A1 的主检验，用来对比。
 
 年龄效应依然存在：主检验在 W2 到 W8 都显著，也就是说 W7 现在也显著了，只有 W1 不显著。但效应的大小发生了变化：168 个 Kreistyp 系数与 A1 的相关系数只有 0,58。
 
-所以，调整哪些特征，主要决定的是效应的大小。
+所以，年龄效应依然存在，但效应有多大，取决于我们调整哪些特征。
 
 ---
 
-## Folie 13 · Fazit und offene Fragen　*≈ 30 s, danach Diskussion*
-
-**DE**
-Zusammengefasst: Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
-
-Dazu drei Fragen an Sie: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle je Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
-
-**中文**
-总结一下：年龄会改变城乡差异，八个波次中有六个是这样。效应不大，而且效应的大小取决于我们调整哪些结构特征。
-
-为此我们有三个问题想请教您：这些结构特征是混杂因素还是中介变量？每个波次分别建模够不够？残差存在空间相关，Kreis 随机截距是否足够？谢谢！
-
----
-
-*Zeitplan 时间安排：Summe der Folienzeiten ≈ 475 s ≈ 7,9 Minuten bei einem Zeitrahmen von 8 Minuten（模型部分共 8 分钟，约 1.000 个德语词）.*
+*Zeitplan 时间安排：Summe der Folienzeiten ohne Anhang ≈ 440 s ≈ 7,3 Minuten bei einem Zeitrahmen von 8 Minuten（模型部分共 8 分钟，约 1.000 个德语词）.*
