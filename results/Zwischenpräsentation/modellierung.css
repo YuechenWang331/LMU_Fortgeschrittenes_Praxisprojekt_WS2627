@@ -536,3 +536,9 @@
 .reveal .hm-slide .hm-strip.hm-overview .hm-c-kreis { font-weight: 400; }
 .reveal .hm-slide .hm-strip .hm-info { display: block; margin-top: 4px; color: var(--modellierung-muted); font-size: 21px; }
 .reveal .hm-slide .hm-variablen td:last-child { font-size: 36px; line-height: 1; padding-top: 3px; padding-bottom: 3px; color: var(--modellierung-accent); }
+
+/* größere Seitenzahl unten rechts */
+.reveal .slide-number {
+  font-size: 36px !important;
+  padding: 6px 12px;
+}
