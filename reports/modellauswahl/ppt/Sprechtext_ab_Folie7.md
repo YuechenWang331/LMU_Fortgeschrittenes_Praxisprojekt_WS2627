@@ -42,7 +42,7 @@ Darunter das IRR dünn besiedelt gegenüber Großstadt. Blau heißt Land höher.
 
 Was heißt das für unsere Fragen? Das Alter verändert den Stadt–Land-Unterschied, in sechs von acht Wellen. Die Effekte sind moderat, und ihre Höhe hängt daran, welche Strukturmerkmale wir adjustieren.
 
-Drei Fragen sind noch offen: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, obwohl die Residuen räumlich korreliert sind? Vielen Dank.
+Drei Fragen sind noch offen: Sind die Strukturmerkmale Confounder oder Mediatoren? Reichen getrennte Modelle für jede Welle? Und reicht der Kreis-Intercept, wenn die Residuen räumlich korreliert sind? Vielen Dank.
 
 ## Anhang · Sensitivität: ohne Strukturmerkmale (nur bei Nachfrage)
 

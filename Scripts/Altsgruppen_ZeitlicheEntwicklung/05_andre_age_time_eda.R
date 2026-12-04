@@ -172,7 +172,7 @@ describe_grouping_examples <- function(series) {
 }
 
 rate_label <- "Gemeldete Fälle je 100.000 Einwohner\nund ISO-Meldewoche"
-sample_label <- "Balanced Sample: 383 Kreise"
+sample_label <- "Balanced Sample: 400 Kreise"
 source_label <- "Quelle: SurvStat@RKI, aufbereitete Wocheninzidenz"
 year_starts <- study_weeks[format(study_weeks, "%V") == "01"]
 age_colors <- setNames(c("#116589", "#9E4B0E", "#187A60", "#925693", "#997100", "#4C58A3", "#4F555C"),

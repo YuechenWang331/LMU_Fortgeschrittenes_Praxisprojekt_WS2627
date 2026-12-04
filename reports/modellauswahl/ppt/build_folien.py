@@ -525,7 +525,7 @@ S.append(slide(
 <ol>
 <li><b>Strukturmerkmale</b> (SGB-II-Quote, Anteil 65+, Tourismus): Confounder, also ins Hauptmodell, oder Mediator, also nur Sensitivität?</li>
 <li><b>Wellen:</b> Reichen acht getrennte Modelle, oder sollen wir Unterschiede zwischen den Wellen auch testen?</li>
-<li><b>Raum:</b> Die Residuen sind räumlich korreliert (Moran's I {de(min(moran.values()))}–{de(max(moran.values()))}). Reicht der Kreis-Intercept für unsere Fragestellung?</li>
+<li><b>Raum:</b> Reicht der Kreis-Intercept, wenn die Residuen räumlich korreliert sind (Moran's I {de(min(moran.values()))}–{de(max(moran.values()))})?</li>
 </ol></div>
 </div>""",
     "12 %: Einführung, altersstandardisiertes Verhältnis Großstadt ÷ dünn besiedelt 0,884. Haupttest und IRR: main_tests.csv, main_kt_coef.csv; r: a1_ohne_strukturmerkmale_vergleich.csv; Moran's I der Kreis-Residuen je Welle: main_tests.csv (I_resid)."))
