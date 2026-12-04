@@ -100,12 +100,13 @@ COVID-19-Fallzahlen und strukturelle Kreismerkmale (2020–2023)
 
 ::: {.hm-variablen .hm-variablen-uebersicht}
 | Themenbereich | Potenzielle Variablen |
-|:----------------|:----------------------------------------------|
-| Raumstruktur | Kreistyp · Raumtyp · Verwaltungstyp |
+|:----------------|:-----------------------------------------------|
+| Raumstruktur | <span style="background-color: #fff2ac;">Kreistyp</span> · Raumtyp · <span style="background-color: #fff2ac;">Bundesland</span> · Verwaltungstyp  |
+| Bevölkerungsstruktur | Einwohnerzahl · Durchschnittsalter · <span style="background-color: #fff2ac;">Altenquotient (65+)</span> · Jugendquotient (<18) |
 | Mobilität | Einpendelnde · Auspendelnde |
 | Arbeitsmarkt | Arbeitslose · Beschäftigte |
-| Tourismus | Beherbergungsbetriebe · Gästeankünfte · Gästeübernachtungen |
-| Soziales | Schutzsuchende · Grundsicherung |
+| Tourismus | Beherbergungsbetriebe · Gästeankünfte · <span style="background-color: #fff2ac;">Gästeübernachtungen</span> |
+| Soziales | Schutzsuchende · <span style="background-color: #fff2ac;">Grundsicherung</span> |
 | Infrastruktur | Tätige Personen in Tageseinrichtungen |
 | Pflege | Pflegepersonal · Pflege-/Betreuungsdienste · Pflegeheime · Pflegeplätze |
 | Bildung | Absolvierende / Abgehende |

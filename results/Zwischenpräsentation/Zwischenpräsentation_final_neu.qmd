@@ -74,9 +74,18 @@ Tatsächlich liegen Großstädte 7 % niedriger – altersstandardisiert sogar 12
 
 {{< include Einfuehrung_HTML/confounder.qmd >}}
 
-## Inzidenz Raumtypen
+## Inzidenzverläufe nach Raumtyp und Altersgruppe
 
-![](locationtype-age.png)
+Der Raumtyp beschreibt die räumliche Lage anhand der Erreichbarkeit, gemessen an der Anzahl der Menschen, die innerhalb einer bestimmten Fahrzeit erreichbar sind.
+
+::: {layout-ncol=2 column-gap="60px"}
+### Raumtypen in Deutschland
+![](raumtypen_map.png){width=60%}
+
+### Inzidenzzahlen in unterschiedliche Altersgruppen
+
+![](locationtype-age.png){width=100%}
+:::
 
 {{< include Variablenauswahl/variablenauswahl.qmd >}}
 

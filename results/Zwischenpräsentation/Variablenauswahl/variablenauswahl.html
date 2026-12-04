@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
-<head>
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
 
-<meta charset="utf-8" />
-<meta name="generator" content="quarto-1.10.18" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>variablenauswahl</title>
@@ -30,25 +28,32 @@ ul.task-list li input[type="checkbox"] {
 }
 </style>
 
-<!-- htmldependencies:E3FAD763 -->
+
+<script src="variablenauswahl_files/libs/clipboard/clipboard.min.js"></script>
+<script src="variablenauswahl_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="variablenauswahl_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="variablenauswahl_files/libs/quarto-html/popper.min.js"></script>
+<script src="variablenauswahl_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="variablenauswahl_files/libs/quarto-html/anchor.min.js"></script>
+<link href="variablenauswahl_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="variablenauswahl_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="variablenauswahl_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="variablenauswahl_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="variablenauswahl_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
 
-<body>
+<body class="fullcontent quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-</div>
+
 <main class="content" id="quarto-document-content">
 
 
 
 
 <style>
-/* =========================================
-   GENERAL TABLE FORMATTING
-   ========================================= */
 
 #variablenauswahl .hm-variablen table {
   width: 100% !important;
@@ -122,17 +127,33 @@ ul.task-list li input[type="checkbox"] {
   line-height: 1.0 !important;
 }
 
+
+/* Space between first table and second section header */
+#variablenauswahl .hm-variablen-uebersicht + .hm-strip {
+  margin-top: 22px !important;
+  padding-top: 0 !important;
+}
+
+/* Green concluding statement */
+#variablenauswahl .modellierung-kernaussage {
+  background-color: #EAF4EC !important;
+  border-left: 4px solid #5B9B70 !important;
+  color: #263640 !important;
+  border-radius: 0 4px 4px 0;
+  padding: 8px 12px !important;
+}
+
 </style>
 <section id="variablenauswahl" class="level2 modellierung-slide hm-slide" data-background-color="#FAFCFC">
-<h2 class="modellierung-slide hm-slide" data-background-color="#FAFCFC">Variablenauswahl – potenzielle erklärende Variablen</h2>
+<h2 class="modellierung-slide hm-slide anchored" data-background-color="#FAFCFC" data-anchor-id="variablenauswahl">Variablenauswahl – potenzielle erklärende Variablen</h2>
 <div class="hm-strip hm-overview">
 <p>COVID-19-Fallzahlen und strukturelle Kreismerkmale (2020–2023)</p>
 </div>
 <div class="hm-variablen hm-variablen-uebersicht">
-<table class="caption-top">
+<table class="caption-top table">
 <colgroup>
-<col style="width: 26%" />
-<col style="width: 73%" />
+<col style="width: 26%">
+<col style="width: 73%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -143,33 +164,37 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Raumstruktur</td>
-<td style="text-align: left;">Kreistyp · Raumtyp · Verwaltungstyp</td>
+<td style="text-align: left;"><span style="background-color: #fff2ac;">Kreistyp</span> · Raumtyp · <span style="background-color: #fff2ac;">Bundesland</span> · Verwaltungstyp</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Bevölkerungsstruktur</td>
+<td style="text-align: left;">Einwohnerzahl · Durchschnittsalter · <span style="background-color: #fff2ac;">Altenquotient (65+)</span> · Jugendquotient (&lt;18)</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Mobilität</td>
 <td style="text-align: left;">Einpendelnde · Auspendelnde</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Arbeitsmarkt</td>
 <td style="text-align: left;">Arbeitslose · Beschäftigte</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">Tourismus</td>
-<td style="text-align: left;">Beherbergungsbetriebe · Gästeankünfte · Gästeübernachtungen</td>
-</tr>
 <tr class="odd">
+<td style="text-align: left;">Tourismus</td>
+<td style="text-align: left;">Beherbergungsbetriebe · Gästeankünfte · <span style="background-color: #fff2ac;">Gästeübernachtungen</span></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Soziales</td>
 <td style="text-align: left;">Schutzsuchende · Grundsicherung</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Infrastruktur</td>
 <td style="text-align: left;">Tätige Personen in Tageseinrichtungen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Pflege</td>
 <td style="text-align: left;">Pflegepersonal · Pflege-/Betreuungsdienste · Pflegeheime · Pflegeplätze</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Bildung</td>
 <td style="text-align: left;">Absolvierende / Abgehende</td>
 </tr>
@@ -180,7 +205,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Vorgehen der Variablenauswahl</p>
 </div>
 <div class="hm-variablen hm-variablen-schritte">
-<table class="caption-top">
+<table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Schritt</th>
@@ -218,7 +243,7 @@ ul.task-list li input[type="checkbox"] {
 
 </main>
 <!-- /main column -->
-<script id = "quarto-html-after-body" type="application/javascript">
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
     const anchorJS = new window.AnchorJS();
@@ -620,6 +645,7 @@ ul.task-list li input[type="checkbox"] {
   </script>
 </div> <!-- /content -->
 
-</body>
 
-</html>
+
+
+</body></html>
